@@ -1049,6 +1049,28 @@ This makes the fourth S1 domain's operating boundary and source-of-truth handoff
 
 Separate historical evidence, fork-local work, original maintainer decisions and organization-level control before aggregating results. Treat source-native alternatives and unmeasured outcomes as constraints on an improvement claim, not as details to smooth over.
 
+## 2026-12-02 — Upstream feedback as evidence for Index assessment quality
+
+**Status:** `provisional` (non-normative observation).
+
+### Context and observed problem
+
+An Index assessment informs an Upstream Roadmap. When an existing native composition is overlooked, the Roadmap may propose functionality the harness already supports. Two maintainer replies exposed this possibility; the relevant primitives were present at the respective historical assessment revisions, so assessment age alone does not explain the cases.
+
+### Evidence
+
+- **Filament:** historical S4=`?`; the [maintainer reply](https://github.com/invertibleMatrix/filament/issues/8#issuecomment-7332496078) points to watcher-triggered replanning in the native chat. [Historical source](https://github.com/invertibleMatrix/filament/blob/90cf0c20f3fd2d55a73994963427f2fd2532b970/src/app/routines.js#L326-L410); [Index re-review #3726](https://github.com/opensiro/vsm-harness-index/issues/3726).
+- **oi:** historical S3*=`—`; the [maintainer reply](https://github.com/egoist/oi/issues/8#issuecomment-7319315786) provides a read-only child audit composed through a stop hook and reports a successful mock-provider experiment. [Pinned historical assessment](https://github.com/opensiro/vsm-harness-index/blob/964a49b562d3a075e129d9f5853b5dd2e4eb01b8/assessments/oi/oi.md); [historical stop-hook source](https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/Turn.zig#L450-L483); [historical plugin API](https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/plugins.md#L104-L124). The maintainer closed the proposal as not planned.
+
+### Result and interpretation
+
+Upstream can thus serve as an additional mechanism for detecting potential Index assessment errors, and maintainer feedback can provide empirical evidence for evaluating the assessment methodology. This is a complementary feedback opportunity, not a new organizational function or an independent S3* claim. Neither reply alone establishes a corrected grade; the reported oi experiment has not been independently reproduced. The [proposed temporary exclusion of unknown target states](https://github.com/opensiro/upstream/pull/124) addresses Filament-like cases but does not by itself address an incorrectly assigned absence.
+
+### Reusable lesson
+
+Before proposing a new capability, check whether the existing harness can already compose it. Where credible counterevidence emerges, use the existing Index re-review route. Preserve the observed maintainer feedback as evidence, without assuming general methodology failure or adding a new control layer.
+
+
 ## Backfill policy
 
 Important decisions that predate this log may be added later only when primary evidence supports their date, context, and interpretation. Do not infer a historical sequence solely from the current contents of `design-reasoning.md`.
