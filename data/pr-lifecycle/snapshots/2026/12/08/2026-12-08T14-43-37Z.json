@@ -1,0 +1,6873 @@
+{
+  "api_requests": 894,
+  "classification": "secondary_non_kpi",
+  "collected_at": "2026-12-08T14:43:37Z",
+  "collector_revision": "e7ad05495be60f1cfc122397b2809114306d0ec8",
+  "complete_repositories": 6,
+  "limitation": "GitHub PR timestamps show current PR state and latest close, not every historic reopen/close transition. API sampling is not an atomic snapshot.",
+  "quantile_method": "median and nearest-rank p90; hours; no sample -> null with n=0",
+  "repositories": {
+    "opensiro/awesome-vsm-harness": {
+      "open_pr_numbers": [
+        18,
+        19
+      ],
+      "open_prs": 2,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 1,
+      "source": "https://api.github.com/repos/opensiro/awesome-vsm-harness/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.055,
+              "number": 24
+            }
+          ],
+          "merged": 1,
+          "merged_pr_numbers": [
+            24
+          ],
+          "opened": 1,
+          "opened_pr_numbers": [
+            24
+          ],
+          "time_to_merge": {
+            "median_hours": 0.06,
+            "p90_hours": 0.06,
+            "sample_size": 1
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    },
+    "opensiro/upstream": {
+      "open_pr_numbers": [
+        30,
+        114,
+        119
+      ],
+      "open_prs": 3,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 121,
+      "source": "https://api.github.com/repos/opensiro/upstream/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 121,
+            "known_unreviewed_prs": 121,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "closed_without_merge": 23,
+          "first_review_latency": {
+            "complete_review_histories": 121,
+            "known_unreviewed_prs": 121,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.02,
+              "number": 1
+            },
+            {
+              "hours": 0.0094,
+              "number": 3
+            },
+            {
+              "hours": 0.0339,
+              "number": 4
+            },
+            {
+              "hours": 0.0142,
+              "number": 5
+            },
+            {
+              "hours": 0.0089,
+              "number": 6
+            },
+            {
+              "hours": 0.0106,
+              "number": 7
+            },
+            {
+              "hours": 0.0106,
+              "number": 8
+            },
+            {
+              "hours": 0.0122,
+              "number": 9
+            },
+            {
+              "hours": 0.0117,
+              "number": 10
+            },
+            {
+              "hours": 0.0136,
+              "number": 11
+            },
+            {
+              "hours": 0.0389,
+              "number": 12
+            },
+            {
+              "hours": 0.0103,
+              "number": 13
+            },
+            {
+              "hours": 0.0258,
+              "number": 14
+            },
+            {
+              "hours": 0.0097,
+              "number": 15
+            },
+            {
+              "hours": 0.0244,
+              "number": 17
+            },
+            {
+              "hours": 0.0483,
+              "number": 18
+            },
+            {
+              "hours": 1.7092,
+              "number": 19
+            },
+            {
+              "hours": 0.0186,
+              "number": 20
+            },
+            {
+              "hours": 0.0106,
+              "number": 21
+            },
+            {
+              "hours": 0.0125,
+              "number": 23
+            },
+            {
+              "hours": 0.0158,
+              "number": 24
+            },
+            {
+              "hours": 0.04,
+              "number": 25
+            },
+            {
+              "hours": 0.0256,
+              "number": 26
+            },
+            {
+              "hours": 0.0125,
+              "number": 27
+            },
+            {
+              "hours": 0.0406,
+              "number": 28
+            },
+            {
+              "hours": 0.4478,
+              "number": 29
+            },
+            {
+              "hours": 0.1953,
+              "number": 31
+            },
+            {
+              "hours": 0.1703,
+              "number": 32
+            },
+            {
+              "hours": 0.0161,
+              "number": 33
+            },
+            {
+              "hours": 0.0114,
+              "number": 34
+            },
+            {
+              "hours": 0.0086,
+              "number": 35
+            },
+            {
+              "hours": 0.0075,
+              "number": 36
+            },
+            {
+              "hours": 0.0092,
+              "number": 37
+            },
+            {
+              "hours": 0.0081,
+              "number": 38
+            },
+            {
+              "hours": 0.0128,
+              "number": 39
+            },
+            {
+              "hours": 0.0314,
+              "number": 40
+            },
+            {
+              "hours": 0.0456,
+              "number": 41
+            },
+            {
+              "hours": 0.0094,
+              "number": 42
+            },
+            {
+              "hours": 0.0072,
+              "number": 43
+            },
+            {
+              "hours": 0.01,
+              "number": 44
+            },
+            {
+              "hours": 0.0628,
+              "number": 45
+            },
+            {
+              "hours": 0.0133,
+              "number": 46
+            },
+            {
+              "hours": 0.0153,
+              "number": 47
+            },
+            {
+              "hours": 0.0369,
+              "number": 48
+            },
+            {
+              "hours": 0.0111,
+              "number": 49
+            },
+            {
+              "hours": 0.0547,
+              "number": 50
+            },
+            {
+              "hours": 0.0897,
+              "number": 51
+            },
+            {
+              "hours": 0.0278,
+              "number": 52
+            },
+            {
+              "hours": 0.0103,
+              "number": 53
+            },
+            {
+              "hours": 0.0406,
+              "number": 54
+            },
+            {
+              "hours": 0.0572,
+              "number": 55
+            },
+            {
+              "hours": 0.01,
+              "number": 57
+            },
+            {
+              "hours": 0.0117,
+              "number": 59
+            },
+            {
+              "hours": 1.8189,
+              "number": 60
+            },
+            {
+              "hours": 0.0447,
+              "number": 61
+            },
+            {
+              "hours": 0.0083,
+              "number": 62
+            },
+            {
+              "hours": 0.0089,
+              "number": 63
+            },
+            {
+              "hours": 0.0086,
+              "number": 77
+            },
+            {
+              "hours": 0.0064,
+              "number": 87
+            },
+            {
+              "hours": 0.0044,
+              "number": 89
+            },
+            {
+              "hours": 0.0306,
+              "number": 90
+            },
+            {
+              "hours": 0.0075,
+              "number": 91
+            },
+            {
+              "hours": 0.0089,
+              "number": 92
+            },
+            {
+              "hours": 0.0203,
+              "number": 94
+            },
+            {
+              "hours": 0.0092,
+              "number": 95
+            },
+            {
+              "hours": 0.0094,
+              "number": 96
+            },
+            {
+              "hours": 0.0056,
+              "number": 97
+            },
+            {
+              "hours": 0.0083,
+              "number": 99
+            },
+            {
+              "hours": 0.01,
+              "number": 100
+            },
+            {
+              "hours": 0.0069,
+              "number": 101
+            },
+            {
+              "hours": 0.0072,
+              "number": 102
+            },
+            {
+              "hours": 0.0061,
+              "number": 103
+            },
+            {
+              "hours": 0.0053,
+              "number": 104
+            },
+            {
+              "hours": 0.0064,
+              "number": 105
+            },
+            {
+              "hours": 0.0058,
+              "number": 106
+            },
+            {
+              "hours": 0.0094,
+              "number": 107
+            },
+            {
+              "hours": 0.0092,
+              "number": 108
+            },
+            {
+              "hours": 28.8275,
+              "number": 110
+            },
+            {
+              "hours": 0.0144,
+              "number": 111
+            },
+            {
+              "hours": 0.0139,
+              "number": 112
+            },
+            {
+              "hours": 0.0094,
+              "number": 113
+            },
+            {
+              "hours": 0.0681,
+              "number": 115
+            },
+            {
+              "hours": 0.0144,
+              "number": 116
+            },
+            {
+              "hours": 0.0133,
+              "number": 117
+            },
+            {
+              "hours": 0.0256,
+              "number": 118
+            },
+            {
+              "hours": 0.0139,
+              "number": 120
+            },
+            {
+              "hours": 0.0056,
+              "number": 121
+            },
+            {
+              "hours": 0.0053,
+              "number": 122
+            },
+            {
+              "hours": 0.0331,
+              "number": 123
+            },
+            {
+              "hours": 0.2903,
+              "number": 124
+            },
+            {
+              "hours": 20.5586,
+              "number": 126
+            },
+            {
+              "hours": 0.0189,
+              "number": 127
+            },
+            {
+              "hours": 0.0083,
+              "number": 128
+            },
+            {
+              "hours": 0.0772,
+              "number": 129
+            },
+            {
+              "hours": 0.0106,
+              "number": 130
+            }
+          ],
+          "merged": 95,
+          "merged_pr_numbers": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            59,
+            60,
+            61,
+            62,
+            63,
+            77,
+            87,
+            89,
+            90,
+            91,
+            92,
+            94,
+            95,
+            96,
+            97,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            110,
+            111,
+            112,
+            113,
+            115,
+            116,
+            117,
+            118,
+            120,
+            121,
+            122,
+            123,
+            124,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "opened": 121,
+          "opened_pr_numbers": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            94,
+            95,
+            96,
+            97,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.08,
+            "sample_size": 95
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 121,
+            "known_unreviewed_prs": 121,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.2903,
+              "number": 124
+            },
+            {
+              "hours": 20.5586,
+              "number": 126
+            },
+            {
+              "hours": 0.0189,
+              "number": 127
+            },
+            {
+              "hours": 0.0083,
+              "number": 128
+            },
+            {
+              "hours": 0.0772,
+              "number": 129
+            },
+            {
+              "hours": 0.0106,
+              "number": 130
+            }
+          ],
+          "merged": 6,
+          "merged_pr_numbers": [
+            124,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "opened": 6,
+          "opened_pr_numbers": [
+            124,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "time_to_merge": {
+            "median_hours": 0.05,
+            "p90_hours": 20.56,
+            "sample_size": 6
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-index": {
+      "open_pr_numbers": [
+        906,
+        951,
+        995,
+        1025,
+        1028,
+        1383,
+        1386,
+        1388,
+        1389,
+        1622,
+        3219,
+        3411,
+        3454,
+        3901
+      ],
+      "open_prs": 14,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 722,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-index/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 722,
+            "known_unreviewed_prs": 722,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.0328,
+              "number": 3850
+            },
+            {
+              "hours": 0.0172,
+              "number": 3853
+            },
+            {
+              "hours": 0.0586,
+              "number": 3854
+            },
+            {
+              "hours": 0.0106,
+              "number": 3856
+            },
+            {
+              "hours": 0.0106,
+              "number": 3859
+            },
+            {
+              "hours": 0.0556,
+              "number": 3860
+            },
+            {
+              "hours": 0.0103,
+              "number": 3861
+            },
+            {
+              "hours": 0.0253,
+              "number": 3862
+            },
+            {
+              "hours": 0.0494,
+              "number": 3863
+            },
+            {
+              "hours": 0.0108,
+              "number": 3864
+            },
+            {
+              "hours": 0.0494,
+              "number": 3865
+            },
+            {
+              "hours": 0.0975,
+              "number": 3866
+            },
+            {
+              "hours": 0.0531,
+              "number": 3867
+            },
+            {
+              "hours": 0.0083,
+              "number": 3868
+            },
+            {
+              "hours": 0.0086,
+              "number": 3869
+            },
+            {
+              "hours": 0.0608,
+              "number": 3870
+            },
+            {
+              "hours": 0.4931,
+              "number": 3871
+            },
+            {
+              "hours": 0.0369,
+              "number": 3872
+            },
+            {
+              "hours": 0.0083,
+              "number": 3873
+            },
+            {
+              "hours": 0.0075,
+              "number": 3874
+            },
+            {
+              "hours": 0.0308,
+              "number": 3875
+            },
+            {
+              "hours": 0.0086,
+              "number": 3876
+            },
+            {
+              "hours": 0.0092,
+              "number": 3877
+            },
+            {
+              "hours": 0.0075,
+              "number": 3878
+            },
+            {
+              "hours": 0.0222,
+              "number": 3879
+            },
+            {
+              "hours": 0.0103,
+              "number": 3880
+            },
+            {
+              "hours": 0.0172,
+              "number": 3883
+            },
+            {
+              "hours": 0.0311,
+              "number": 3884
+            },
+            {
+              "hours": 0.0092,
+              "number": 3885
+            },
+            {
+              "hours": 0.0114,
+              "number": 3887
+            },
+            {
+              "hours": 0.01,
+              "number": 3889
+            },
+            {
+              "hours": 0.0081,
+              "number": 3890
+            },
+            {
+              "hours": 0.0536,
+              "number": 3891
+            },
+            {
+              "hours": 0.0092,
+              "number": 3892
+            },
+            {
+              "hours": 0.0597,
+              "number": 3893
+            },
+            {
+              "hours": 0.025,
+              "number": 3894
+            },
+            {
+              "hours": 0.0778,
+              "number": 3895
+            },
+            {
+              "hours": 0.0108,
+              "number": 3896
+            },
+            {
+              "hours": 0.0089,
+              "number": 3897
+            },
+            {
+              "hours": 0.0108,
+              "number": 3898
+            },
+            {
+              "hours": 0.0708,
+              "number": 3899
+            },
+            {
+              "hours": 0.0297,
+              "number": 3900
+            }
+          ],
+          "merged": 42,
+          "merged_pr_numbers": [
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900
+          ],
+          "opened": 43,
+          "opened_pr_numbers": [
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901
+          ],
+          "time_to_merge": {
+            "median_hours": 0.02,
+            "p90_hours": 0.06,
+            "sample_size": 42
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [
+            3072,
+            3129,
+            3347,
+            3350
+          ],
+          "closed_without_merge": 4,
+          "first_review_latency": {
+            "complete_review_histories": 722,
+            "known_unreviewed_prs": 722,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.1203,
+              "number": 3019
+            },
+            {
+              "hours": 0.0136,
+              "number": 3020
+            },
+            {
+              "hours": 0.0117,
+              "number": 3021
+            },
+            {
+              "hours": 0.0158,
+              "number": 3025
+            },
+            {
+              "hours": 0.0119,
+              "number": 3026
+            },
+            {
+              "hours": 0.0133,
+              "number": 3027
+            },
+            {
+              "hours": 0.0119,
+              "number": 3028
+            },
+            {
+              "hours": 0.0086,
+              "number": 3029
+            },
+            {
+              "hours": 0.0128,
+              "number": 3030
+            },
+            {
+              "hours": 0.0097,
+              "number": 3031
+            },
+            {
+              "hours": 0.0133,
+              "number": 3032
+            },
+            {
+              "hours": 0.0467,
+              "number": 3033
+            },
+            {
+              "hours": 0.0336,
+              "number": 3034
+            },
+            {
+              "hours": 0.0106,
+              "number": 3037
+            },
+            {
+              "hours": 0.0158,
+              "number": 3038
+            },
+            {
+              "hours": 0.0114,
+              "number": 3039
+            },
+            {
+              "hours": 0.01,
+              "number": 3040
+            },
+            {
+              "hours": 0.0089,
+              "number": 3041
+            },
+            {
+              "hours": 0.0106,
+              "number": 3042
+            },
+            {
+              "hours": 0.0103,
+              "number": 3043
+            },
+            {
+              "hours": 0.0122,
+              "number": 3044
+            },
+            {
+              "hours": 0.0114,
+              "number": 3045
+            },
+            {
+              "hours": 0.0117,
+              "number": 3046
+            },
+            {
+              "hours": 0.0117,
+              "number": 3049
+            },
+            {
+              "hours": 0.0092,
+              "number": 3050
+            },
+            {
+              "hours": 0.0389,
+              "number": 3051
+            },
+            {
+              "hours": 0.0108,
+              "number": 3052
+            },
+            {
+              "hours": 0.0569,
+              "number": 3053
+            },
+            {
+              "hours": 0.0125,
+              "number": 3054
+            },
+            {
+              "hours": 0.0103,
+              "number": 3055
+            },
+            {
+              "hours": 0.0092,
+              "number": 3056
+            },
+            {
+              "hours": 0.0128,
+              "number": 3057
+            },
+            {
+              "hours": 0.0103,
+              "number": 3058
+            },
+            {
+              "hours": 0.0592,
+              "number": 3063
+            },
+            {
+              "hours": 0.0219,
+              "number": 3064
+            },
+            {
+              "hours": 0.0131,
+              "number": 3065
+            },
+            {
+              "hours": 0.0519,
+              "number": 3066
+            },
+            {
+              "hours": 0.0725,
+              "number": 3067
+            },
+            {
+              "hours": 0.0114,
+              "number": 3068
+            },
+            {
+              "hours": 0.0281,
+              "number": 3069
+            },
+            {
+              "hours": 0.0119,
+              "number": 3070
+            },
+            {
+              "hours": 0.0128,
+              "number": 3071
+            },
+            {
+              "hours": 0.0147,
+              "number": 3073
+            },
+            {
+              "hours": 0.0133,
+              "number": 3074
+            },
+            {
+              "hours": 0.0106,
+              "number": 3075
+            },
+            {
+              "hours": 0.0119,
+              "number": 3076
+            },
+            {
+              "hours": 0.0081,
+              "number": 3077
+            },
+            {
+              "hours": 0.0094,
+              "number": 3078
+            },
+            {
+              "hours": 0.0086,
+              "number": 3079
+            },
+            {
+              "hours": 0.0117,
+              "number": 3080
+            },
+            {
+              "hours": 0.0119,
+              "number": 3081
+            },
+            {
+              "hours": 0.0097,
+              "number": 3082
+            },
+            {
+              "hours": 0.0108,
+              "number": 3083
+            },
+            {
+              "hours": 0.0183,
+              "number": 3084
+            },
+            {
+              "hours": 0.0114,
+              "number": 3087
+            },
+            {
+              "hours": 0.0092,
+              "number": 3088
+            },
+            {
+              "hours": 0.0097,
+              "number": 3089
+            },
+            {
+              "hours": 0.0103,
+              "number": 3090
+            },
+            {
+              "hours": 0.0372,
+              "number": 3091
+            },
+            {
+              "hours": 0.0097,
+              "number": 3092
+            },
+            {
+              "hours": 0.0094,
+              "number": 3093
+            },
+            {
+              "hours": 0.0106,
+              "number": 3094
+            },
+            {
+              "hours": 0.0114,
+              "number": 3095
+            },
+            {
+              "hours": 0.0114,
+              "number": 3096
+            },
+            {
+              "hours": 0.0086,
+              "number": 3099
+            },
+            {
+              "hours": 0.0072,
+              "number": 3100
+            },
+            {
+              "hours": 0.0092,
+              "number": 3101
+            },
+            {
+              "hours": 0.0156,
+              "number": 3102
+            },
+            {
+              "hours": 0.0089,
+              "number": 3103
+            },
+            {
+              "hours": 0.0092,
+              "number": 3104
+            },
+            {
+              "hours": 0.0094,
+              "number": 3105
+            },
+            {
+              "hours": 0.0094,
+              "number": 3106
+            },
+            {
+              "hours": 0.0353,
+              "number": 3107
+            },
+            {
+              "hours": 0.0081,
+              "number": 3108
+            },
+            {
+              "hours": 0.0122,
+              "number": 3111
+            },
+            {
+              "hours": 0.0772,
+              "number": 3112
+            },
+            {
+              "hours": 0.0169,
+              "number": 3113
+            },
+            {
+              "hours": 0.0092,
+              "number": 3114
+            },
+            {
+              "hours": 47.1303,
+              "number": 3115
+            },
+            {
+              "hours": 0.0186,
+              "number": 3116
+            },
+            {
+              "hours": 0.0114,
+              "number": 3117
+            },
+            {
+              "hours": 0.015,
+              "number": 3118
+            },
+            {
+              "hours": 0.0111,
+              "number": 3119
+            },
+            {
+              "hours": 0.0103,
+              "number": 3120
+            },
+            {
+              "hours": 0.0139,
+              "number": 3123
+            },
+            {
+              "hours": 0.02,
+              "number": 3124
+            },
+            {
+              "hours": 0.0131,
+              "number": 3125
+            },
+            {
+              "hours": 0.0208,
+              "number": 3126
+            },
+            {
+              "hours": 0.0097,
+              "number": 3127
+            },
+            {
+              "hours": 0.0203,
+              "number": 3128
+            },
+            {
+              "hours": 0.0147,
+              "number": 3130
+            },
+            {
+              "hours": 0.0106,
+              "number": 3131
+            },
+            {
+              "hours": 0.03,
+              "number": 3133
+            },
+            {
+              "hours": 0.0094,
+              "number": 3134
+            },
+            {
+              "hours": 0.0369,
+              "number": 3137
+            },
+            {
+              "hours": 0.0114,
+              "number": 3138
+            },
+            {
+              "hours": 0.0114,
+              "number": 3139
+            },
+            {
+              "hours": 0.0078,
+              "number": 3140
+            },
+            {
+              "hours": 0.0122,
+              "number": 3141
+            },
+            {
+              "hours": 0.0192,
+              "number": 3146
+            },
+            {
+              "hours": 0.0172,
+              "number": 3147
+            },
+            {
+              "hours": 0.0119,
+              "number": 3148
+            },
+            {
+              "hours": 0.0117,
+              "number": 3149
+            },
+            {
+              "hours": 0.0078,
+              "number": 3150
+            },
+            {
+              "hours": 0.0081,
+              "number": 3151
+            },
+            {
+              "hours": 0.0072,
+              "number": 3152
+            },
+            {
+              "hours": 0.0097,
+              "number": 3153
+            },
+            {
+              "hours": 0.0089,
+              "number": 3154
+            },
+            {
+              "hours": 0.0081,
+              "number": 3155
+            },
+            {
+              "hours": 0.0361,
+              "number": 3158
+            },
+            {
+              "hours": 0.0161,
+              "number": 3159
+            },
+            {
+              "hours": 0.0175,
+              "number": 3160
+            },
+            {
+              "hours": 0.0108,
+              "number": 3161
+            },
+            {
+              "hours": 0.0081,
+              "number": 3162
+            },
+            {
+              "hours": 0.0089,
+              "number": 3163
+            },
+            {
+              "hours": 0.0106,
+              "number": 3164
+            },
+            {
+              "hours": 0.0086,
+              "number": 3165
+            },
+            {
+              "hours": 0.0103,
+              "number": 3166
+            },
+            {
+              "hours": 0.0094,
+              "number": 3167
+            },
+            {
+              "hours": 0.0153,
+              "number": 3170
+            },
+            {
+              "hours": 0.0125,
+              "number": 3171
+            },
+            {
+              "hours": 0.015,
+              "number": 3172
+            },
+            {
+              "hours": 0.0183,
+              "number": 3173
+            },
+            {
+              "hours": 0.0122,
+              "number": 3174
+            },
+            {
+              "hours": 0.0156,
+              "number": 3175
+            },
+            {
+              "hours": 0.0131,
+              "number": 3176
+            },
+            {
+              "hours": 0.0131,
+              "number": 3177
+            },
+            {
+              "hours": 0.0167,
+              "number": 3178
+            },
+            {
+              "hours": 0.0206,
+              "number": 3179
+            },
+            {
+              "hours": 0.0075,
+              "number": 3184
+            },
+            {
+              "hours": 0.0147,
+              "number": 3185
+            },
+            {
+              "hours": 0.0131,
+              "number": 3186
+            },
+            {
+              "hours": 0.0094,
+              "number": 3187
+            },
+            {
+              "hours": 0.0533,
+              "number": 3188
+            },
+            {
+              "hours": 0.0075,
+              "number": 3189
+            },
+            {
+              "hours": 0.0078,
+              "number": 3190
+            },
+            {
+              "hours": 0.0075,
+              "number": 3191
+            },
+            {
+              "hours": 0.0094,
+              "number": 3192
+            },
+            {
+              "hours": 0.0078,
+              "number": 3193
+            },
+            {
+              "hours": 0.0086,
+              "number": 3194
+            },
+            {
+              "hours": 0.0083,
+              "number": 3195
+            },
+            {
+              "hours": 0.0081,
+              "number": 3196
+            },
+            {
+              "hours": 0.0092,
+              "number": 3197
+            },
+            {
+              "hours": 0.0106,
+              "number": 3198
+            },
+            {
+              "hours": 0.0081,
+              "number": 3199
+            },
+            {
+              "hours": 0.4422,
+              "number": 3202
+            },
+            {
+              "hours": 0.0292,
+              "number": 3203
+            },
+            {
+              "hours": 0.0144,
+              "number": 3204
+            },
+            {
+              "hours": 0.0111,
+              "number": 3205
+            },
+            {
+              "hours": 0.0108,
+              "number": 3206
+            },
+            {
+              "hours": 0.0111,
+              "number": 3207
+            },
+            {
+              "hours": 0.0269,
+              "number": 3210
+            },
+            {
+              "hours": 0.0847,
+              "number": 3211
+            },
+            {
+              "hours": 0.0811,
+              "number": 3212
+            },
+            {
+              "hours": 0.0606,
+              "number": 3213
+            },
+            {
+              "hours": 0.0281,
+              "number": 3215
+            },
+            {
+              "hours": 0.0086,
+              "number": 3216
+            },
+            {
+              "hours": 0.0386,
+              "number": 3217
+            },
+            {
+              "hours": 0.0078,
+              "number": 3218
+            },
+            {
+              "hours": 0.0086,
+              "number": 3220
+            },
+            {
+              "hours": 0.0067,
+              "number": 3221
+            },
+            {
+              "hours": 0.0108,
+              "number": 3222
+            },
+            {
+              "hours": 0.0533,
+              "number": 3223
+            },
+            {
+              "hours": 0.0092,
+              "number": 3224
+            },
+            {
+              "hours": 0.0089,
+              "number": 3225
+            },
+            {
+              "hours": 0.0075,
+              "number": 3226
+            },
+            {
+              "hours": 0.0339,
+              "number": 3227
+            },
+            {
+              "hours": 0.0156,
+              "number": 3231
+            },
+            {
+              "hours": 0.0178,
+              "number": 3232
+            },
+            {
+              "hours": 0.0175,
+              "number": 3233
+            },
+            {
+              "hours": 0.0147,
+              "number": 3234
+            },
+            {
+              "hours": 0.0725,
+              "number": 3235
+            },
+            {
+              "hours": 0.0139,
+              "number": 3236
+            },
+            {
+              "hours": 0.01,
+              "number": 3237
+            },
+            {
+              "hours": 0.0136,
+              "number": 3238
+            },
+            {
+              "hours": 0.0097,
+              "number": 3239
+            },
+            {
+              "hours": 0.0136,
+              "number": 3240
+            },
+            {
+              "hours": 0.0106,
+              "number": 3241
+            },
+            {
+              "hours": 0.1081,
+              "number": 3245
+            },
+            {
+              "hours": 0.045,
+              "number": 3246
+            },
+            {
+              "hours": 0.0103,
+              "number": 3247
+            },
+            {
+              "hours": 0.0139,
+              "number": 3248
+            },
+            {
+              "hours": 0.0131,
+              "number": 3249
+            },
+            {
+              "hours": 0.01,
+              "number": 3250
+            },
+            {
+              "hours": 0.0569,
+              "number": 3253
+            },
+            {
+              "hours": 0.0131,
+              "number": 3254
+            },
+            {
+              "hours": 0.0311,
+              "number": 3255
+            },
+            {
+              "hours": 0.0108,
+              "number": 3256
+            },
+            {
+              "hours": 0.0092,
+              "number": 3257
+            },
+            {
+              "hours": 0.0108,
+              "number": 3258
+            },
+            {
+              "hours": 0.0114,
+              "number": 3259
+            },
+            {
+              "hours": 0.01,
+              "number": 3260
+            },
+            {
+              "hours": 0.0111,
+              "number": 3261
+            },
+            {
+              "hours": 0.015,
+              "number": 3264
+            },
+            {
+              "hours": 0.0136,
+              "number": 3267
+            },
+            {
+              "hours": 0.0556,
+              "number": 3268
+            },
+            {
+              "hours": 0.0092,
+              "number": 3269
+            },
+            {
+              "hours": 0.0108,
+              "number": 3270
+            },
+            {
+              "hours": 0.0108,
+              "number": 3271
+            },
+            {
+              "hours": 0.0086,
+              "number": 3272
+            },
+            {
+              "hours": 0.0086,
+              "number": 3273
+            },
+            {
+              "hours": 0.0092,
+              "number": 3274
+            },
+            {
+              "hours": 0.0089,
+              "number": 3275
+            },
+            {
+              "hours": 0.0089,
+              "number": 3276
+            },
+            {
+              "hours": 0.0561,
+              "number": 3277
+            },
+            {
+              "hours": 0.0086,
+              "number": 3278
+            },
+            {
+              "hours": 0.0136,
+              "number": 3279
+            },
+            {
+              "hours": 0.0108,
+              "number": 3280
+            },
+            {
+              "hours": 0.0128,
+              "number": 3281
+            },
+            {
+              "hours": 0.0131,
+              "number": 3282
+            },
+            {
+              "hours": 0.0122,
+              "number": 3283
+            },
+            {
+              "hours": 0.0125,
+              "number": 3284
+            },
+            {
+              "hours": 0.0092,
+              "number": 3285
+            },
+            {
+              "hours": 0.0131,
+              "number": 3286
+            },
+            {
+              "hours": 0.0133,
+              "number": 3289
+            },
+            {
+              "hours": 0.0206,
+              "number": 3290
+            },
+            {
+              "hours": 0.0097,
+              "number": 3293
+            },
+            {
+              "hours": 0.01,
+              "number": 3294
+            },
+            {
+              "hours": 0.01,
+              "number": 3295
+            },
+            {
+              "hours": 0.0072,
+              "number": 3296
+            },
+            {
+              "hours": 0.0067,
+              "number": 3297
+            },
+            {
+              "hours": 0.0067,
+              "number": 3298
+            },
+            {
+              "hours": 0.0097,
+              "number": 3299
+            },
+            {
+              "hours": 0.0886,
+              "number": 3300
+            },
+            {
+              "hours": 0.0067,
+              "number": 3301
+            },
+            {
+              "hours": 0.0086,
+              "number": 3302
+            },
+            {
+              "hours": 0.0539,
+              "number": 3303
+            },
+            {
+              "hours": 0.0175,
+              "number": 3304
+            },
+            {
+              "hours": 0.0108,
+              "number": 3305
+            },
+            {
+              "hours": 0.0139,
+              "number": 3306
+            },
+            {
+              "hours": 0.0119,
+              "number": 3307
+            },
+            {
+              "hours": 0.0136,
+              "number": 3308
+            },
+            {
+              "hours": 0.2969,
+              "number": 3309
+            },
+            {
+              "hours": 0.0117,
+              "number": 3310
+            },
+            {
+              "hours": 0.0086,
+              "number": 3311
+            },
+            {
+              "hours": 0.0092,
+              "number": 3312
+            },
+            {
+              "hours": 0.0086,
+              "number": 3313
+            },
+            {
+              "hours": 0.0083,
+              "number": 3314
+            },
+            {
+              "hours": 0.0669,
+              "number": 3317
+            },
+            {
+              "hours": 0.0686,
+              "number": 3318
+            },
+            {
+              "hours": 0.0189,
+              "number": 3319
+            },
+            {
+              "hours": 0.0144,
+              "number": 3320
+            },
+            {
+              "hours": 0.0119,
+              "number": 3321
+            },
+            {
+              "hours": 0.0103,
+              "number": 3322
+            },
+            {
+              "hours": 0.0106,
+              "number": 3323
+            },
+            {
+              "hours": 0.0094,
+              "number": 3324
+            },
+            {
+              "hours": 0.1439,
+              "number": 3325
+            },
+            {
+              "hours": 0.0094,
+              "number": 3326
+            },
+            {
+              "hours": 0.0094,
+              "number": 3327
+            },
+            {
+              "hours": 0.0239,
+              "number": 3334
+            },
+            {
+              "hours": 0.0208,
+              "number": 3335
+            },
+            {
+              "hours": 0.0469,
+              "number": 3336
+            },
+            {
+              "hours": 0.0592,
+              "number": 3337
+            },
+            {
+              "hours": 0.0114,
+              "number": 3338
+            },
+            {
+              "hours": 0.0181,
+              "number": 3339
+            },
+            {
+              "hours": 0.0122,
+              "number": 3340
+            },
+            {
+              "hours": 0.01,
+              "number": 3341
+            },
+            {
+              "hours": 0.0725,
+              "number": 3342
+            },
+            {
+              "hours": 0.0119,
+              "number": 3343
+            },
+            {
+              "hours": 0.0278,
+              "number": 3344
+            },
+            {
+              "hours": 0.0756,
+              "number": 3345
+            },
+            {
+              "hours": 0.04,
+              "number": 3346
+            },
+            {
+              "hours": 0.0208,
+              "number": 3348
+            },
+            {
+              "hours": 0.0772,
+              "number": 3349
+            },
+            {
+              "hours": 0.015,
+              "number": 3351
+            },
+            {
+              "hours": 0.1297,
+              "number": 3352
+            },
+            {
+              "hours": 0.0714,
+              "number": 3353
+            },
+            {
+              "hours": 0.3978,
+              "number": 3354
+            },
+            {
+              "hours": 0.0308,
+              "number": 3355
+            },
+            {
+              "hours": 0.0464,
+              "number": 3356
+            },
+            {
+              "hours": 0.0325,
+              "number": 3357
+            },
+            {
+              "hours": 0.2333,
+              "number": 3358
+            },
+            {
+              "hours": 0.0153,
+              "number": 3359
+            },
+            {
+              "hours": 0.0575,
+              "number": 3360
+            },
+            {
+              "hours": 0.1097,
+              "number": 3361
+            },
+            {
+              "hours": 0.0256,
+              "number": 3362
+            },
+            {
+              "hours": 0.0736,
+              "number": 3363
+            },
+            {
+              "hours": 0.0222,
+              "number": 3364
+            },
+            {
+              "hours": 0.0206,
+              "number": 3365
+            },
+            {
+              "hours": 0.025,
+              "number": 3366
+            },
+            {
+              "hours": 0.0267,
+              "number": 3373
+            },
+            {
+              "hours": 0.0444,
+              "number": 3374
+            },
+            {
+              "hours": 0.0128,
+              "number": 3375
+            },
+            {
+              "hours": 0.0114,
+              "number": 3376
+            },
+            {
+              "hours": 0.0317,
+              "number": 3377
+            },
+            {
+              "hours": 0.0114,
+              "number": 3378
+            },
+            {
+              "hours": 0.0097,
+              "number": 3379
+            },
+            {
+              "hours": 0.0119,
+              "number": 3380
+            },
+            {
+              "hours": 0.025,
+              "number": 3381
+            },
+            {
+              "hours": 0.0117,
+              "number": 3382
+            },
+            {
+              "hours": 4.5386,
+              "number": 3383
+            },
+            {
+              "hours": 0.0139,
+              "number": 3384
+            },
+            {
+              "hours": 0.0181,
+              "number": 3385
+            },
+            {
+              "hours": 0.0133,
+              "number": 3386
+            },
+            {
+              "hours": 0.0119,
+              "number": 3387
+            },
+            {
+              "hours": 0.0108,
+              "number": 3388
+            },
+            {
+              "hours": 0.0122,
+              "number": 3389
+            },
+            {
+              "hours": 0.0139,
+              "number": 3390
+            },
+            {
+              "hours": 0.0106,
+              "number": 3391
+            },
+            {
+              "hours": 0.0125,
+              "number": 3392
+            },
+            {
+              "hours": 0.0761,
+              "number": 3397
+            },
+            {
+              "hours": 0.1242,
+              "number": 3398
+            },
+            {
+              "hours": 0.3053,
+              "number": 3399
+            },
+            {
+              "hours": 0.0142,
+              "number": 3400
+            },
+            {
+              "hours": 0.0147,
+              "number": 3401
+            },
+            {
+              "hours": 0.0139,
+              "number": 3402
+            },
+            {
+              "hours": 0.1622,
+              "number": 3403
+            },
+            {
+              "hours": 0.0133,
+              "number": 3404
+            },
+            {
+              "hours": 0.0147,
+              "number": 3405
+            },
+            {
+              "hours": 0.0153,
+              "number": 3406
+            },
+            {
+              "hours": 0.0592,
+              "number": 3407
+            },
+            {
+              "hours": 0.0711,
+              "number": 3408
+            },
+            {
+              "hours": 0.0125,
+              "number": 3409
+            },
+            {
+              "hours": 0.0533,
+              "number": 3410
+            },
+            {
+              "hours": 0.0369,
+              "number": 3412
+            },
+            {
+              "hours": 0.0153,
+              "number": 3413
+            },
+            {
+              "hours": 0.0147,
+              "number": 3416
+            },
+            {
+              "hours": 0.0347,
+              "number": 3417
+            },
+            {
+              "hours": 0.0142,
+              "number": 3418
+            },
+            {
+              "hours": 0.1014,
+              "number": 3419
+            },
+            {
+              "hours": 0.0106,
+              "number": 3420
+            },
+            {
+              "hours": 0.0125,
+              "number": 3421
+            },
+            {
+              "hours": 0.0267,
+              "number": 3424
+            },
+            {
+              "hours": 0.0072,
+              "number": 3425
+            },
+            {
+              "hours": 0.0261,
+              "number": 3426
+            },
+            {
+              "hours": 0.0094,
+              "number": 3427
+            },
+            {
+              "hours": 0.0292,
+              "number": 3428
+            },
+            {
+              "hours": 0.0794,
+              "number": 3429
+            },
+            {
+              "hours": 0.0086,
+              "number": 3430
+            },
+            {
+              "hours": 0.0797,
+              "number": 3431
+            },
+            {
+              "hours": 0.0089,
+              "number": 3432
+            },
+            {
+              "hours": 0.0086,
+              "number": 3433
+            },
+            {
+              "hours": 0.0106,
+              "number": 3434
+            },
+            {
+              "hours": 165.2025,
+              "number": 3435
+            },
+            {
+              "hours": 0.0092,
+              "number": 3436
+            },
+            {
+              "hours": 0.0131,
+              "number": 3437
+            },
+            {
+              "hours": 0.0106,
+              "number": 3438
+            },
+            {
+              "hours": 0.0106,
+              "number": 3439
+            },
+            {
+              "hours": 0.0108,
+              "number": 3442
+            },
+            {
+              "hours": 0.0106,
+              "number": 3443
+            },
+            {
+              "hours": 0.0219,
+              "number": 3444
+            },
+            {
+              "hours": 0.0122,
+              "number": 3445
+            },
+            {
+              "hours": 0.0147,
+              "number": 3446
+            },
+            {
+              "hours": 0.0103,
+              "number": 3447
+            },
+            {
+              "hours": 0.0108,
+              "number": 3448
+            },
+            {
+              "hours": 0.01,
+              "number": 3449
+            },
+            {
+              "hours": 0.01,
+              "number": 3450
+            },
+            {
+              "hours": 0.0097,
+              "number": 3451
+            },
+            {
+              "hours": 0.0106,
+              "number": 3452
+            },
+            {
+              "hours": 0.0097,
+              "number": 3453
+            },
+            {
+              "hours": 0.0433,
+              "number": 3457
+            },
+            {
+              "hours": 0.0122,
+              "number": 3458
+            },
+            {
+              "hours": 0.0122,
+              "number": 3459
+            },
+            {
+              "hours": 0.0114,
+              "number": 3460
+            },
+            {
+              "hours": 0.0117,
+              "number": 3461
+            },
+            {
+              "hours": 0.0128,
+              "number": 3462
+            },
+            {
+              "hours": 0.0103,
+              "number": 3463
+            },
+            {
+              "hours": 0.0167,
+              "number": 3464
+            },
+            {
+              "hours": 0.085,
+              "number": 3465
+            },
+            {
+              "hours": 0.0178,
+              "number": 3466
+            },
+            {
+              "hours": 15.9689,
+              "number": 3468
+            },
+            {
+              "hours": 0.0144,
+              "number": 3471
+            },
+            {
+              "hours": 0.0122,
+              "number": 3472
+            },
+            {
+              "hours": 0.0108,
+              "number": 3475
+            },
+            {
+              "hours": 0.0078,
+              "number": 3476
+            },
+            {
+              "hours": 0.0844,
+              "number": 3477
+            },
+            {
+              "hours": 0.0083,
+              "number": 3478
+            },
+            {
+              "hours": 0.0117,
+              "number": 3479
+            },
+            {
+              "hours": 0.0075,
+              "number": 3480
+            },
+            {
+              "hours": 0.0083,
+              "number": 3481
+            },
+            {
+              "hours": 0.0086,
+              "number": 3482
+            },
+            {
+              "hours": 0.0222,
+              "number": 3483
+            },
+            {
+              "hours": 0.0086,
+              "number": 3484
+            },
+            {
+              "hours": 0.0086,
+              "number": 3485
+            },
+            {
+              "hours": 0.0089,
+              "number": 3486
+            },
+            {
+              "hours": 0.0569,
+              "number": 3487
+            },
+            {
+              "hours": 0.0092,
+              "number": 3488
+            },
+            {
+              "hours": 0.0078,
+              "number": 3489
+            },
+            {
+              "hours": 0.0094,
+              "number": 3490
+            },
+            {
+              "hours": 0.0094,
+              "number": 3491
+            },
+            {
+              "hours": 0.0094,
+              "number": 3492
+            },
+            {
+              "hours": 0.0131,
+              "number": 3495
+            },
+            {
+              "hours": 7.4078,
+              "number": 3496
+            },
+            {
+              "hours": 0.0089,
+              "number": 3497
+            },
+            {
+              "hours": 0.0075,
+              "number": 3498
+            },
+            {
+              "hours": 0.0097,
+              "number": 3499
+            },
+            {
+              "hours": 0.0089,
+              "number": 3500
+            },
+            {
+              "hours": 0.0086,
+              "number": 3501
+            },
+            {
+              "hours": 0.0089,
+              "number": 3502
+            },
+            {
+              "hours": 0.0086,
+              "number": 3503
+            },
+            {
+              "hours": 0.0083,
+              "number": 3504
+            },
+            {
+              "hours": 0.0083,
+              "number": 3505
+            },
+            {
+              "hours": 0.0081,
+              "number": 3508
+            },
+            {
+              "hours": 0.0072,
+              "number": 3509
+            },
+            {
+              "hours": 0.0072,
+              "number": 3510
+            },
+            {
+              "hours": 0.0083,
+              "number": 3511
+            },
+            {
+              "hours": 0.0081,
+              "number": 3512
+            },
+            {
+              "hours": 0.0078,
+              "number": 3513
+            },
+            {
+              "hours": 0.0081,
+              "number": 3514
+            },
+            {
+              "hours": 0.0083,
+              "number": 3515
+            },
+            {
+              "hours": 0.0081,
+              "number": 3516
+            },
+            {
+              "hours": 0.0069,
+              "number": 3517
+            },
+            {
+              "hours": 0.0403,
+              "number": 3520
+            },
+            {
+              "hours": 0.0131,
+              "number": 3521
+            },
+            {
+              "hours": 0.0106,
+              "number": 3522
+            },
+            {
+              "hours": 0.0117,
+              "number": 3523
+            },
+            {
+              "hours": 0.0106,
+              "number": 3524
+            },
+            {
+              "hours": 0.01,
+              "number": 3525
+            },
+            {
+              "hours": 0.0103,
+              "number": 3526
+            },
+            {
+              "hours": 0.0097,
+              "number": 3527
+            },
+            {
+              "hours": 0.01,
+              "number": 3528
+            },
+            {
+              "hours": 0.01,
+              "number": 3529
+            },
+            {
+              "hours": 0.0097,
+              "number": 3532
+            },
+            {
+              "hours": 0.0092,
+              "number": 3533
+            },
+            {
+              "hours": 0.0081,
+              "number": 3534
+            },
+            {
+              "hours": 0.0097,
+              "number": 3535
+            },
+            {
+              "hours": 0.0097,
+              "number": 3536
+            },
+            {
+              "hours": 0.0078,
+              "number": 3537
+            },
+            {
+              "hours": 0.0089,
+              "number": 3538
+            },
+            {
+              "hours": 0.0078,
+              "number": 3539
+            },
+            {
+              "hours": 0.0086,
+              "number": 3540
+            },
+            {
+              "hours": 0.0081,
+              "number": 3541
+            },
+            {
+              "hours": 0.0081,
+              "number": 3542
+            },
+            {
+              "hours": 0.0106,
+              "number": 3545
+            },
+            {
+              "hours": 0.0092,
+              "number": 3546
+            },
+            {
+              "hours": 0.01,
+              "number": 3547
+            },
+            {
+              "hours": 0.0106,
+              "number": 3548
+            },
+            {
+              "hours": 0.0125,
+              "number": 3549
+            },
+            {
+              "hours": 0.0097,
+              "number": 3550
+            },
+            {
+              "hours": 0.0083,
+              "number": 3551
+            },
+            {
+              "hours": 0.0106,
+              "number": 3552
+            },
+            {
+              "hours": 0.0117,
+              "number": 3553
+            },
+            {
+              "hours": 0.0094,
+              "number": 3554
+            },
+            {
+              "hours": 0.0269,
+              "number": 3557
+            },
+            {
+              "hours": 0.0147,
+              "number": 3558
+            },
+            {
+              "hours": 0.01,
+              "number": 3559
+            },
+            {
+              "hours": 0.0092,
+              "number": 3560
+            },
+            {
+              "hours": 0.0086,
+              "number": 3561
+            },
+            {
+              "hours": 0.01,
+              "number": 3562
+            },
+            {
+              "hours": 0.0114,
+              "number": 3563
+            },
+            {
+              "hours": 0.0117,
+              "number": 3564
+            },
+            {
+              "hours": 0.0092,
+              "number": 3565
+            },
+            {
+              "hours": 0.0103,
+              "number": 3566
+            },
+            {
+              "hours": 0.0283,
+              "number": 3569
+            },
+            {
+              "hours": 0.0069,
+              "number": 3570
+            },
+            {
+              "hours": 0.0081,
+              "number": 3571
+            },
+            {
+              "hours": 0.0097,
+              "number": 3572
+            },
+            {
+              "hours": 0.0094,
+              "number": 3573
+            },
+            {
+              "hours": 0.0081,
+              "number": 3574
+            },
+            {
+              "hours": 0.0092,
+              "number": 3575
+            },
+            {
+              "hours": 0.0086,
+              "number": 3576
+            },
+            {
+              "hours": 0.0086,
+              "number": 3577
+            },
+            {
+              "hours": 0.0083,
+              "number": 3578
+            },
+            {
+              "hours": 0.1314,
+              "number": 3583
+            },
+            {
+              "hours": 0.0597,
+              "number": 3584
+            },
+            {
+              "hours": 0.0186,
+              "number": 3585
+            },
+            {
+              "hours": 0.01,
+              "number": 3586
+            },
+            {
+              "hours": 0.0486,
+              "number": 3587
+            },
+            {
+              "hours": 0.0081,
+              "number": 3588
+            },
+            {
+              "hours": 0.0094,
+              "number": 3589
+            },
+            {
+              "hours": 0.01,
+              "number": 3590
+            },
+            {
+              "hours": 0.0336,
+              "number": 3591
+            },
+            {
+              "hours": 0.0117,
+              "number": 3592
+            },
+            {
+              "hours": 0.0083,
+              "number": 3593
+            },
+            {
+              "hours": 0.0089,
+              "number": 3594
+            },
+            {
+              "hours": 0.0086,
+              "number": 3595
+            },
+            {
+              "hours": 0.0089,
+              "number": 3596
+            },
+            {
+              "hours": 0.0269,
+              "number": 3597
+            },
+            {
+              "hours": 0.0128,
+              "number": 3598
+            },
+            {
+              "hours": 0.01,
+              "number": 3599
+            },
+            {
+              "hours": 0.0103,
+              "number": 3600
+            },
+            {
+              "hours": 0.0503,
+              "number": 3603
+            },
+            {
+              "hours": 0.0139,
+              "number": 3604
+            },
+            {
+              "hours": 0.0267,
+              "number": 3605
+            },
+            {
+              "hours": 0.01,
+              "number": 3606
+            },
+            {
+              "hours": 0.0381,
+              "number": 3607
+            },
+            {
+              "hours": 0.0119,
+              "number": 3608
+            },
+            {
+              "hours": 0.0114,
+              "number": 3609
+            },
+            {
+              "hours": 0.0114,
+              "number": 3610
+            },
+            {
+              "hours": 0.0111,
+              "number": 3611
+            },
+            {
+              "hours": 0.0108,
+              "number": 3612
+            },
+            {
+              "hours": 0.0106,
+              "number": 3613
+            },
+            {
+              "hours": 0.0186,
+              "number": 3614
+            },
+            {
+              "hours": 0.01,
+              "number": 3619
+            },
+            {
+              "hours": 0.0322,
+              "number": 3620
+            },
+            {
+              "hours": 0.0372,
+              "number": 3621
+            },
+            {
+              "hours": 0.0158,
+              "number": 3622
+            },
+            {
+              "hours": 0.0092,
+              "number": 3623
+            },
+            {
+              "hours": 0.0381,
+              "number": 3624
+            },
+            {
+              "hours": 0.04,
+              "number": 3625
+            },
+            {
+              "hours": 0.0092,
+              "number": 3626
+            },
+            {
+              "hours": 0.0117,
+              "number": 3627
+            },
+            {
+              "hours": 0.0086,
+              "number": 3628
+            },
+            {
+              "hours": 0.0169,
+              "number": 3629
+            },
+            {
+              "hours": 0.0111,
+              "number": 3630
+            },
+            {
+              "hours": 0.0089,
+              "number": 3631
+            },
+            {
+              "hours": 0.0153,
+              "number": 3632
+            },
+            {
+              "hours": 0.7075,
+              "number": 3633
+            },
+            {
+              "hours": 0.0094,
+              "number": 3634
+            },
+            {
+              "hours": 0.0086,
+              "number": 3635
+            },
+            {
+              "hours": 0.0103,
+              "number": 3636
+            },
+            {
+              "hours": 0.0114,
+              "number": 3637
+            },
+            {
+              "hours": 0.0086,
+              "number": 3638
+            },
+            {
+              "hours": 0.0153,
+              "number": 3641
+            },
+            {
+              "hours": 0.0086,
+              "number": 3642
+            },
+            {
+              "hours": 0.0108,
+              "number": 3643
+            },
+            {
+              "hours": 0.0094,
+              "number": 3644
+            },
+            {
+              "hours": 0.0094,
+              "number": 3645
+            },
+            {
+              "hours": 0.0094,
+              "number": 3646
+            },
+            {
+              "hours": 0.0131,
+              "number": 3647
+            },
+            {
+              "hours": 0.0097,
+              "number": 3648
+            },
+            {
+              "hours": 0.0131,
+              "number": 3649
+            },
+            {
+              "hours": 0.0094,
+              "number": 3650
+            },
+            {
+              "hours": 0.0164,
+              "number": 3653
+            },
+            {
+              "hours": 0.0103,
+              "number": 3654
+            },
+            {
+              "hours": 0.0106,
+              "number": 3655
+            },
+            {
+              "hours": 0.01,
+              "number": 3656
+            },
+            {
+              "hours": 0.01,
+              "number": 3657
+            },
+            {
+              "hours": 0.0089,
+              "number": 3658
+            },
+            {
+              "hours": 0.0111,
+              "number": 3660
+            },
+            {
+              "hours": 0.0136,
+              "number": 3661
+            },
+            {
+              "hours": 0.0089,
+              "number": 3662
+            },
+            {
+              "hours": 0.01,
+              "number": 3663
+            },
+            {
+              "hours": 0.0547,
+              "number": 3666
+            },
+            {
+              "hours": 0.0203,
+              "number": 3667
+            },
+            {
+              "hours": 0.0086,
+              "number": 3668
+            },
+            {
+              "hours": 0.0092,
+              "number": 3669
+            },
+            {
+              "hours": 0.0089,
+              "number": 3670
+            },
+            {
+              "hours": 0.0083,
+              "number": 3671
+            },
+            {
+              "hours": 0.0081,
+              "number": 3672
+            },
+            {
+              "hours": 0.0072,
+              "number": 3673
+            },
+            {
+              "hours": 0.0092,
+              "number": 3674
+            },
+            {
+              "hours": 0.0081,
+              "number": 3675
+            },
+            {
+              "hours": 0.0378,
+              "number": 3678
+            },
+            {
+              "hours": 0.0169,
+              "number": 3679
+            },
+            {
+              "hours": 0.0142,
+              "number": 3680
+            },
+            {
+              "hours": 0.0172,
+              "number": 3681
+            },
+            {
+              "hours": 0.0133,
+              "number": 3682
+            },
+            {
+              "hours": 0.0133,
+              "number": 3683
+            },
+            {
+              "hours": 0.0156,
+              "number": 3684
+            },
+            {
+              "hours": 0.0153,
+              "number": 3685
+            },
+            {
+              "hours": 0.015,
+              "number": 3686
+            },
+            {
+              "hours": 0.0153,
+              "number": 3687
+            },
+            {
+              "hours": 0.0378,
+              "number": 3690
+            },
+            {
+              "hours": 0.0114,
+              "number": 3691
+            },
+            {
+              "hours": 0.0122,
+              "number": 3692
+            },
+            {
+              "hours": 0.0111,
+              "number": 3693
+            },
+            {
+              "hours": 0.01,
+              "number": 3694
+            },
+            {
+              "hours": 0.0108,
+              "number": 3695
+            },
+            {
+              "hours": 0.0117,
+              "number": 3696
+            },
+            {
+              "hours": 0.0119,
+              "number": 3697
+            },
+            {
+              "hours": 0.0122,
+              "number": 3698
+            },
+            {
+              "hours": 0.0111,
+              "number": 3699
+            },
+            {
+              "hours": 0.555,
+              "number": 3704
+            },
+            {
+              "hours": 0.3183,
+              "number": 3705
+            },
+            {
+              "hours": 0.0236,
+              "number": 3706
+            },
+            {
+              "hours": 0.0267,
+              "number": 3707
+            },
+            {
+              "hours": 0.0878,
+              "number": 3708
+            },
+            {
+              "hours": 0.0183,
+              "number": 3709
+            },
+            {
+              "hours": 0.0247,
+              "number": 3710
+            },
+            {
+              "hours": 0.0172,
+              "number": 3711
+            },
+            {
+              "hours": 0.015,
+              "number": 3712
+            },
+            {
+              "hours": 0.0178,
+              "number": 3713
+            },
+            {
+              "hours": 0.0114,
+              "number": 3714
+            },
+            {
+              "hours": 0.0122,
+              "number": 3715
+            },
+            {
+              "hours": 0.0208,
+              "number": 3716
+            },
+            {
+              "hours": 0.015,
+              "number": 3717
+            },
+            {
+              "hours": 0.0239,
+              "number": 3718
+            },
+            {
+              "hours": 0.0228,
+              "number": 3719
+            },
+            {
+              "hours": 0.0186,
+              "number": 3720
+            },
+            {
+              "hours": 0.0183,
+              "number": 3721
+            },
+            {
+              "hours": 0.0097,
+              "number": 3722
+            },
+            {
+              "hours": 0.0144,
+              "number": 3723
+            },
+            {
+              "hours": 0.1825,
+              "number": 3729
+            },
+            {
+              "hours": 0.2006,
+              "number": 3730
+            },
+            {
+              "hours": 0.195,
+              "number": 3731
+            },
+            {
+              "hours": 0.2969,
+              "number": 3732
+            },
+            {
+              "hours": 20.9033,
+              "number": 3734
+            },
+            {
+              "hours": 20.7403,
+              "number": 3735
+            },
+            {
+              "hours": 20.6261,
+              "number": 3736
+            },
+            {
+              "hours": 0.0117,
+              "number": 3737
+            },
+            {
+              "hours": 0.0125,
+              "number": 3739
+            },
+            {
+              "hours": 0.0361,
+              "number": 3740
+            },
+            {
+              "hours": 0.0119,
+              "number": 3741
+            },
+            {
+              "hours": 0.0386,
+              "number": 3742
+            },
+            {
+              "hours": 0.0167,
+              "number": 3743
+            },
+            {
+              "hours": 0.0744,
+              "number": 3744
+            },
+            {
+              "hours": 0.0156,
+              "number": 3745
+            },
+            {
+              "hours": 0.0311,
+              "number": 3746
+            },
+            {
+              "hours": 0.0117,
+              "number": 3747
+            },
+            {
+              "hours": 0.015,
+              "number": 3750
+            },
+            {
+              "hours": 0.0275,
+              "number": 3751
+            },
+            {
+              "hours": 1.0053,
+              "number": 3752
+            },
+            {
+              "hours": 0.0428,
+              "number": 3755
+            },
+            {
+              "hours": 0.0122,
+              "number": 3756
+            },
+            {
+              "hours": 0.0125,
+              "number": 3757
+            },
+            {
+              "hours": 0.0097,
+              "number": 3758
+            },
+            {
+              "hours": 0.0106,
+              "number": 3759
+            },
+            {
+              "hours": 0.0142,
+              "number": 3760
+            },
+            {
+              "hours": 0.0133,
+              "number": 3761
+            },
+            {
+              "hours": 0.0308,
+              "number": 3762
+            },
+            {
+              "hours": 0.0147,
+              "number": 3763
+            },
+            {
+              "hours": 0.0186,
+              "number": 3764
+            },
+            {
+              "hours": 0.0169,
+              "number": 3765
+            },
+            {
+              "hours": 0.0194,
+              "number": 3766
+            },
+            {
+              "hours": 0.0178,
+              "number": 3767
+            },
+            {
+              "hours": 0.0164,
+              "number": 3768
+            },
+            {
+              "hours": 19.8656,
+              "number": 3769
+            },
+            {
+              "hours": 0.0347,
+              "number": 3772
+            },
+            {
+              "hours": 0.0167,
+              "number": 3773
+            },
+            {
+              "hours": 0.0678,
+              "number": 3774
+            },
+            {
+              "hours": 0.0125,
+              "number": 3775
+            },
+            {
+              "hours": 0.0125,
+              "number": 3776
+            },
+            {
+              "hours": 2.9311,
+              "number": 3777
+            },
+            {
+              "hours": 0.0094,
+              "number": 3778
+            },
+            {
+              "hours": 0.0097,
+              "number": 3779
+            },
+            {
+              "hours": 0.0131,
+              "number": 3782
+            },
+            {
+              "hours": 0.0103,
+              "number": 3783
+            },
+            {
+              "hours": 0.0328,
+              "number": 3784
+            },
+            {
+              "hours": 0.0136,
+              "number": 3785
+            },
+            {
+              "hours": 0.0328,
+              "number": 3786
+            },
+            {
+              "hours": 0.0106,
+              "number": 3787
+            },
+            {
+              "hours": 0.0419,
+              "number": 3788
+            },
+            {
+              "hours": 0.0119,
+              "number": 3789
+            },
+            {
+              "hours": 0.0144,
+              "number": 3790
+            },
+            {
+              "hours": 0.0622,
+              "number": 3791
+            },
+            {
+              "hours": 0.0119,
+              "number": 3792
+            },
+            {
+              "hours": 0.0142,
+              "number": 3793
+            },
+            {
+              "hours": 0.0719,
+              "number": 3794
+            },
+            {
+              "hours": 0.0114,
+              "number": 3795
+            },
+            {
+              "hours": 0.0136,
+              "number": 3796
+            },
+            {
+              "hours": 0.0119,
+              "number": 3797
+            },
+            {
+              "hours": 0.0122,
+              "number": 3800
+            },
+            {
+              "hours": 0.0214,
+              "number": 3801
+            },
+            {
+              "hours": 0.0083,
+              "number": 3802
+            },
+            {
+              "hours": 0.0089,
+              "number": 3803
+            },
+            {
+              "hours": 0.0094,
+              "number": 3804
+            },
+            {
+              "hours": 0.0106,
+              "number": 3805
+            },
+            {
+              "hours": 0.0092,
+              "number": 3806
+            },
+            {
+              "hours": 0.0089,
+              "number": 3807
+            },
+            {
+              "hours": 0.0103,
+              "number": 3808
+            },
+            {
+              "hours": 0.0097,
+              "number": 3809
+            },
+            {
+              "hours": 0.0433,
+              "number": 3812
+            },
+            {
+              "hours": 0.0083,
+              "number": 3813
+            },
+            {
+              "hours": 0.0089,
+              "number": 3814
+            },
+            {
+              "hours": 0.0119,
+              "number": 3815
+            },
+            {
+              "hours": 0.0122,
+              "number": 3816
+            },
+            {
+              "hours": 0.0164,
+              "number": 3817
+            },
+            {
+              "hours": 0.0083,
+              "number": 3818
+            },
+            {
+              "hours": 0.0114,
+              "number": 3819
+            },
+            {
+              "hours": 0.0108,
+              "number": 3820
+            },
+            {
+              "hours": 0.0081,
+              "number": 3821
+            },
+            {
+              "hours": 0.0169,
+              "number": 3824
+            },
+            {
+              "hours": 0.0114,
+              "number": 3825
+            },
+            {
+              "hours": 0.0083,
+              "number": 3826
+            },
+            {
+              "hours": 0.01,
+              "number": 3827
+            },
+            {
+              "hours": 0.01,
+              "number": 3828
+            },
+            {
+              "hours": 0.0094,
+              "number": 3829
+            },
+            {
+              "hours": 0.0119,
+              "number": 3830
+            },
+            {
+              "hours": 0.0081,
+              "number": 3831
+            },
+            {
+              "hours": 0.0083,
+              "number": 3832
+            },
+            {
+              "hours": 0.01,
+              "number": 3833
+            },
+            {
+              "hours": 0.0511,
+              "number": 3838
+            },
+            {
+              "hours": 0.015,
+              "number": 3839
+            },
+            {
+              "hours": 0.0125,
+              "number": 3842
+            },
+            {
+              "hours": 0.01,
+              "number": 3843
+            },
+            {
+              "hours": 0.0136,
+              "number": 3844
+            },
+            {
+              "hours": 0.0264,
+              "number": 3845
+            },
+            {
+              "hours": 0.0103,
+              "number": 3846
+            },
+            {
+              "hours": 0.0128,
+              "number": 3847
+            },
+            {
+              "hours": 0.0228,
+              "number": 3848
+            },
+            {
+              "hours": 0.0111,
+              "number": 3849
+            },
+            {
+              "hours": 0.0328,
+              "number": 3850
+            },
+            {
+              "hours": 0.0172,
+              "number": 3853
+            },
+            {
+              "hours": 0.0586,
+              "number": 3854
+            },
+            {
+              "hours": 0.0106,
+              "number": 3856
+            },
+            {
+              "hours": 0.0106,
+              "number": 3859
+            },
+            {
+              "hours": 0.0556,
+              "number": 3860
+            },
+            {
+              "hours": 0.0103,
+              "number": 3861
+            },
+            {
+              "hours": 0.0253,
+              "number": 3862
+            },
+            {
+              "hours": 0.0494,
+              "number": 3863
+            },
+            {
+              "hours": 0.0108,
+              "number": 3864
+            },
+            {
+              "hours": 0.0494,
+              "number": 3865
+            },
+            {
+              "hours": 0.0975,
+              "number": 3866
+            },
+            {
+              "hours": 0.0531,
+              "number": 3867
+            },
+            {
+              "hours": 0.0083,
+              "number": 3868
+            },
+            {
+              "hours": 0.0086,
+              "number": 3869
+            },
+            {
+              "hours": 0.0608,
+              "number": 3870
+            },
+            {
+              "hours": 0.4931,
+              "number": 3871
+            },
+            {
+              "hours": 0.0369,
+              "number": 3872
+            },
+            {
+              "hours": 0.0083,
+              "number": 3873
+            },
+            {
+              "hours": 0.0075,
+              "number": 3874
+            },
+            {
+              "hours": 0.0308,
+              "number": 3875
+            },
+            {
+              "hours": 0.0086,
+              "number": 3876
+            },
+            {
+              "hours": 0.0092,
+              "number": 3877
+            },
+            {
+              "hours": 0.0075,
+              "number": 3878
+            },
+            {
+              "hours": 0.0222,
+              "number": 3879
+            },
+            {
+              "hours": 0.0103,
+              "number": 3880
+            },
+            {
+              "hours": 0.0172,
+              "number": 3883
+            },
+            {
+              "hours": 0.0311,
+              "number": 3884
+            },
+            {
+              "hours": 0.0092,
+              "number": 3885
+            },
+            {
+              "hours": 0.0114,
+              "number": 3887
+            },
+            {
+              "hours": 0.01,
+              "number": 3889
+            },
+            {
+              "hours": 0.0081,
+              "number": 3890
+            },
+            {
+              "hours": 0.0536,
+              "number": 3891
+            },
+            {
+              "hours": 0.0092,
+              "number": 3892
+            },
+            {
+              "hours": 0.0597,
+              "number": 3893
+            },
+            {
+              "hours": 0.025,
+              "number": 3894
+            },
+            {
+              "hours": 0.0778,
+              "number": 3895
+            },
+            {
+              "hours": 0.0108,
+              "number": 3896
+            },
+            {
+              "hours": 0.0089,
+              "number": 3897
+            },
+            {
+              "hours": 0.0108,
+              "number": 3898
+            },
+            {
+              "hours": 0.0708,
+              "number": 3899
+            },
+            {
+              "hours": 0.0297,
+              "number": 3900
+            }
+          ],
+          "merged": 714,
+          "merged_pr_numbers": [
+            3019,
+            3020,
+            3021,
+            3025,
+            3026,
+            3027,
+            3028,
+            3029,
+            3030,
+            3031,
+            3032,
+            3033,
+            3034,
+            3037,
+            3038,
+            3039,
+            3040,
+            3041,
+            3042,
+            3043,
+            3044,
+            3045,
+            3046,
+            3049,
+            3050,
+            3051,
+            3052,
+            3053,
+            3054,
+            3055,
+            3056,
+            3057,
+            3058,
+            3063,
+            3064,
+            3065,
+            3066,
+            3067,
+            3068,
+            3069,
+            3070,
+            3071,
+            3073,
+            3074,
+            3075,
+            3076,
+            3077,
+            3078,
+            3079,
+            3080,
+            3081,
+            3082,
+            3083,
+            3084,
+            3087,
+            3088,
+            3089,
+            3090,
+            3091,
+            3092,
+            3093,
+            3094,
+            3095,
+            3096,
+            3099,
+            3100,
+            3101,
+            3102,
+            3103,
+            3104,
+            3105,
+            3106,
+            3107,
+            3108,
+            3111,
+            3112,
+            3113,
+            3114,
+            3115,
+            3116,
+            3117,
+            3118,
+            3119,
+            3120,
+            3123,
+            3124,
+            3125,
+            3126,
+            3127,
+            3128,
+            3130,
+            3131,
+            3133,
+            3134,
+            3137,
+            3138,
+            3139,
+            3140,
+            3141,
+            3146,
+            3147,
+            3148,
+            3149,
+            3150,
+            3151,
+            3152,
+            3153,
+            3154,
+            3155,
+            3158,
+            3159,
+            3160,
+            3161,
+            3162,
+            3163,
+            3164,
+            3165,
+            3166,
+            3167,
+            3170,
+            3171,
+            3172,
+            3173,
+            3174,
+            3175,
+            3176,
+            3177,
+            3178,
+            3179,
+            3184,
+            3185,
+            3186,
+            3187,
+            3188,
+            3189,
+            3190,
+            3191,
+            3192,
+            3193,
+            3194,
+            3195,
+            3196,
+            3197,
+            3198,
+            3199,
+            3202,
+            3203,
+            3204,
+            3205,
+            3206,
+            3207,
+            3210,
+            3211,
+            3212,
+            3213,
+            3215,
+            3216,
+            3217,
+            3218,
+            3220,
+            3221,
+            3222,
+            3223,
+            3224,
+            3225,
+            3226,
+            3227,
+            3231,
+            3232,
+            3233,
+            3234,
+            3235,
+            3236,
+            3237,
+            3238,
+            3239,
+            3240,
+            3241,
+            3245,
+            3246,
+            3247,
+            3248,
+            3249,
+            3250,
+            3253,
+            3254,
+            3255,
+            3256,
+            3257,
+            3258,
+            3259,
+            3260,
+            3261,
+            3264,
+            3267,
+            3268,
+            3269,
+            3270,
+            3271,
+            3272,
+            3273,
+            3274,
+            3275,
+            3276,
+            3277,
+            3278,
+            3279,
+            3280,
+            3281,
+            3282,
+            3283,
+            3284,
+            3285,
+            3286,
+            3289,
+            3290,
+            3293,
+            3294,
+            3295,
+            3296,
+            3297,
+            3298,
+            3299,
+            3300,
+            3301,
+            3302,
+            3303,
+            3304,
+            3305,
+            3306,
+            3307,
+            3308,
+            3309,
+            3310,
+            3311,
+            3312,
+            3313,
+            3314,
+            3317,
+            3318,
+            3319,
+            3320,
+            3321,
+            3322,
+            3323,
+            3324,
+            3325,
+            3326,
+            3327,
+            3334,
+            3335,
+            3336,
+            3337,
+            3338,
+            3339,
+            3340,
+            3341,
+            3342,
+            3343,
+            3344,
+            3345,
+            3346,
+            3348,
+            3349,
+            3351,
+            3352,
+            3353,
+            3354,
+            3355,
+            3356,
+            3357,
+            3358,
+            3359,
+            3360,
+            3361,
+            3362,
+            3363,
+            3364,
+            3365,
+            3366,
+            3373,
+            3374,
+            3375,
+            3376,
+            3377,
+            3378,
+            3379,
+            3380,
+            3381,
+            3382,
+            3383,
+            3384,
+            3385,
+            3386,
+            3387,
+            3388,
+            3389,
+            3390,
+            3391,
+            3392,
+            3397,
+            3398,
+            3399,
+            3400,
+            3401,
+            3402,
+            3403,
+            3404,
+            3405,
+            3406,
+            3407,
+            3408,
+            3409,
+            3410,
+            3412,
+            3413,
+            3416,
+            3417,
+            3418,
+            3419,
+            3420,
+            3421,
+            3424,
+            3425,
+            3426,
+            3427,
+            3428,
+            3429,
+            3430,
+            3431,
+            3432,
+            3433,
+            3434,
+            3435,
+            3436,
+            3437,
+            3438,
+            3439,
+            3442,
+            3443,
+            3444,
+            3445,
+            3446,
+            3447,
+            3448,
+            3449,
+            3450,
+            3451,
+            3452,
+            3453,
+            3457,
+            3458,
+            3459,
+            3460,
+            3461,
+            3462,
+            3463,
+            3464,
+            3465,
+            3466,
+            3468,
+            3471,
+            3472,
+            3475,
+            3476,
+            3477,
+            3478,
+            3479,
+            3480,
+            3481,
+            3482,
+            3483,
+            3484,
+            3485,
+            3486,
+            3487,
+            3488,
+            3489,
+            3490,
+            3491,
+            3492,
+            3495,
+            3496,
+            3497,
+            3498,
+            3499,
+            3500,
+            3501,
+            3502,
+            3503,
+            3504,
+            3505,
+            3508,
+            3509,
+            3510,
+            3511,
+            3512,
+            3513,
+            3514,
+            3515,
+            3516,
+            3517,
+            3520,
+            3521,
+            3522,
+            3523,
+            3524,
+            3525,
+            3526,
+            3527,
+            3528,
+            3529,
+            3532,
+            3533,
+            3534,
+            3535,
+            3536,
+            3537,
+            3538,
+            3539,
+            3540,
+            3541,
+            3542,
+            3545,
+            3546,
+            3547,
+            3548,
+            3549,
+            3550,
+            3551,
+            3552,
+            3553,
+            3554,
+            3557,
+            3558,
+            3559,
+            3560,
+            3561,
+            3562,
+            3563,
+            3564,
+            3565,
+            3566,
+            3569,
+            3570,
+            3571,
+            3572,
+            3573,
+            3574,
+            3575,
+            3576,
+            3577,
+            3578,
+            3583,
+            3584,
+            3585,
+            3586,
+            3587,
+            3588,
+            3589,
+            3590,
+            3591,
+            3592,
+            3593,
+            3594,
+            3595,
+            3596,
+            3597,
+            3598,
+            3599,
+            3600,
+            3603,
+            3604,
+            3605,
+            3606,
+            3607,
+            3608,
+            3609,
+            3610,
+            3611,
+            3612,
+            3613,
+            3614,
+            3619,
+            3620,
+            3621,
+            3622,
+            3623,
+            3624,
+            3625,
+            3626,
+            3627,
+            3628,
+            3629,
+            3630,
+            3631,
+            3632,
+            3633,
+            3634,
+            3635,
+            3636,
+            3637,
+            3638,
+            3641,
+            3642,
+            3643,
+            3644,
+            3645,
+            3646,
+            3647,
+            3648,
+            3649,
+            3650,
+            3653,
+            3654,
+            3655,
+            3656,
+            3657,
+            3658,
+            3660,
+            3661,
+            3662,
+            3663,
+            3666,
+            3667,
+            3668,
+            3669,
+            3670,
+            3671,
+            3672,
+            3673,
+            3674,
+            3675,
+            3678,
+            3679,
+            3680,
+            3681,
+            3682,
+            3683,
+            3684,
+            3685,
+            3686,
+            3687,
+            3690,
+            3691,
+            3692,
+            3693,
+            3694,
+            3695,
+            3696,
+            3697,
+            3698,
+            3699,
+            3704,
+            3705,
+            3706,
+            3707,
+            3708,
+            3709,
+            3710,
+            3711,
+            3712,
+            3713,
+            3714,
+            3715,
+            3716,
+            3717,
+            3718,
+            3719,
+            3720,
+            3721,
+            3722,
+            3723,
+            3729,
+            3730,
+            3731,
+            3732,
+            3734,
+            3735,
+            3736,
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900
+          ],
+          "opened": 722,
+          "opened_pr_numbers": [
+            3019,
+            3020,
+            3021,
+            3025,
+            3026,
+            3027,
+            3028,
+            3029,
+            3030,
+            3031,
+            3032,
+            3033,
+            3034,
+            3037,
+            3038,
+            3039,
+            3040,
+            3041,
+            3042,
+            3043,
+            3044,
+            3045,
+            3046,
+            3049,
+            3050,
+            3051,
+            3052,
+            3053,
+            3054,
+            3055,
+            3056,
+            3057,
+            3058,
+            3063,
+            3064,
+            3065,
+            3066,
+            3067,
+            3068,
+            3069,
+            3070,
+            3071,
+            3072,
+            3073,
+            3074,
+            3075,
+            3076,
+            3077,
+            3078,
+            3079,
+            3080,
+            3081,
+            3082,
+            3083,
+            3084,
+            3087,
+            3088,
+            3089,
+            3090,
+            3091,
+            3092,
+            3093,
+            3094,
+            3095,
+            3096,
+            3099,
+            3100,
+            3101,
+            3102,
+            3103,
+            3104,
+            3105,
+            3106,
+            3107,
+            3108,
+            3111,
+            3112,
+            3113,
+            3114,
+            3115,
+            3116,
+            3117,
+            3118,
+            3119,
+            3120,
+            3123,
+            3124,
+            3125,
+            3126,
+            3127,
+            3128,
+            3129,
+            3130,
+            3131,
+            3133,
+            3134,
+            3137,
+            3138,
+            3139,
+            3140,
+            3141,
+            3146,
+            3147,
+            3148,
+            3149,
+            3150,
+            3151,
+            3152,
+            3153,
+            3154,
+            3155,
+            3158,
+            3159,
+            3160,
+            3161,
+            3162,
+            3163,
+            3164,
+            3165,
+            3166,
+            3167,
+            3170,
+            3171,
+            3172,
+            3173,
+            3174,
+            3175,
+            3176,
+            3177,
+            3178,
+            3179,
+            3184,
+            3185,
+            3186,
+            3187,
+            3188,
+            3189,
+            3190,
+            3191,
+            3192,
+            3193,
+            3194,
+            3195,
+            3196,
+            3197,
+            3198,
+            3199,
+            3202,
+            3203,
+            3204,
+            3205,
+            3206,
+            3207,
+            3210,
+            3211,
+            3212,
+            3213,
+            3215,
+            3216,
+            3217,
+            3218,
+            3219,
+            3220,
+            3221,
+            3222,
+            3223,
+            3224,
+            3225,
+            3226,
+            3227,
+            3231,
+            3232,
+            3233,
+            3234,
+            3235,
+            3236,
+            3237,
+            3238,
+            3239,
+            3240,
+            3241,
+            3245,
+            3246,
+            3247,
+            3248,
+            3249,
+            3250,
+            3253,
+            3254,
+            3255,
+            3256,
+            3257,
+            3258,
+            3259,
+            3260,
+            3261,
+            3264,
+            3267,
+            3268,
+            3269,
+            3270,
+            3271,
+            3272,
+            3273,
+            3274,
+            3275,
+            3276,
+            3277,
+            3278,
+            3279,
+            3280,
+            3281,
+            3282,
+            3283,
+            3284,
+            3285,
+            3286,
+            3289,
+            3290,
+            3293,
+            3294,
+            3295,
+            3296,
+            3297,
+            3298,
+            3299,
+            3300,
+            3301,
+            3302,
+            3303,
+            3304,
+            3305,
+            3306,
+            3307,
+            3308,
+            3309,
+            3310,
+            3311,
+            3312,
+            3313,
+            3314,
+            3317,
+            3318,
+            3319,
+            3320,
+            3321,
+            3322,
+            3323,
+            3324,
+            3325,
+            3326,
+            3327,
+            3334,
+            3335,
+            3336,
+            3337,
+            3338,
+            3339,
+            3340,
+            3341,
+            3342,
+            3343,
+            3344,
+            3345,
+            3346,
+            3347,
+            3348,
+            3349,
+            3350,
+            3351,
+            3352,
+            3353,
+            3354,
+            3355,
+            3356,
+            3357,
+            3358,
+            3359,
+            3360,
+            3361,
+            3362,
+            3363,
+            3364,
+            3365,
+            3366,
+            3373,
+            3374,
+            3375,
+            3376,
+            3377,
+            3378,
+            3379,
+            3380,
+            3381,
+            3382,
+            3383,
+            3384,
+            3385,
+            3386,
+            3387,
+            3388,
+            3389,
+            3390,
+            3391,
+            3392,
+            3397,
+            3398,
+            3399,
+            3400,
+            3401,
+            3402,
+            3403,
+            3404,
+            3405,
+            3406,
+            3407,
+            3408,
+            3409,
+            3410,
+            3411,
+            3412,
+            3413,
+            3416,
+            3417,
+            3418,
+            3419,
+            3420,
+            3421,
+            3424,
+            3425,
+            3426,
+            3427,
+            3428,
+            3429,
+            3430,
+            3431,
+            3432,
+            3433,
+            3434,
+            3435,
+            3436,
+            3437,
+            3438,
+            3439,
+            3442,
+            3443,
+            3444,
+            3445,
+            3446,
+            3447,
+            3448,
+            3449,
+            3450,
+            3451,
+            3452,
+            3453,
+            3454,
+            3457,
+            3458,
+            3459,
+            3460,
+            3461,
+            3462,
+            3463,
+            3464,
+            3465,
+            3466,
+            3468,
+            3471,
+            3472,
+            3475,
+            3476,
+            3477,
+            3478,
+            3479,
+            3480,
+            3481,
+            3482,
+            3483,
+            3484,
+            3485,
+            3486,
+            3487,
+            3488,
+            3489,
+            3490,
+            3491,
+            3492,
+            3495,
+            3496,
+            3497,
+            3498,
+            3499,
+            3500,
+            3501,
+            3502,
+            3503,
+            3504,
+            3505,
+            3508,
+            3509,
+            3510,
+            3511,
+            3512,
+            3513,
+            3514,
+            3515,
+            3516,
+            3517,
+            3520,
+            3521,
+            3522,
+            3523,
+            3524,
+            3525,
+            3526,
+            3527,
+            3528,
+            3529,
+            3532,
+            3533,
+            3534,
+            3535,
+            3536,
+            3537,
+            3538,
+            3539,
+            3540,
+            3541,
+            3542,
+            3545,
+            3546,
+            3547,
+            3548,
+            3549,
+            3550,
+            3551,
+            3552,
+            3553,
+            3554,
+            3557,
+            3558,
+            3559,
+            3560,
+            3561,
+            3562,
+            3563,
+            3564,
+            3565,
+            3566,
+            3569,
+            3570,
+            3571,
+            3572,
+            3573,
+            3574,
+            3575,
+            3576,
+            3577,
+            3578,
+            3583,
+            3584,
+            3585,
+            3586,
+            3587,
+            3588,
+            3589,
+            3590,
+            3591,
+            3592,
+            3593,
+            3594,
+            3595,
+            3596,
+            3597,
+            3598,
+            3599,
+            3600,
+            3603,
+            3604,
+            3605,
+            3606,
+            3607,
+            3608,
+            3609,
+            3610,
+            3611,
+            3612,
+            3613,
+            3614,
+            3619,
+            3620,
+            3621,
+            3622,
+            3623,
+            3624,
+            3625,
+            3626,
+            3627,
+            3628,
+            3629,
+            3630,
+            3631,
+            3632,
+            3633,
+            3634,
+            3635,
+            3636,
+            3637,
+            3638,
+            3641,
+            3642,
+            3643,
+            3644,
+            3645,
+            3646,
+            3647,
+            3648,
+            3649,
+            3650,
+            3653,
+            3654,
+            3655,
+            3656,
+            3657,
+            3658,
+            3660,
+            3661,
+            3662,
+            3663,
+            3666,
+            3667,
+            3668,
+            3669,
+            3670,
+            3671,
+            3672,
+            3673,
+            3674,
+            3675,
+            3678,
+            3679,
+            3680,
+            3681,
+            3682,
+            3683,
+            3684,
+            3685,
+            3686,
+            3687,
+            3690,
+            3691,
+            3692,
+            3693,
+            3694,
+            3695,
+            3696,
+            3697,
+            3698,
+            3699,
+            3704,
+            3705,
+            3706,
+            3707,
+            3708,
+            3709,
+            3710,
+            3711,
+            3712,
+            3713,
+            3714,
+            3715,
+            3716,
+            3717,
+            3718,
+            3719,
+            3720,
+            3721,
+            3722,
+            3723,
+            3729,
+            3730,
+            3731,
+            3732,
+            3734,
+            3735,
+            3736,
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.06,
+            "sample_size": 714
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 722,
+            "known_unreviewed_prs": 722,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.0208,
+              "number": 3716
+            },
+            {
+              "hours": 0.015,
+              "number": 3717
+            },
+            {
+              "hours": 0.0239,
+              "number": 3718
+            },
+            {
+              "hours": 0.0228,
+              "number": 3719
+            },
+            {
+              "hours": 0.0186,
+              "number": 3720
+            },
+            {
+              "hours": 0.0183,
+              "number": 3721
+            },
+            {
+              "hours": 0.0097,
+              "number": 3722
+            },
+            {
+              "hours": 0.0144,
+              "number": 3723
+            },
+            {
+              "hours": 0.1825,
+              "number": 3729
+            },
+            {
+              "hours": 0.2006,
+              "number": 3730
+            },
+            {
+              "hours": 0.195,
+              "number": 3731
+            },
+            {
+              "hours": 0.2969,
+              "number": 3732
+            },
+            {
+              "hours": 20.9033,
+              "number": 3734
+            },
+            {
+              "hours": 20.7403,
+              "number": 3735
+            },
+            {
+              "hours": 20.6261,
+              "number": 3736
+            },
+            {
+              "hours": 0.0117,
+              "number": 3737
+            },
+            {
+              "hours": 0.0125,
+              "number": 3739
+            },
+            {
+              "hours": 0.0361,
+              "number": 3740
+            },
+            {
+              "hours": 0.0119,
+              "number": 3741
+            },
+            {
+              "hours": 0.0386,
+              "number": 3742
+            },
+            {
+              "hours": 0.0167,
+              "number": 3743
+            },
+            {
+              "hours": 0.0744,
+              "number": 3744
+            },
+            {
+              "hours": 0.0156,
+              "number": 3745
+            },
+            {
+              "hours": 0.0311,
+              "number": 3746
+            },
+            {
+              "hours": 0.0117,
+              "number": 3747
+            },
+            {
+              "hours": 0.015,
+              "number": 3750
+            },
+            {
+              "hours": 0.0275,
+              "number": 3751
+            },
+            {
+              "hours": 1.0053,
+              "number": 3752
+            },
+            {
+              "hours": 0.0428,
+              "number": 3755
+            },
+            {
+              "hours": 0.0122,
+              "number": 3756
+            },
+            {
+              "hours": 0.0125,
+              "number": 3757
+            },
+            {
+              "hours": 0.0097,
+              "number": 3758
+            },
+            {
+              "hours": 0.0106,
+              "number": 3759
+            },
+            {
+              "hours": 0.0142,
+              "number": 3760
+            },
+            {
+              "hours": 0.0133,
+              "number": 3761
+            },
+            {
+              "hours": 0.0308,
+              "number": 3762
+            },
+            {
+              "hours": 0.0147,
+              "number": 3763
+            },
+            {
+              "hours": 0.0186,
+              "number": 3764
+            },
+            {
+              "hours": 0.0169,
+              "number": 3765
+            },
+            {
+              "hours": 0.0194,
+              "number": 3766
+            },
+            {
+              "hours": 0.0178,
+              "number": 3767
+            },
+            {
+              "hours": 0.0164,
+              "number": 3768
+            },
+            {
+              "hours": 19.8656,
+              "number": 3769
+            },
+            {
+              "hours": 0.0347,
+              "number": 3772
+            },
+            {
+              "hours": 0.0167,
+              "number": 3773
+            },
+            {
+              "hours": 0.0678,
+              "number": 3774
+            },
+            {
+              "hours": 0.0125,
+              "number": 3775
+            },
+            {
+              "hours": 0.0125,
+              "number": 3776
+            },
+            {
+              "hours": 2.9311,
+              "number": 3777
+            },
+            {
+              "hours": 0.0094,
+              "number": 3778
+            },
+            {
+              "hours": 0.0097,
+              "number": 3779
+            },
+            {
+              "hours": 0.0131,
+              "number": 3782
+            },
+            {
+              "hours": 0.0103,
+              "number": 3783
+            },
+            {
+              "hours": 0.0328,
+              "number": 3784
+            },
+            {
+              "hours": 0.0136,
+              "number": 3785
+            },
+            {
+              "hours": 0.0328,
+              "number": 3786
+            },
+            {
+              "hours": 0.0106,
+              "number": 3787
+            },
+            {
+              "hours": 0.0419,
+              "number": 3788
+            },
+            {
+              "hours": 0.0119,
+              "number": 3789
+            },
+            {
+              "hours": 0.0144,
+              "number": 3790
+            },
+            {
+              "hours": 0.0622,
+              "number": 3791
+            },
+            {
+              "hours": 0.0119,
+              "number": 3792
+            },
+            {
+              "hours": 0.0142,
+              "number": 3793
+            },
+            {
+              "hours": 0.0719,
+              "number": 3794
+            },
+            {
+              "hours": 0.0114,
+              "number": 3795
+            },
+            {
+              "hours": 0.0136,
+              "number": 3796
+            },
+            {
+              "hours": 0.0119,
+              "number": 3797
+            },
+            {
+              "hours": 0.0122,
+              "number": 3800
+            },
+            {
+              "hours": 0.0214,
+              "number": 3801
+            },
+            {
+              "hours": 0.0083,
+              "number": 3802
+            },
+            {
+              "hours": 0.0089,
+              "number": 3803
+            },
+            {
+              "hours": 0.0094,
+              "number": 3804
+            },
+            {
+              "hours": 0.0106,
+              "number": 3805
+            },
+            {
+              "hours": 0.0092,
+              "number": 3806
+            },
+            {
+              "hours": 0.0089,
+              "number": 3807
+            },
+            {
+              "hours": 0.0103,
+              "number": 3808
+            },
+            {
+              "hours": 0.0097,
+              "number": 3809
+            },
+            {
+              "hours": 0.0433,
+              "number": 3812
+            },
+            {
+              "hours": 0.0083,
+              "number": 3813
+            },
+            {
+              "hours": 0.0089,
+              "number": 3814
+            },
+            {
+              "hours": 0.0119,
+              "number": 3815
+            },
+            {
+              "hours": 0.0122,
+              "number": 3816
+            },
+            {
+              "hours": 0.0164,
+              "number": 3817
+            },
+            {
+              "hours": 0.0083,
+              "number": 3818
+            },
+            {
+              "hours": 0.0114,
+              "number": 3819
+            },
+            {
+              "hours": 0.0108,
+              "number": 3820
+            },
+            {
+              "hours": 0.0081,
+              "number": 3821
+            },
+            {
+              "hours": 0.0169,
+              "number": 3824
+            },
+            {
+              "hours": 0.0114,
+              "number": 3825
+            },
+            {
+              "hours": 0.0083,
+              "number": 3826
+            },
+            {
+              "hours": 0.01,
+              "number": 3827
+            },
+            {
+              "hours": 0.01,
+              "number": 3828
+            },
+            {
+              "hours": 0.0094,
+              "number": 3829
+            },
+            {
+              "hours": 0.0119,
+              "number": 3830
+            },
+            {
+              "hours": 0.0081,
+              "number": 3831
+            },
+            {
+              "hours": 0.0083,
+              "number": 3832
+            },
+            {
+              "hours": 0.01,
+              "number": 3833
+            },
+            {
+              "hours": 0.0511,
+              "number": 3838
+            },
+            {
+              "hours": 0.015,
+              "number": 3839
+            },
+            {
+              "hours": 0.0125,
+              "number": 3842
+            },
+            {
+              "hours": 0.01,
+              "number": 3843
+            },
+            {
+              "hours": 0.0136,
+              "number": 3844
+            },
+            {
+              "hours": 0.0264,
+              "number": 3845
+            },
+            {
+              "hours": 0.0103,
+              "number": 3846
+            },
+            {
+              "hours": 0.0128,
+              "number": 3847
+            },
+            {
+              "hours": 0.0228,
+              "number": 3848
+            },
+            {
+              "hours": 0.0111,
+              "number": 3849
+            },
+            {
+              "hours": 0.0328,
+              "number": 3850
+            },
+            {
+              "hours": 0.0172,
+              "number": 3853
+            },
+            {
+              "hours": 0.0586,
+              "number": 3854
+            },
+            {
+              "hours": 0.0106,
+              "number": 3856
+            },
+            {
+              "hours": 0.0106,
+              "number": 3859
+            },
+            {
+              "hours": 0.0556,
+              "number": 3860
+            },
+            {
+              "hours": 0.0103,
+              "number": 3861
+            },
+            {
+              "hours": 0.0253,
+              "number": 3862
+            },
+            {
+              "hours": 0.0494,
+              "number": 3863
+            },
+            {
+              "hours": 0.0108,
+              "number": 3864
+            },
+            {
+              "hours": 0.0494,
+              "number": 3865
+            },
+            {
+              "hours": 0.0975,
+              "number": 3866
+            },
+            {
+              "hours": 0.0531,
+              "number": 3867
+            },
+            {
+              "hours": 0.0083,
+              "number": 3868
+            },
+            {
+              "hours": 0.0086,
+              "number": 3869
+            },
+            {
+              "hours": 0.0608,
+              "number": 3870
+            },
+            {
+              "hours": 0.4931,
+              "number": 3871
+            },
+            {
+              "hours": 0.0369,
+              "number": 3872
+            },
+            {
+              "hours": 0.0083,
+              "number": 3873
+            },
+            {
+              "hours": 0.0075,
+              "number": 3874
+            },
+            {
+              "hours": 0.0308,
+              "number": 3875
+            },
+            {
+              "hours": 0.0086,
+              "number": 3876
+            },
+            {
+              "hours": 0.0092,
+              "number": 3877
+            },
+            {
+              "hours": 0.0075,
+              "number": 3878
+            },
+            {
+              "hours": 0.0222,
+              "number": 3879
+            },
+            {
+              "hours": 0.0103,
+              "number": 3880
+            },
+            {
+              "hours": 0.0172,
+              "number": 3883
+            },
+            {
+              "hours": 0.0311,
+              "number": 3884
+            },
+            {
+              "hours": 0.0092,
+              "number": 3885
+            },
+            {
+              "hours": 0.0114,
+              "number": 3887
+            },
+            {
+              "hours": 0.01,
+              "number": 3889
+            },
+            {
+              "hours": 0.0081,
+              "number": 3890
+            },
+            {
+              "hours": 0.0536,
+              "number": 3891
+            },
+            {
+              "hours": 0.0092,
+              "number": 3892
+            },
+            {
+              "hours": 0.0597,
+              "number": 3893
+            },
+            {
+              "hours": 0.025,
+              "number": 3894
+            },
+            {
+              "hours": 0.0778,
+              "number": 3895
+            },
+            {
+              "hours": 0.0108,
+              "number": 3896
+            },
+            {
+              "hours": 0.0089,
+              "number": 3897
+            },
+            {
+              "hours": 0.0108,
+              "number": 3898
+            },
+            {
+              "hours": 0.0708,
+              "number": 3899
+            },
+            {
+              "hours": 0.0297,
+              "number": 3900
+            }
+          ],
+          "merged": 149,
+          "merged_pr_numbers": [
+            3716,
+            3717,
+            3718,
+            3719,
+            3720,
+            3721,
+            3722,
+            3723,
+            3729,
+            3730,
+            3731,
+            3732,
+            3734,
+            3735,
+            3736,
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900
+          ],
+          "opened": 150,
+          "opened_pr_numbers": [
+            3716,
+            3717,
+            3718,
+            3719,
+            3720,
+            3721,
+            3722,
+            3723,
+            3729,
+            3730,
+            3731,
+            3732,
+            3734,
+            3735,
+            3736,
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.07,
+            "sample_size": 149
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-profile": {
+      "open_pr_numbers": [
+        35,
+        37
+      ],
+      "open_prs": 2,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 1,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-profile/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.0169,
+              "number": 41
+            }
+          ],
+          "merged": 1,
+          "merged_pr_numbers": [
+            41
+          ],
+          "opened": 1,
+          "opened_pr_numbers": [
+            41
+          ],
+          "time_to_merge": {
+            "median_hours": 0.02,
+            "p90_hours": 0.02,
+            "sample_size": 1
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-skills": {
+      "open_pr_numbers": [
+        45,
+        46,
+        51,
+        63
+      ],
+      "open_prs": 4,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 4,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-skills/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 4,
+            "known_unreviewed_prs": 4,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 4,
+            "known_unreviewed_prs": 4,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.02,
+              "number": 59
+            },
+            {
+              "hours": 0.0467,
+              "number": 60
+            },
+            {
+              "hours": 0.0069,
+              "number": 62
+            }
+          ],
+          "merged": 3,
+          "merged_pr_numbers": [
+            59,
+            60,
+            62
+          ],
+          "opened": 4,
+          "opened_pr_numbers": [
+            59,
+            60,
+            62,
+            63
+          ],
+          "time_to_merge": {
+            "median_hours": 0.02,
+            "p90_hours": 0.05,
+            "sample_size": 3
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 4,
+            "known_unreviewed_prs": 4,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    },
+    "opensiro/vsm-oss-organization": {
+      "open_pr_numbers": [
+        191,
+        197,
+        199,
+        201,
+        223,
+        224,
+        235,
+        273,
+        275,
+        282,
+        286,
+        339,
+        342,
+        350
+      ],
+      "open_prs": 14,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 25,
+      "source": "https://api.github.com/repos/opensiro/vsm-oss-organization/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 25,
+            "known_unreviewed_prs": 25,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [
+            338,
+            349
+          ],
+          "closed_without_merge": 2,
+          "first_review_latency": {
+            "complete_review_histories": 25,
+            "known_unreviewed_prs": 25,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.0386,
+              "number": 318
+            },
+            {
+              "hours": 0.0475,
+              "number": 319
+            },
+            {
+              "hours": 0.0164,
+              "number": 320
+            },
+            {
+              "hours": 0.0111,
+              "number": 321
+            },
+            {
+              "hours": 0.2047,
+              "number": 322
+            },
+            {
+              "hours": 2.5156,
+              "number": 324
+            },
+            {
+              "hours": 0.0181,
+              "number": 325
+            },
+            {
+              "hours": 0.0111,
+              "number": 326
+            },
+            {
+              "hours": 0.0111,
+              "number": 327
+            },
+            {
+              "hours": 0.0344,
+              "number": 328
+            },
+            {
+              "hours": 0.0278,
+              "number": 329
+            },
+            {
+              "hours": 0.0125,
+              "number": 331
+            },
+            {
+              "hours": 0.1547,
+              "number": 332
+            },
+            {
+              "hours": 0.0153,
+              "number": 333
+            },
+            {
+              "hours": 0.0339,
+              "number": 335
+            },
+            {
+              "hours": 0.0564,
+              "number": 336
+            },
+            {
+              "hours": 0.0119,
+              "number": 337
+            },
+            {
+              "hours": 0.0125,
+              "number": 340
+            },
+            {
+              "hours": 0.0325,
+              "number": 341
+            },
+            {
+              "hours": 4.0322,
+              "number": 343
+            }
+          ],
+          "merged": 20,
+          "merged_pr_numbers": [
+            318,
+            319,
+            320,
+            321,
+            322,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            331,
+            332,
+            333,
+            335,
+            336,
+            337,
+            340,
+            341,
+            343
+          ],
+          "opened": 25,
+          "opened_pr_numbers": [
+            318,
+            319,
+            320,
+            321,
+            322,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            331,
+            332,
+            333,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            349,
+            350
+          ],
+          "time_to_merge": {
+            "median_hours": 0.03,
+            "p90_hours": 0.2,
+            "sample_size": 20
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 25,
+            "known_unreviewed_prs": 25,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 1,
+          "opened_pr_numbers": [
+            350
+          ],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    }
+  },
+  "review_definition": "first submitted non-author user review; excludes PENDING, author, bots and ordinary PR issue comments",
+  "schema_version": 1,
+  "scope": [
+    "opensiro/vsm-harness-profile",
+    "opensiro/vsm-harness-skills",
+    "opensiro/vsm-harness-index",
+    "opensiro/awesome-vsm-harness",
+    "opensiro/upstream",
+    "opensiro/vsm-oss-organization"
+  ],
+  "source": "GitHub public REST API /pulls and /pulls/{number}/reviews",
+  "source_completeness_rule": "PR event counts and open stock are complete only with exhaustive API pagination; missing review histories null review latency, not PR counts",
+  "window_semantics": "(collected_at - window, collected_at], UTC; event counts not stock delta",
+  "windows": [
+    "24h",
+    "7d",
+    "30d"
+  ]
+}
