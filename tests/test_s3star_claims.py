@@ -37,7 +37,7 @@ class InMemoryGitHub:
             key = "refs/" + path[len("/git/ref/"):]
             if key not in self.refs:
                 raise s.GitHubError(404, "not found")
-            return {"object": {"sha": self.refs[key]}}
+            return {"ref": key, "object": {"type": "commit", "sha": self.refs[key]}}
         if method == "GET" and path.startswith("/git/commits/"):
             return self.commits[path.split("/")[-1]]
         if method == "GET" and path.startswith("/contents/"):
@@ -163,13 +163,179 @@ class S3StarClaimTests(unittest.TestCase):
         with self.assertRaisesRegex(s.AuditLockError, "unassigned"):
             s.claim(self.api, dict(P, epoch=1, claim_id="claim-context-d", actor="audit-context-d"))
 
+    def record(self, payload, event):
+        commit = self.api.refs[s.reference(payload, event)]
+        return self.api.files[(commit, s.record_path(payload, event))]
+
+    def handoff(self):
+        new = dict(P, epoch=1, claim_id="claim-context-b", actor="audit-context-b")
+        key = "records/s3star/handoffs/" + s.base(P) + ".json"
+        data = dict(schema="s3star-handoff-v1", active_epoch=1, previous_claim_id=P["claim_id"],
+                    next_claim_id=new["claim_id"], next_actor=new["actor"],
+                    authorization_pr="https://github.com/opensiro/vsm-oss-organization/pull/999")
+        self.api.files[("f" * 40, key)] = data
+        return new, data
+
+    def test_verified_coverage_binds_requested_identity_and_frozen_scope(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "FINDING", ISSUE)
+        before = self.api.refs.copy()
+        for key, value in (("index_sha", "c" * 40), ("source_sha", "d" * 40),
+                           ("manifest", P["manifest"] + "0"), ("claim_id", "claim-other"),
+                           ("actor", "audit-context-other"), ("epoch", 1), ("row", True),
+                           ("batch", 1302.0), ("epoch", False), ("source_sha", None)):
+            with self.subTest(key=key), self.assertRaises(s.AuditLockError):
+                s.verify_slots(self.api, [dict(P, **{key: value})])
+        self.assertEqual(self.api.refs, before)
+        r = s.verify_slots(self.api, [P, P])
+        self.assertEqual((r["unique"], r["pinned"], r["supplements"]), (1, 1, 1))
+
+    def test_original_revision_lengths_are_distinct_from_index_revision(self):
+        for size in (39, 41, 63, 65):
+            with self.subTest(size=size), self.assertRaises(s.AuditLockError):
+                s.claim(self.api, dict(P, source_sha="c" * size))
+        with self.assertRaises(s.AuditLockError):
+            s.claim(self.api, dict(P, index_sha="b" * 64))
+        payload = dict(P, source_sha=P["source_sha"] + "F" * 24)
+        s.claim(self.api, payload)
+        s.finalize(self.api, payload, "INSUFFICIENT", ISSUE)
+        self.assertEqual(s.verify_slots(self.api, [payload])["pinned"], 1)
+        with self.assertRaises(s.AuditLockError):
+            s.verify_slots(self.api, [P])
+
+    def test_corrupt_matching_records_are_not_a_verified_pair(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "PASS", ISSUE)
+        first, last = self.record(P, "claim"), self.record(P, "terminal")
+        scope = {k: P[k] for k in ("wave", "batch", "kind", "row")}
+        for key, value in (("actor", "AI"), ("claim_id", None), ("source_sha", "main"),
+                           ("index_sha", "sha"), ("manifest", "unverified")):
+            first[key] = last[key] = value
+            with self.subTest(key=key), self.assertRaises(s.AuditLockError):
+                s.verify_slots(self.api, [scope])
+            del first[key], last[key]
+            with self.subTest(missing=key), self.assertRaises(s.AuditLockError):
+                s.verify_slots(self.api, [scope])
+            first[key] = last[key] = P[key]
+        for key, values in (("evidence_url", [None, "https://example.org/", ISSUE + "#issuecomment-0"]),
+                            ("outcome", [None, "NOT_A_VERDICT", ""])):
+            saved = last.pop(key)
+            with self.subTest(missing=key), self.assertRaises(s.AuditLockError):
+                s.verify_slots(self.api, [P])
+            for value in values:
+                last[key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(s.AuditLockError):
+                    s.verify_slots(self.api, [P])
+            last[key] = saved
+        last["slot"]["row"] = True
+        with self.assertRaises(s.AuditLockError):
+            s.verify_slots(self.api, [P])
+
+    def test_readback_checks_handoff_identity_and_predecessor_evidence(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "YIELDED", ISSUE)
+        next_owner, handoff = self.handoff()
+        with self.assertRaises(s.AuditLockError):
+            s.claim(self.api, dict(next_owner, index_sha="d" * 40))
+        terminal = self.record(P, "terminal")
+        terminal["actor"] = "unrelated-actor"
+        with self.assertRaises(s.AuditLockError):
+            s.claim(self.api, next_owner)
+        terminal["actor"] = P["actor"]
+        s.claim(self.api, next_owner)
+        s.finalize(self.api, next_owner, "PASS", ISSUE)
+        self.assertEqual(s.verify_slots(self.api, [next_owner])["pinned"], 1)
+        with self.assertRaises(s.AuditLockError):
+            s.verify_slots(self.api, [P])
+        handoff["next_actor"] = "other-actor"
+        with self.assertRaises(s.AuditLockError):
+            s.verify_slots(self.api, [next_owner])
+        with self.assertRaises(s.AuditLockError):
+            s.finalize(self.api, next_owner, "PASS", ISSUE)
+
+    def test_discovery_cannot_hide_a_changed_successor_snapshot(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "YIELDED", ISSUE)
+        new, _ = self.handoff()
+        s.claim(self.api, new)
+        s.finalize(self.api, new, "PASS", ISSUE)
+        for event in ("claim", "terminal"):
+            self.record(new, event)["source_sha"] = "e" * 40
+        scope = {k: P[k] for k in ("wave", "batch", "kind", "row")}
+        with self.assertRaisesRegex(s.AuditLockError, "frozen"):
+            s.verify_slots(self.api, [scope])
+
+    def test_moving_main_or_wrong_ref_fails_closed(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "PASS", ISSUE)
+        original = self.api.request
+
+        def read(method, path, data=None):
+            self.assertEqual(method, "GET")
+            answer = original(method, path, data)
+            if path == "/git/ref/heads/main":
+                self.api.refs["refs/heads/main"] = "d" * 40
+            return answer
+
+        self.api.request = read
+        with self.assertRaisesRegex(s.AuditLockError, "main moved"):
+            s.verify_slots(self.api, [P])
+        self.api.refs["refs/heads/main"] = "f" * 40
+        self.api.refs[s.reference(P, "terminal")] = "main"
+        with self.assertRaisesRegex(s.AuditLockError, "ref target"):
+            s.verify_slots(self.api, [P])
+
+    def test_ambiguous_or_malformed_handoff_files_do_not_count(self):
+        class Corrupt:
+            def __init__(self, value):
+                self.value = value
+
+            def request(self, method, path):
+                return {"encoding": "base64", "content": self.value}
+
+        for value in ("not-base64", base64.b64encode(b'[]').decode(),
+                      base64.b64encode(b'{"active_epoch":1,"active_epoch":2}').decode()):
+            with self.subTest(value=value), self.assertRaises(s.AuditLockError):
+                s.file_at(Corrupt(value), "e" * 40, "handoff.json")
+
+    def test_mixed_coverage_reports_pins_once_per_slot(self):
+        discovery = {k: P[k] for k in ("wave", "batch", "kind", "row")}
+        extra = dict(P, kind="lifecycle")
+        for payload in (P, extra):
+            s.claim(self.api, payload)
+            s.finalize(self.api, payload, "PASS", ISSUE)
+        result = s.verify_slots(self.api, [discovery, P, dict(discovery, kind="lifecycle")])
+        self.assertEqual(result, {"unique": 2, "pinned": 1, "supplements": 1,
+                                  "semantic": 1, "lifecycle": 1})
+
+    def test_override_requires_an_organization_issue(self):
+        s.claim(self.api, P)
+        next_owner, handoff = self.handoff()
+        for invalid in (True, "external", ISSUE + "/x", "https://example.org/issues/1"):
+            handoff["maintainer_override_issue"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(s.AuditLockError):
+                s.claim(self.api, next_owner)
+
+    def test_conflicting_verified_actors_or_revisions_do_not_collapse(self):
+        good = dict(P, outcome="PASS", verified_owner=True, evidence_url=ISSUE)
+        for key, value in (("actor", "other-auditor"), ("epoch", 1), ("manifest", P["manifest"] + "1"),
+                           ("source_sha", "c" * 40), ("index_sha", "d" * 40)):
+            with self.subTest(key=key), self.assertRaisesRegex(s.AuditLockError, "conflicting"):
+                s.reduce_receipts([good, dict(good, **{key: value})])
+
+    def test_blocked_terminal_cannot_provide_frozen_coverage(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "BLOCKED", ISSUE)
+        results = s.verify_slots(self.api, [P])
+        self.assertEqual((results["unique"], results["pinned"]), (0, 0))
+
     def test_verified_coverage_reads_tags_not_author_issued_numbers(self):
         scope = {k: P[k] for k in ("wave", "batch", "kind", "row")}
         s.claim(self.api, P)
         self.assertEqual(s.verify_slots(self.api, [scope])["unique"], 0)
         s.finalize(self.api, P, "PASS", ISSUE)
         r = s.verify_slots(self.api, [scope, scope])
-        self.assertEqual((r["unique"], r["supplements"]), (1, 1))
+        self.assertEqual((r["unique"], r["supplements"], r["pinned"]), (1, 1, 0))
         self.assertEqual(s.reduce_receipts([dict(scope, outcome="PASS")])["unique"], 0)
 
 
