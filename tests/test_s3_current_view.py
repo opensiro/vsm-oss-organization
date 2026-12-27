@@ -46,6 +46,147 @@ def fake_api(*, issue_count=1, missing=False):
         raise AssertionError("unlisted endpoint: " + path)
     return get
 
+INDEX, SKILLS, AWESOME, UPSTREAM = s.REPOSITORIES
+DASHBOARD = ".github/workflows/refresh-activity.yml"
+WATCH = ".github/workflows/observe-issues.yml"
+
+
+def scheduled(repo, filename, number, *, conclusion="success", **changes):
+    record = {
+        "path": filename, "event": "schedule", "id": number, "workflow_id": 58,
+        "head_branch": "main", "head_sha": SHA, "run_attempt": 1,
+        "html_url": f"https://github.com/{repo}/actions/runs/{number}",
+        "created_at": f"2026-10-{number:02}T00:00:00Z",
+        "status": "completed", "conclusion": conclusion,
+    }
+    return {**record, **changes}
+
+
+def pages(repo, records, *, total=None):
+    def get(path):
+        prefix = f"/repos/{repo}/actions/runs?event=schedule&branch=main&per_page={s.RUN_LIMIT}&page="
+        if not path.startswith(prefix):
+            raise AssertionError(path)
+        page = int(path[len(prefix):])
+        return {"total_count": len(records) if total is None else total,
+                "workflow_runs": records[(page - 1) * s.RUN_LIMIT:page * s.RUN_LIMIT]}
+    return get
+
+
+class ScheduledEvidenceTests(unittest.TestCase):
+    def read(self, records, **kwargs):
+        return s.scheduled_runs(pages(UPSTREAM, records, **kwargs), UPSTREAM, "main", SHA)
+
+    def test_only_opt_in_reads_schedule_and_preserves_four_domain_boundary(self):
+        calls = []
+        fallback = fake_api()
+
+        def get(path):
+            calls.append(path)
+            if "/actions/runs?" in path:
+                return {"total_count": 0, "workflow_runs": []}
+            return fallback(path)
+
+        plain = s.collect(get)
+        self.assertFalse(any("/actions/runs" in p for p in calls))
+        self.assertTrue(all("scheduled_runs" not in domain for domain in plain["domains"]))
+        extra = s.collect(get, include_scheduled_runs=True)
+        self.assertEqual(len([p for p in calls if "/actions/runs?" in p]), 4)
+        self.assertEqual(extra["classification"], s.BOUNDARY)
+        self.assertEqual(extra["s3_admission"], "NOT_ASSESSED")
+        self.assertEqual(len(extra["domains"]), 4)
+        self.assertEqual(sum(len(d["scheduled_runs"]["workflows"]) for d in extra["domains"]), 6)
+        for domain in extra["domains"]:
+            self.assertEqual(domain["open_issues"][0]["work_admitted"], "UNKNOWN")
+            for item in domain["scheduled_runs"]["workflows"].values():
+                self.assertIsNone(item["latest"])
+                self.assertIsNone(item["last_completed"])
+                self.assertIsNone(item["consecutive_failures_in_sample"])
+
+    def test_latest_pending_does_not_hide_recent_failures_or_imply_current_main(self):
+        records = [scheduled(UPSTREAM, DASHBOARD, 7, conclusion="failure", head_sha="b" * 40),
+                   scheduled(UPSTREAM, WATCH, 6, workflow_id=60),
+                   scheduled(UPSTREAM, DASHBOARD, 5, conclusion="failure"),
+                   scheduled(UPSTREAM, DASHBOARD, 8, status="in_progress", conclusion=None),
+                   scheduled(UPSTREAM, DASHBOARD, 4)]
+        workflows = self.read(records)["workflows"]
+        self.assertEqual(workflows[DASHBOARD]["latest"]["id"], 8)
+        self.assertIsNone(workflows[DASHBOARD]["latest"]["conclusion"])
+        self.assertEqual(workflows[DASHBOARD]["last_completed"]["id"], 7)
+        self.assertFalse(workflows[DASHBOARD]["last_completed"]["head_matches_observed_main"])
+        self.assertEqual(workflows[DASHBOARD]["consecutive_failures_in_sample"], 2)
+        self.assertEqual(workflows[WATCH]["consecutive_failures_in_sample"], 0)
+
+    def test_recovery_and_different_workflow_id_break_a_failure_sequence(self):
+        records = [scheduled(UPSTREAM, DASHBOARD, 9), scheduled(UPSTREAM, DASHBOARD, 8, conclusion="failure"),
+                   scheduled(UPSTREAM, WATCH, 7, conclusion="failure", workflow_id=71),
+                   scheduled(UPSTREAM, WATCH, 6, conclusion="failure", workflow_id=60)]
+        workflows = self.read(records)["workflows"]
+        self.assertEqual(workflows[DASHBOARD]["consecutive_failures_in_sample"], 0)
+        self.assertEqual(workflows[WATCH]["consecutive_failures_in_sample"], 1)
+
+    def test_unknown_or_rare_workflow_is_visible_and_history_is_bounded(self):
+        extra = ".github/workflows/new.yml"
+        records = [scheduled(UPSTREAM, DASHBOARD, 4), scheduled(UPSTREAM, extra, 3, workflow_id=59),
+                   scheduled(UPSTREAM, WATCH, 2, workflow_id=60)]
+        with mock.patch.object(s, "RUN_LIMIT", 1):
+            view = self.read(records)
+            self.assertEqual(view["workflows"][WATCH]["latest"]["id"], 2)
+            self.assertFalse(view["workflows"][extra]["expected"])
+            with mock.patch.object(s, "MAX_RUN_PAGES", 2):
+                view = self.read(records)
+                self.assertTrue(view["history_truncated"])
+                self.assertIsNone(view["workflows"][WATCH]["latest"])
+                self.assertEqual(view["sampled_runs"], 2)
+
+    def test_wrong_trigger_repo_branch_or_malformed_run_blocks_observation(self):
+        for changes in ({"event": "push"}, {"event": "workflow_dispatch"}, {"id": True},
+                        {"head_branch": "different"}, {"run_attempt": 0}, {"workflow_id": None},
+                        {"head_sha": "main"}, {"created_at": "yesterday"},
+                        {"path": "outside.yml"}, {"status": "in_progress"},
+                        {"status": "unknown", "conclusion": None}, {"conclusion": None},
+                        {"html_url": f"https://github.com/{INDEX}/actions/runs/4"}):
+            with self.subTest(changes=changes), self.assertRaises(s.CurrentViewError):
+                self.read([scheduled(UPSTREAM, DASHBOARD, 4, **changes)])
+
+    def test_cancelled_and_pending_are_visible_without_a_success_claim(self):
+        records = [scheduled(UPSTREAM, DASHBOARD, 7, conclusion="cancelled"),
+                   scheduled(UPSTREAM, DASHBOARD, 6, conclusion="failure"),
+                   scheduled(UPSTREAM, WATCH, 5, workflow_id=60, status="queued", conclusion=None)]
+        workflows = self.read(records)["workflows"]
+        self.assertEqual(workflows[DASHBOARD]["last_completed"]["conclusion"], "cancelled")
+        self.assertEqual(workflows[DASHBOARD]["consecutive_failures_in_sample"], 0)
+        self.assertIsNone(workflows[WATCH]["last_completed"])
+        self.assertIsNone(workflows[WATCH]["consecutive_failures_in_sample"])
+
+    def test_partial_duplicate_unavailable_or_moving_result_set_is_rejected(self):
+        one = scheduled(UPSTREAM, DASHBOARD, 1)
+        with self.assertRaises(s.CurrentViewError):
+            self.read([one], total=2)
+        with self.assertRaises(s.CurrentViewError):
+            self.read([one, one])
+        with self.assertRaises(s.CurrentViewError):
+            s.scheduled_runs(lambda _: None, UPSTREAM, "main", SHA)
+        responses = [{"total_count": 2, "workflow_runs": [one]}, {"total_count": 1, "workflow_runs": []}]
+        with mock.patch.object(s, "RUN_LIMIT", 1), self.assertRaises(s.CurrentViewError):
+            s.scheduled_runs(lambda _: responses.pop(0), UPSTREAM, "main", SHA)
+
+    def test_changed_main_during_run_collection_blocks_the_snapshot(self):
+        base = fake_api()
+        after = False
+
+        def get(path):
+            nonlocal after
+            if "/actions/runs?" in path:
+                after = True
+                return {"workflow_runs": [], "total_count": 0}
+            if after and "/branches/" in path:
+                return {"commit": {"sha": "b" * 40}}
+            return base(path)
+        with self.assertRaisesRegex(s.CurrentViewError, "moved"):
+            s.collect(get, include_scheduled_runs=True)
+
+
 class TestS3ReadOnlyView(unittest.TestCase):
     def test_domains_and_pinned_main_refs_without_s3_assertions(self):
         obj = s.collect(fake_api(), observed_at="2026-10-15T00:00:00+00:00")
