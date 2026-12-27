@@ -4,7 +4,7 @@ Status: **execution evidence; not an autonomy grade**
 
 - schema version: `1`
 - mode: `s1-autonomous`
-- domain: `<Index | Skills | Awesome>`
+- domain: `<Index | Skills | Awesome | Upstream Contributions>`
 - work item: `<issue / request / artifact>`
 - starting revision: `<repo@sha>`
 - governing artifacts:

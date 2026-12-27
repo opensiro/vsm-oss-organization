@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -71,8 +72,31 @@ class AutonomousS1ModeTests(unittest.TestCase):
         )
         self.assertEqual(
             set(schema["properties"]["domain"]["enum"]),
-            {"Index", "Skills", "Awesome"},
+            {"Index", "Skills", "Awesome", "Upstream Contributions"},
         )
+
+    def test_record_formats_match_the_declared_operational_domains(self) -> None:
+        contract = self.read("contracts/s1/domain-contracts.md")
+        inventory = contract.split("Declared operational S1 domains:", 1)[1].split("## ", 1)[0]
+        names = re.findall(r"^- \*\*([^*]+)\*\* — `opensiro/[^`]+`", inventory, re.MULTILINE)
+        self.assertIn("Upstream Contributions", names)
+
+        schema = json.loads(self.read("schemas/s1-autonomous-run.schema.json"))
+        template = self.read("templates/s1-autonomous-run.md")
+        choices = re.search(r"^- domain: `<([^>]+)>`", template, re.MULTILINE)
+        self.assertIsNotNone(choices)
+        with self.subTest(format="JSON"):
+            self.assertCountEqual(names, schema["properties"]["domain"]["enum"])
+        with self.subTest(format="Markdown"):
+            self.assertCountEqual(names, choices.group(1).split(" | "))
+
+    def test_operating_instructions_cover_upstream_and_route_external_consent(self) -> None:
+        for path in ("START_HERE.md", "CONTRIBUTING.md", "modes/s1-autonomous/RUN.md",
+                     "records/s1/runs/README.md"):
+            with self.subTest(path=path):
+                self.assertIn("Upstream Contributions", self.read(path))
+        run = self.read("modes/s1-autonomous/RUN.md")
+        self.assertIn("PROTOCOL.md#external-publication-consent", run)
 
     def test_human_merge_may_remain_separate_from_s1_closure(self) -> None:
         mode = self.read("modes/s1-autonomous/README.md")

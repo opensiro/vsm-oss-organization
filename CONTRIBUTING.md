@@ -14,7 +14,11 @@ The latest bounded self-audit is the explicitly non-canonical [`records/assessme
 
 ## One bounded S1 contribution
 
-Ordinary bounded S1 work belongs to exactly one declared domain: Index, Skills, or Awesome. Use:
+Choose one declared S1 domain for each bounded contribution. The choices are Index, Skills, Awesome, or Upstream Contributions.
+
+For Upstream work, follow the [Upstream domain contract](contracts/s1/domain-contracts.md#upstream-contributions-domain) and the [external-publication consent rules](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md#external-publication-consent) before contacting a third party.
+
+Use these operating references.
 
 - [`modes/s1-autonomous/README.md`](modes/s1-autonomous/README.md) — supported first-party operating mode;
 - [`roles/S1.md`](roles/S1.md) — S1 actor adapter;

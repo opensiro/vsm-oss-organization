@@ -12,7 +12,9 @@ Before acting:
 2. identify the exact owning repository and current/frozen revision;
 3. read the exact issue/PR/artifact governing the work when one exists;
 4. read [`../../roles/S1.md`](../../roles/S1.md), [`../../contracts/s1/domain-contracts.md`](../../contracts/s1/domain-contracts.md), and [`../../contracts/s1/task-admission-recovery.md`](../../contracts/s1/task-admission-recovery.md);
-5. declare exactly one S1 domain: Index, Skills, or Awesome.
+5. choose exactly one S1 domain from Index, Skills, Awesome, or Upstream Contributions.
+
+For Upstream Contributions, apply the [existing domain contract](../../contracts/s1/domain-contracts.md#upstream-contributions-domain). Before any public third-party action, follow the [external-publication consent rules](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md#external-publication-consent). Recording the domain grants no permission to publish.
 
 Fail closed if the required task boundary, authority, or evidence source cannot be reconstructed.
 
