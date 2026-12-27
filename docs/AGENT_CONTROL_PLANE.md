@@ -18,7 +18,7 @@ Use these existing contracts rather than replacing them:
 
 The conversation is a **control surface**, not a second GitHub issue board, evidence database, reviewer identity, or organizational decision owner. Its remembered state is never authoritative over current owning repository records.
 
-## Current Upstream v0.13.0 — fork-local route (current protocol v0.16.0)
+## Current Upstream v0.13.0 and later — fork-local route
 
 The current [opensiro/upstream](https://github.com/opensiro/upstream) is a **new repository** with a [fork-local metadata protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md) and [public ownership matrix](https://github.com/opensiro/upstream/blob/main/docs/ARCHITECTURE.md). Its predecessor [upstream-old](https://github.com/opensiro/upstream-old) owns historic batches, issues, PRs, scripts, receipts and 0.1.0–0.11.0 SemVer. **Do not mistake upstream-old #56 for an issue in new Upstream.** Old detailed batch and automatic-executor routes elsewhere in this long control-plane document are retained **only for explicitly identified historical upstream-old work**; they are no longer the default intake procedure for new Upstream cases.
 
@@ -28,7 +28,18 @@ The **current Upstream operator entry** has five primary conversation commands, 
 - `upstream upgrade [OWNER/REPO]`: select **one original harness** (or use explicitly named source), then perform the full qualification → authorized fork implementation → native tests → **review PR in its correctly parented `opensiro-contributions/<fork>` for human review**, with the original-template external title/body, exact diff, source SHA and current AI disclosure. Do not switch original harnesses after any failed hypothesis, CLA/maintenance gate, missing `opensiro/meta`, PAUSE or lack of tests; consider other ideas only **within that source**. For a source-local true blocker or no qualified opportunity, stop with precise evidence, not a different project. **Opening a public fork-local review PR itself requires separate exact current-conversation owner approval**; if not approved show read-only compare and complete draft. The later third-party PR has its own consent gate. Do not ask for routine intermediate `continue` or treat this command as CLA, fork RESUME or public-posting permission.
 - `upstream discover`: find a concrete source-backed new user capability/repair; verify the matching contributor fork. Store detailed improvements in `.opensiro/contributions/` on its **separate `opensiro/meta` branch** when real and verified. Create only a **minimal intake issue before a fork exists** when warranted; do **not** create batches or fake forks.
 - `upstream continue <harness>` (or exact pre-fork intake issue URL): rebootstrap, verify original `owner/repo` identity and its matching [opensiro-contributions](https://github.com/opensiro-contributions) fork, independently read fork `opensiro/meta` `.opensiro/` state/events and original external PR status, then apply only the smallest permitted next step. Record significant results as fork-local attributed events, not duplicate issue comments. Before new effectful steps re-read owner `PAUSE/STOP/RESUME` control and exact permissions. A bare `upstream continue` uses only an unambiguous existing Organization `TODO.md` selection; otherwise request an exact harness/intake target. A metadata edit cannot instantly cancel running execution.
-- `upstream status`: read Organization `TODO.md`, the reviewed set of known harness forks and their `opensiro/meta` `.opensiro/` state if present, and externally source-owned GitHub PR states; show concise `DONE / NOW / BLOCKED / NEXT / NEED YOU`. Mark missing, stale or unsupported aggregation as `UNKNOWN`; there is not yet a live new-repository exporter. Do not call missing historical `harness_status.py` in the new repository or invent a KPI.
+- `upstream status`: read Organization `TODO.md`, the reviewed set of known harness forks and their `opensiro/meta` `.opensiro/` state if present, and externally source-owned GitHub PR states; show concise `DONE / NOW / BLOCKED / NEXT / NEED YOU`. Mark missing, stale or unsupported aggregation as `UNKNOWN`. Do not call missing historical `harness_status.py` in the new repository or infer a KPI from PR activity.
+
+For read-only questions, use the [current Upstream command guide](https://github.com/opensiro/upstream#command-navigation--choose-the-owning-read-only-projection-first). Match the request to its evidence before starting research.
+
+| Request | First source in Upstream | Scope |
+| --- | --- | --- |
+| `upstream roadmap stats` | [roadmap_view.py](https://github.com/opensiro/upstream/blob/main/scripts/roadmap_view.py) | Existing fork-local roadmap cases, dispositions and coverage. |
+| `upstream roadmap select` | [roadmap_select.py](https://github.com/opensiro/upstream/blob/main/scripts/roadmap_select.py) | Leads from the accepted Index. Selecting a lead creates no case. |
+| `upstream proposals status` | [publication_history.py](https://github.com/opensiro/upstream/blob/main/scripts/publication_history.py) | Published Issues and Discussions, responses and next steps. |
+| `upstream status` | [aggregate.py](https://github.com/opensiro/upstream/blob/main/scripts/aggregate.py) | Contribution records and original PR states. Check coverage before interpreting totals. |
+
+None of these observations authorizes publication or establishes a verified Organization outcome.
 
 **Mandatory Upstream Upgrade PR-link preflight (not optional prose):** before presenting the final human review packet or approving any **new** external PR, include **five real clickable links** to the same verified `opensiro-contributions/<fork>`: (1) working repository, (2) product branch, (3) exact implementation commit, (4) existing fork-local review PR, and (5) the pinned `.opensiro/contributions/<stable-id>.json` record on `opensiro/meta`. Put these links in the **proposed external PR body's AI-assisted disclosure as well as the owner handoff**, preserving verified Index assessment path/immutable SHA/`reviewed_at`/`review_ref`. The owning [disclosure form and structural link validator](https://github.com/opensiro/upstream/blob/main/docs/UPGRADE_PR_REVIEW.md) are mandatory; live first-party source/rights/test checks are separate. If the fork-local review PR is not yet authorized, write `NOT_CREATED` and give the human the source diff/compare instead of a fake URL; **do not publish a new external PR missing its real review link**. For already-public historical PRs without internal review, disclose that fact, not retroactive review. Every outward edit still needs exact current-conversation approval.
 
@@ -188,7 +199,7 @@ If the current evidence does not establish a genuine present S3 matter or legiti
 
 ### Batch Upstream — assessment-first technical contribution
 
-> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. Current `opensiro/upstream` uses the v0.13.0 fork-local route above; do not apply this subsection as default new-work admission.
+> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. For new work, use the fork-local route above and check the [current protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md).
 
 
 **Command:** `upstream batch` (compatible aliases: `batch upstream`, `start an upstream batch`, `батч контрибьютов`). It is an **Upstream S1 execution request for bounded technical screening and repair**, not the read-only `upstream discover` / `contribute to other harnesses` discovery command, an Index `start a batch assessment`, or a formal `upstream s1 test` / `test S1 function: upstream contributions` autonomy/evidence evaluation. No further target-selection question is needed if the current Upstream-owned batch contract and evidence permit the next local step.
@@ -201,7 +212,7 @@ If the current evidence does not establish a genuine present S3 matter or legiti
 
 ### Upstream Upgrade Batch — strict assessment-derived improvement
 
-> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. Current `opensiro/upstream` uses the v0.12.0 case-first route above; do not apply this subsection as default new-work admission.
+> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. For new work, use the fork-local route above and check the [current protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md).
 
 
 **Command:** `upstream upgrade batch`. This is the second **Upstream S1 technical batch mode**, not a new Organization intake/scheduler. The prior Organization #307 `batch upgrade` proposal is [historically retained](BATCH_UPGRADE.md) but is no longer an active command. Both this mode and `upstream batch` search possible **VSM function, owner and feedback-closure hypotheses** from canonical Index evidence; this mode prioritizes a **prospective, causally supported `ASSESSMENT_DERIVED`** origin.
@@ -214,7 +225,7 @@ If the current evidence does not establish a genuine present S3 matter or legiti
 
 ### Upstream status — joined harness/intervention/PR inventory
 
-> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. Current `opensiro/upstream` uses the v0.12.0 case-first route above; do not apply this subsection as default new-work admission.
+> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. For new work, use the fork-local route above and check the [current protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md).
 
 
 **Command:** `upstream status` (read-only, distinct from global `status`, `batch upstream` technical execution and Index `batch status`).
@@ -226,7 +237,7 @@ If the current evidence does not establish a genuine present S3 matter or legiti
 
 ### Upstream outcomes — evidence-first agent review
 
-> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. Current `opensiro/upstream` uses the v0.12.0 case-first route above; do not apply this subsection as default new-work admission.
+> **Predecessor-only documentation:** the commands and scripts in this subsection describe `opensiro/upstream-old`. For new work, use the fork-local route above and check the [current protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md).
 
 
 **Command:** `upstream outcomes` (alias `verify upstream outcomes`). This is an
