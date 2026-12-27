@@ -125,7 +125,7 @@ def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
         "selected_methodology": m,
         "index_active_contract": dict(zip(("profile", "methodology"), pair)),
         "awesome_consumes_canonical_index": True,
-        "standing_commitments": entries,
+        "standing_commitments": reg["standing_commitments"],
         "g1_local_window": window,
         "decision_owner": "Conditional human G1 holder xLagerFeuer, live verification required" if in_window else None,
         "authority_envelope": reg["granted_classes"] if in_window else [],
