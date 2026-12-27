@@ -99,6 +99,8 @@ Repository membership and functional participation remain distinct. An in-scope 
 
 For this organization, viability means that the four operational domains can continue producing their durable outcomes while relevant local variety is absorbed locally and residual variety is escalated to an appropriate function rather than silently centralized or ignored.
 
+Use [Maintaining viability](VIABILITY.md) to check a commitment, route an unresolved decision and verify the effect on subsequent work.
+
 Relevant disturbances include:
 
 - new harnesses and upstream repository changes;

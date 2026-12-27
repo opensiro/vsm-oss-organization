@@ -6,6 +6,7 @@ Long-form repository documentation lives under `docs/`. Root-level files are res
 
 - [`ECOSYSTEM.md`](ECOSYSTEM.md) — cross-repository architecture and responsibility boundaries.
 - [`ORGANIZATION.md`](ORGANIZATION.md) — viable-system identity and system boundary.
+- [`VIABILITY.md`](VIABILITY.md) — how to detect a threatened outcome, route the decision and verify recovery across the four S1 domains.
 - [`CONTROL_PLANE.md`](CONTROL_PLANE.md) — operational authority, compatibility gates, and work lifecycle.
 - [`AGENT_CONTROL_PLANE.md`](AGENT_CONTROL_PLANE.md) — maintainer-facing single-agent command interface that consumes those authority rules.
 - [`OSS_SNAPSHOT.md`](OSS_SNAPSHOT.md) — on-demand, read-only `snapshot` command for checked six-repository Git-SHA manifests; no global SemVer or scheduled releases.
