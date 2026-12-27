@@ -186,4 +186,121 @@ class S1Writes(unittest.TestCase):
                   {"S1_effect_refs":["https://github.com/opensiro/awesome-vsm-harness/pull/12"]}):
             with self.assertRaises(send.S1DeliveryError):self.execute(a={**action(),**x})
 
+
+
+class DeliveryWindow(unittest.TestCase):
+    """Only local adapters. A history read can outlive a preflight result."""
+
+    def setUp(self):
+        self.events = []
+        self.pending = action()
+        self.sent = []
+        self.change = None
+        self.scanned = False
+        self.source = fixtures()
+        self.login = "d1a-bot"
+
+    def check_authority(self, candidate):
+        self.events.append("authority")
+        if self.scanned and self.change == "revoked":
+            self.source["/repos/opensiro/vsm-oss-organization/issues/5/comments?per_page=100&page=1"] = [
+                {"user": {"login": "xLagerFeuer"},
+                 "body": auth.REVOKE + json.dumps({"owner_attestation_url": REF})}]
+        now = AT
+        if self.scanned and self.change == "expired":
+            now = datetime.fromisoformat(END.replace("Z", "+00:00"))
+        return auth.verify_active_grant(active(), candidate["actor_execution_id"],
+            fetch(self.source), now=now, parent_authorship=lambda _: True)
+
+    def check_admission(self, candidate):
+        self.events.append("admission")
+        if self.scanned and self.change == "unavailable":
+            raise OSError("fixture admission source unavailable")
+        result = admitted(candidate)
+        if self.scanned and self.change == "withdrawn":
+            result["admitted"] = False
+        return result
+
+    def api(self, method, path, body):
+        base = "/repos/opensiro/awesome-vsm-harness"
+        if method == "POST":
+            self.events.append("post")
+            self.sent.append(body)
+            self.assertEqual(base + "/issues/7/comments", path)
+            return {"html_url": TARGET + "#issuecomment-22", "user": {"login": self.login}}
+        self.assertEqual(("GET", None), (method, body))
+        change = self.change if self.scanned else None
+        if path == "/user":
+            return {"login": "other-bot" if change == "identity" else self.login}
+        if path == base + "/collaborators/d1a-bot/permission":
+            return {"permission": "read" if change == "permission" else "write"}
+        if path == base + "/issues/7":
+            issue = {"state": "closed" if change == "closed" else "open", "html_url": TARGET}
+            if change == "pull":
+                issue["pull_request"] = {}
+            return issue
+        if path == base + "/issues/7/comments?per_page=100&page=1":
+            self.events.append("page-1")
+            return [{"body": "earlier"}] * 100
+        if path == base + "/issues/7/comments?per_page=100&page=2":
+            self.events.append("page-2")
+            self.scanned = True
+            if self.change == "action":
+                self.pending["evidence_refs"].append(TARGET)
+            return []
+        self.fail("unexpected fixture request")
+
+    def attempt(self):
+        return send.deliver(self.pending, api=self.api, transport_login=self.login,
+                            verify_authority=self.check_authority,
+                            verify_admission=self.check_admission)
+
+    def test_expiry_at_final_check_stops_delivery(self):
+        self.change = "expired"
+        with self.assertRaisesRegex(auth.S5AuthorizationError, "expired"):
+            self.attempt()
+        self.assertEqual([], self.sent)
+
+    def test_revocation_during_scan_stops_delivery(self):
+        self.change = "revoked"
+        with self.assertRaisesRegex(auth.S5AuthorizationError, "revoked"):
+            self.attempt()
+        self.assertEqual([], self.sent)
+
+    def test_unavailable_admission_stops_delivery(self):
+        self.change = "unavailable"
+        with self.assertRaisesRegex(OSError, "admission source unavailable"):
+            self.attempt()
+        self.assertEqual([], self.sent)
+
+    def test_withdrawn_admission_stops_delivery(self):
+        self.change = "withdrawn"
+        with self.assertRaisesRegex(send.S1DeliveryError, "admission"):
+            self.attempt()
+        self.assertEqual([], self.sent)
+
+    def test_changed_transport_or_issue_stops_delivery(self):
+        for change in ("identity", "permission", "closed", "pull"):
+            with self.subTest(change=change):
+                self.scanned = False
+                self.change = change
+                with self.assertRaises(send.S1DeliveryError):
+                    self.attempt()
+                self.assertTrue(self.scanned)
+                self.assertEqual([], self.sent)
+
+    def test_changed_action_does_not_send_original_body(self):
+        self.change = "action"
+        with self.assertRaisesRegex(send.S1DeliveryError, "pending action changed"):
+            self.attempt()
+        self.assertEqual([], self.sent)
+
+    def test_last_check_precedes_single_write_with_effect_pending(self):
+        result = self.attempt()
+        self.assertEqual("POSTED_S1_EFFECT_UNVERIFIED", result["delivery_status"])
+        self.assertEqual(1, len(self.sent))
+        self.assertEqual(["authority", "admission", "page-1", "page-2",
+                          "admission", "authority", "post"], self.events)
+
+
 if __name__=="__main__":unittest.main()
