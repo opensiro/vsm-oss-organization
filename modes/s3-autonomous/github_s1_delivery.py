@@ -18,9 +18,34 @@ USER = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}$")
 class S1DeliveryError(ValueError):
     pass
 
+
 def require(condition, why):
     if not condition:
         raise S1DeliveryError(why)
+
+
+def delivery_message(action: dict) -> tuple[str, str]:
+    """The same V1 bytes and identifier for sending and later readback."""
+    require(type(action) is dict and action.get("owner_class") == "agent"
+            and isinstance(action.get("selected_class"), str) and action["selected_class"] in CLASS,
+            "invalid bounded action")
+    fields = ("actor_execution_id", "grant_owner_receipt", "selected_class",
+              "instruction", "return_target", "commitment_id")
+    require(all(isinstance(action.get(k), str) and action[k].strip() for k in fields)
+            and len(action["instruction"]) <= 900, "missing or unbounded action fields")
+    evidence = action.get("evidence_refs")
+    require(type(evidence) is list and evidence and all(
+        isinstance(s, str) and s.startswith("https://github.com/opensiro/")
+        for s in evidence), "exact frozen first-party evidence refs required")
+    record = {k: action[k] for k in (*fields, "evidence_refs")}
+    blob = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    require(len(blob.encode("utf-8")) <= 6000, "S3 delivery exceeds bounded size")
+    action_id = "sha256:" + hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    body = MARKER + json.dumps({"id": action_id, "action": record},
+                               ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    require(len(body.encode("utf-8")) <= 6400, "S3 delivery comment too large")
+    return action_id, body
+
 
 def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
             verify_authority: Callable[[dict], dict],
@@ -32,9 +57,9 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
     This module cannot forge S1 authorization: callers still must attest
     owner grant and independently established S3 semantic admission.
     """
-    require(type(action) is dict and action.get("owner_class") == "agent" and
-            action.get("selected_class") in CLASS and action.get("closed") is False and
-            action.get("S1_acknowledgement_ref") is None and
+    _, body = delivery_message(action)
+    require(action.get("closed") is False and
+            "S1_acknowledgement_ref" in action and action["S1_acknowledgement_ref"] is None and
             action.get("S1_effect_refs") == [],
             "only one open bounded agent-owned action can be returned")
     target = action.get("return_target")
@@ -42,7 +67,7 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
     require(m is not None, "S1 target outside bounded GitHub issues")
     repo, number = m.groups()
     login = transport_login
-    require(isinstance(login, str) and USER.fullmatch(login) and login != "xLagerFeuer",
+    require(isinstance(login, str) and USER.fullmatch(login) and login.casefold() != "xlagerfeuer",
             "transport identity must be a distinct authenticated non-parent actor")
     require(callable(api) and callable(verify_authority) and callable(verify_admission),
             "missing required live authority/admission/GitHub transport adapters")
@@ -55,6 +80,7 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
     admitted = verify_admission(action)
     require(type(admitted) is dict and admitted.get("admitted") is True and
             admitted.get("return_target") == target and
+            admitted.get("commitment_id") == action.get("commitment_id") and
             admitted.get("nonlocal_right_verified") is True and
             admitted.get("s1_s2_s5_falsifiers_checked") is True,
             "whole-system S3 right and current S1 admission not proven")
@@ -68,22 +94,6 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
     require(type(issue) is dict and issue.get("state") == "open" and
             issue.get("html_url") == target and not issue.get("pull_request"),
             "S1 issue is unavailable or not currently open")
-    instruction=action.get("instruction")
-    require(isinstance(instruction,str) and 0<len(instruction)<=900,
-            "unbounded or missing instruction")
-    evidence=action.get("evidence_refs")
-    require(type(evidence) is list and evidence and all(
-        isinstance(s,str) and s.startswith("https://github.com/opensiro/")
-        for s in evidence), "exact frozen first-party evidence refs required")
-    record={k:action[k] for k in (
-        "actor_execution_id", "grant_owner_receipt", "selected_class",
-        "instruction", "evidence_refs", "return_target", "commitment_id")}
-    blob=json.dumps(record,sort_keys=True,separators=(",",":"),ensure_ascii=False)
-    require(len(blob.encode("utf-8")) <= 6000, "S3 delivery exceeds bounded size")
-    digest=hashlib.sha256(blob.encode("utf-8")).hexdigest()
-    body=MARKER+json.dumps({"id":"sha256:"+digest,"action":record},
-        ensure_ascii=False,sort_keys=True,separators=(",",":"))
-    require(len(body.encode("utf-8")) <= 6400, "S3 delivery comment too large")
     # Exhaustive idempotency lookup: refuse to double-send on retry.
     for page in range(1,31):
         comments=api("GET",f"/repos/opensiro/{repo}/issues/{number}/comments?per_page=100&page={page}",None)
@@ -97,6 +107,7 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
                           str(c.get("html_url"))),
                         "duplicate action found under different transport actor")
                 return {"target_issue":target,"transport_url":c["html_url"],
+                        "transport_login":login,
                         "delivery_status":"ALREADY_SENT"}
         if len(comments)<100:break
     else:
@@ -108,4 +119,5 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
               str(posted.get("html_url"))),
             "GitHub did not confirm delivery on exact named S1 issue")
     return {"target_issue":target,"transport_url":posted["html_url"],
+            "transport_login":login,
             "delivery_status":"POSTED_S1_EFFECT_UNVERIFIED"}

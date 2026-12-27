@@ -70,7 +70,7 @@ def authority(a):
     return {"authorized":True,"revocation_checked":True,
             "owner_comment_url":REF,"attested_actor":ACTOR}
 def admitted(a):
-    return {"admitted":True,"return_target":TARGET,
+    return {"admitted":True,"return_target":TARGET,"commitment_id":a["commitment_id"],
             "nonlocal_right_verified":True,"s1_s2_s5_falsifiers_checked":True}
 
 class S5Checks(unittest.TestCase):
@@ -160,6 +160,11 @@ class S1Writes(unittest.TestCase):
         with self.assertRaises(send.S1DeliveryError) as e:
             self.execute(admcheck=lambda x:{"admitted":False})
         self.assertEqual([],e.exception.calls)
+    def test_wrong_commitment_cannot_use_another_admission(self):
+        with self.assertRaises(send.S1DeliveryError) as error:
+            self.execute(admcheck=lambda a: {**admitted(a), "commitment_id":"different-commitment"})
+        self.assertEqual([], error.exception.calls)
+
     def test_post_once_and_idempotent_retry(self):
         result,calls=self.execute()
         self.assertEqual("POSTED_S1_EFFECT_UNVERIFIED",result["delivery_status"])
@@ -169,9 +174,11 @@ class S1Writes(unittest.TestCase):
                    "user":{"login":"d1a-bot"}}
         again,calls2=self.execute(comments=[duplicate])
         self.assertEqual("ALREADY_SENT",again["delivery_status"])
+        self.assertEqual("d1a-bot",result["transport_login"])
+        self.assertEqual("d1a-bot",again["transport_login"])
         self.assertEqual(0,sum(m=="POST" for m,*_ in calls2))
     def test_nonparent_account_and_open_s1_required(self):
-        for kwargs in ({"login":"xLagerFeuer"},{"state":"closed"}):
+        for kwargs in ({"login":"xLagerFeuer"},{"login":"XLAGERFEUER"},{"state":"closed"}):
             with self.assertRaises(send.S1DeliveryError):
                 self.execute(**kwargs)
     def test_inadmissible_class_or_preclosed_effect_blocked(self):

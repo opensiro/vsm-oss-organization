@@ -166,6 +166,8 @@ def run_decision(
     receipt = return_to_s1(action)
     require(type(receipt) is dict and
             receipt.get("target_issue") == action["return_target"] and
+            isinstance(receipt.get("transport_login"), str) and
+            re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", receipt["transport_login"]) and
             isinstance(receipt.get("transport_url"), str) and
             re.fullmatch(re.escape(action["return_target"]) + r"#issuecomment-[1-9][0-9]*",
                          receipt["transport_url"]),
@@ -173,6 +175,7 @@ def run_decision(
     # Receipt proves only sending. No agent-side S1 success/closure claim.
     return {**action,
             "transport_url": receipt["transport_url"],
+            "transport_login": receipt["transport_login"],
             "status": "S1_RETURN_SENT_EFFECT_UNVERIFIED",
             "S1_acknowledgement_ref": None,
             "S1_effect_refs": [],

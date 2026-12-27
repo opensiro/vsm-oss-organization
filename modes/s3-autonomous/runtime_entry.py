@@ -7,6 +7,7 @@ promote S1 evidence to a whole-system S3 decision.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timezone
 from functools import partial
 import json
@@ -124,20 +125,27 @@ def reconcile_s1(
     *,
     acknowledgement_ref: str,
     effect_pr_ref: str,
+    verify_s1_effect: Callable[[dict, dict], dict] | None = None,
     github_token: str | None = None,
 ) -> dict:
-    """Separate subsequent S1-owner feedback (never closure on delivery alone).
+    """Require independent owning-S1 review of the actual change at the merged commit.
 
-    GitHub checks factual source/actor/merge references, not semantic adequacy
-    of the technical fix. That still requires source-first functional review.
+    The trusted host must assess task-level effect, ownership and independence.
+    A model response, GitHub login or merge alone cannot provide that review.
     """
+    if not callable(verify_s1_effect):
+        raise s1_feedback.FeedbackError("Independent owning-S1 effect review required")
     github = github_rest.GitHubREST(token=github_token)
     reader = github_s1_receipts.GitHubS1Reader(fetch=github.get)
-    return s1_feedback.reconcile(
-        action,
-        fetch_verified_s1_result=lambda a: reader.verify_s1_return(
-            a,
-            acknowledgement_ref=acknowledgement_ref,
-            effect_pr_ref=effect_pr_ref,
-        ),
-    )
+
+    def verify(pending: dict) -> dict:
+        facts = reader.verify_s1_return(
+            pending, acknowledgement_ref=acknowledgement_ref, effect_pr_ref=effect_pr_ref
+        )
+        review = verify_s1_effect(deepcopy(pending), deepcopy(facts))
+        pins = ("action_id", "transport_url", "acknowledgement_ref", "effect_refs")
+        if type(review) is not dict or any(review.get(k) != facts[k] for k in pins):
+            raise s1_feedback.FeedbackError("S1 review does not match this action and merged commit")
+        return review
+
+    return s1_feedback.reconcile(action, fetch_verified_s1_result=verify)

@@ -32,7 +32,13 @@ def reconcile(action: dict, *, fetch_verified_s1_result: Callable[[dict], dict])
     target = action.get("return_target")
     if not isinstance(target, str) or not REPO_ISSUE.fullmatch(target):
         raise FeedbackError("Unknown or non-S1 return target")
-    if action.get("closed") is not False or action.get("S1_acknowledgement_ref") is not None:
+    transport = action.get("transport_url")
+    comment = re.compile(re.escape(target) + r"#issuecomment-[1-9][0-9]*")
+    if not isinstance(transport, str) or not comment.fullmatch(transport):
+        raise FeedbackError("No exact S1 delivery comment")
+    if (action.get("closed") is not False or "S1_acknowledgement_ref" not in action
+            or action["S1_acknowledgement_ref"] is not None
+            or action.get("S1_effect_refs") != []):
         raise FeedbackError("Unverified action cannot preload S1 closure")
     if not callable(fetch_verified_s1_result):
         raise FeedbackError("No independent S1 feedback verifier")
@@ -40,13 +46,15 @@ def reconcile(action: dict, *, fetch_verified_s1_result: Callable[[dict], dict])
     if type(evidence) is not dict:
         raise FeedbackError("Missing independent S1 feedback receipt")
     ack = evidence.get("acknowledgement_ref")
-    if not isinstance(ack, str) or not re.fullmatch(re.escape(target) + r"#issuecomment-[1-9][0-9]*", ack):
+    if evidence.get("transport_url") != transport:
+        raise FeedbackError("Receipt refers to a different delivery")
+    if not isinstance(ack, str) or not comment.fullmatch(ack) or ack == transport:
         raise FeedbackError("S1 acknowledgement must belong to exact receiving work")
     refs = evidence.get("effect_refs")
     owning_repo = target.split("/opensiro/", 1)[1].split("/", 1)[0]
     if type(refs) is not list or not refs or any(
         not isinstance(ref, str) or not EFFECT.fullmatch(ref) or
-        f"/opensiro/{owning_repo}/" not in ref for ref in refs
+        f"/opensiro/{owning_repo}/" not in ref or ref in (transport, ack) for ref in refs
     ):
         raise FeedbackError("Independently verified S1 effect refs required")
     if (evidence.get("s1_owner_verified") is not True or

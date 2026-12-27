@@ -75,6 +75,7 @@ def agent_choice(context):
 def transport(action):
     return {
         "target_issue":action["return_target"],
+        "transport_login":"d1a-bot",
         "transport_url":"https://github.com/opensiro/awesome-vsm-harness/issues/7#issuecomment-777"
     }
 
@@ -116,6 +117,7 @@ class AgentD1AFlow(unittest.TestCase):
         self.assertFalse(result["closed"])
         self.assertIsNone(result["S1_acknowledgement_ref"])
         self.assertEqual([],result["S1_effect_refs"])
+        self.assertEqual("d1a-bot",result["transport_login"])
         self.assertIn("/awesome-vsm-harness/issues/7",result["transport_url"])
 
     def test_denied_or_revoked_live_authority_blocks_decision(self):
