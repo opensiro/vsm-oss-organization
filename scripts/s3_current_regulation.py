@@ -65,7 +65,7 @@ def utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def g1_window(path: Path, classes: object) -> dict:
+def g1_window(path: Path, classes: object, *, at: datetime | None = None) -> dict:
     """Local source and clock only. The caller must independently verify live authority."""
     try:
         begin, end = control.g1_local_time_window(path)
@@ -77,7 +77,7 @@ def g1_window(path: Path, classes: object) -> dict:
          and all(isinstance(item, str) for item in classes) and set(classes) == granted
          and "xLagerFeuer" in path.read_text(encoding="utf-8"),
          "published G1 holder or response classes differ from standing registry")
-    now = utc_now()
+    now = utc_now() if at is None else at
     status = "IN_WINDOW_UNVERIFIED"
     if now < begin:
         status = "NOT_YET_EFFECTIVE"
@@ -86,9 +86,7 @@ def g1_window(path: Path, classes: object) -> dict:
     return {"status": status, "effective_at": begin.isoformat(), "expires_at": end.isoformat()}
 
 
-def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
-    """Observe real standing commitments without confusing deterministic checks with S3."""
-    selected = read_json(root / "UPSTREAM_CONTRACT.json")
+def standing_registry(root: Path) -> dict:
     reg = read_json(root / "control" / "s3-standing-commitments.json")
     need(reg.get("version") == 1 and reg.get("system_in_focus") == "opensiro-bounded-oss",
          "standing S3 commitments: unsupported source or version")
@@ -98,6 +96,13 @@ def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
              "selected-methodology-continuity", "canonical-publication-continuity"
          }, "standing commitments: expected two bounded real operating obligations")
     need(reg.get("grant_source") == G1_SOURCE, "unexpected G1 grant source")
+    return reg
+
+
+def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
+    """Observe real standing commitments without confusing deterministic checks with S3."""
+    selected = read_json(root / "UPSTREAM_CONTRACT.json")
+    reg = standing_registry(root)
     window = g1_window(root / G1_SOURCE, reg.get("granted_classes"))
     in_window = window["status"] == "IN_WINDOW_UNVERIFIED"
     p = selected["profile"]["version"]
@@ -128,8 +133,53 @@ def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
     }
 
 
+def review_question(case: dict) -> dict:
+    """A policy question must cite evidence from this case."""
+    question = case["s5_review"]
+    need(type(question) is dict and set(question) == {"reason", "question", "evidence_ref"},
+         "s5_review: reason, question and evidence_ref required")
+    need(question["reason"] in ("mandate_required", "policy_conflict"),
+         "s5_review: specify a delegation or policy question")
+    ref = source(question["evidence_ref"], "s5_review.evidence_ref")
+    need(ref in case["nonlocal_evidence_refs"], "s5_review: cite evidence from this case")
+    return {
+        "reason": question["reason"],
+        "question": text(question["question"], "s5_review.question"),
+        "evidence_ref": ref,
+    }
+
+
+def expiry_review(basis: dict, case: dict, window: dict, observed: datetime) -> dict:
+    """Keep the supplied evidence available without extending delegated authority."""
+    report = {
+        **basis,
+        "disposition": "PENDING_REVIEW",
+        "reason": "G1_EXPIRED",
+        "observed_at_utc": observed.isoformat(),
+        "g1_local_window": window,
+        "authority_envelope": [],
+        "commitment_id": case["commitment_id"],
+        "observed_work_ref": case["return_target"].strip(),
+        "active_s1_work": case["active_s1_work"],
+        "shared_current_constraint": case["shared_current_constraint"],
+        "why_s1_s2_cannot_decide": case["why_s1_s2_cannot_decide"],
+        "nonlocal_evidence_refs": case["nonlocal_evidence_refs"],
+        "next_review": "Recheck the case when the work, evidence or authority changes. "
+                       "Keep local work with S1. Raise only a remaining delegation or policy question to S5.",
+    }
+    if "s5_review" in case:
+        # A defective escalation request cannot erase an otherwise valid observation.
+        try:
+            report["s5_review"] = review_question(case)
+        except RegulationError as exc:
+            report["s5_review_error"] = str(exc)
+        else:
+            report["disposition"] = "ROUTE_S5_POLICY"
+    return report
+
+
 def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dict:
-    """Build only a source-required choice envelope; cannot admit a case or select owner action."""
+    """Return a local route, observation or unselected options without admitting a case."""
     need(case.get("schema_version") == 1, "case: schema_version must be 1")
     kind = case.get("kind")
     need(kind in {"local_s1_repair", "s5_contract_selection",
@@ -186,14 +236,23 @@ def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dic
     text(case.get("rollback_condition"), "rollback_condition")
     need(case.get("requires_owner_confirmation") is True,
          "case: cannot pre-approve or impersonate the G1 owner")
-    # A cached observation can cross the exclusive expiry boundary.
+    # Re-read the registry even when the observation has no active response classes.
+    reg = standing_registry(root)
+    need(view["standing_commitments"] == reg["standing_commitments"],
+         "G1: stale standing commitments, refresh the observation")
     path = root / G1_SOURCE
+    now = utc_now()
+    window = g1_window(path, reg.get("granted_classes"), at=now)
+    if window["status"] == "EXPIRED":
+        return expiry_review(basis, case, window, now)
+    need("s5_review" not in case, "G1: refresh an expiry review before preparing any new options")
     try:
-        control.g1_check_local_time(path, at_utc=utc_now())
+        control.g1_check_local_time(path, at_utc=now)
     except control.InvalidS3Transaction as exc:
         raise RegulationError(str(exc)) from exc
-    window = g1_window(path, view.get("authority_envelope"))
-    need(window["status"] == "IN_WINDOW_UNVERIFIED" and view.get("g1_local_window") == window,
+    need(window["status"] == "IN_WINDOW_UNVERIFIED"
+         and view.get("authority_envelope") == reg["granted_classes"]
+         and view.get("g1_local_window") == window,
          "G1: stale or missing local grant window")
     basis.update(owner=view["decision_owner"], g1_local_window=window)
     options = [
@@ -223,9 +282,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skills-root", type=Path, required=True)
     parser.add_argument("--awesome-root", type=Path, required=True)
     parser.add_argument("--case", type=Path, help="explicit candidate facts; no case means inspect standing obligations")
-    parser.add_argument("--output", type=Path, help="write source view/packet without taking any action")
+    parser.add_argument("--output", type=Path, help="write a local view, review or option packet without acting")
     args = parser.parse_args(argv)
     try:
+        if args.case and args.output and args.output.exists():
+            need(not args.case.samefile(args.output), "save the report separately from the case input")
         view = observe(args.root, args.index_root, args.skills_root, args.awesome_root)
         report = candidate_packet(view, read_json(args.case), root=args.root) if args.case else view
         result = json.dumps(report, indent=2, ensure_ascii=False) + "\n"

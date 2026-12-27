@@ -118,8 +118,16 @@ class StandingRegulationTests(unittest.TestCase):
                     continue
                 self.assertIsNone(view["decision_owner"])
                 self.assertEqual(view["authority_envelope"], [])
-                with self.assertRaisesRegex(mod.RegulationError, "G1"):
-                    mod.candidate_packet(view, sample_case())
+                if expected == "EXPIRED":
+                    report = mod.candidate_packet(view, sample_case())
+                    self.assertEqual("PENDING_REVIEW", report["disposition"])
+                    self.assertEqual("G1_EXPIRED", report["reason"])
+                    self.assertNotIn("s5_review", report)
+                    self.assertIsNone(report["owner"])
+                    self.assertNotIn("options", report)
+                else:
+                    with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                        mod.candidate_packet(view, sample_case())
                 for kind, route in (("local_s1_repair", "ROUTE_LOCAL_S1"),
                                     ("s5_contract_selection", "ROUTE_S5_POLICY")):
                     result = mod.candidate_packet(view, {"schema_version": 1, "kind": kind})
@@ -131,8 +139,14 @@ class StandingRegulationTests(unittest.TestCase):
         with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: START):
             view = mod.observe(*temp_inputs(Path(temp)))
         with mock.patch.object(mod, "utc_now", new=lambda: END):
-            with self.assertRaisesRegex(mod.RegulationError, "G1"):
-                mod.candidate_packet(view, sample_case())
+            report = mod.candidate_packet(view, sample_case())
+        self.assertEqual("PENDING_REVIEW", report["disposition"])
+        self.assertEqual("EXPIRED", report["g1_local_window"]["status"])
+        self.assertEqual(END.isoformat(), report["observed_at_utc"])
+        self.assertIsNone(report["owner"])
+        self.assertEqual([], report["authority_envelope"])
+        self.assertNotIn("options", report)
+        self.assertNotIn("s5_review", report)
 
     def test_ambiguous_window_or_unapproved_classes_block_observation(self):
         with TemporaryDirectory() as temp:
@@ -161,7 +175,7 @@ class StandingRegulationTests(unittest.TestCase):
             with self.assertRaisesRegex(mod.RegulationError, "stale"):
                 mod.candidate_packet(view, sample_case(), root=paths[0])
 
-    def test_expired_cli_refuses_specific_case_without_writing_a_packet(self):
+    def test_expired_cli_writes_an_observation_without_any_decision(self):
         with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: END):
             root, index, skills, awesome = temp_inputs(Path(temp))
             source, out = Path(temp) / "case.json", Path(temp) / "packet.json"
@@ -171,9 +185,89 @@ class StandingRegulationTests(unittest.TestCase):
                     "--case", str(source), "--output", str(out)]
             errors = StringIO()
             with redirect_stderr(errors):
-                self.assertEqual(mod.main(args), 2)
-            self.assertIn("NO_S3_ACTION", errors.getvalue())
-            self.assertFalse(out.exists())
+                self.assertEqual(mod.main(args), 0)
+            self.assertEqual("", errors.getvalue())
+            report = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual("PENDING_REVIEW", report["disposition"])
+            self.assertEqual("G1_EXPIRED", report["reason"])
+            self.assertIn("next_review", report)
+            for key in ("active_s1_work", "shared_current_constraint", "commitment_id",
+                        "why_s1_s2_cannot_decide", "nonlocal_evidence_refs"):
+                self.assertEqual(sample_case()[key], report[key])
+            self.assertEqual(sample_case()["return_target"], report["observed_work_ref"])
+            self.assertIsNone(report["owner"])
+            self.assertEqual([], report["authority_envelope"])
+            for key in ("s5_review", "chosen_option", "decision_ref", "options", "S1_application_ref"):
+                self.assertNotIn(key, report)
+            with redirect_stderr(errors):
+                self.assertEqual(mod.main(args[:-1] + [str(source)]), 2)
+            self.assertIn("save the report separately", errors.getvalue())
+            self.assertEqual(sample_case(), json.loads(source.read_text(encoding="utf-8")))
+
+    @mock.patch.object(mod, "utc_now", new=lambda: END)
+    def test_only_a_specific_sourced_policy_question_routes_an_expired_case_to_s5(self):
+        with TemporaryDirectory() as temp:
+            paths = temp_inputs(Path(temp))
+            view = mod.observe(*paths)
+            case = sample_case()
+            for reason in ("mandate_required", "policy_conflict"):
+                with self.subTest(reason=reason):
+                    case["s5_review"] = {
+                        "reason": reason,
+                        "question": "Who may reconcile these two publication commitments?",
+                        "evidence_ref": case["nonlocal_evidence_refs"][0],
+                    }
+                    report = mod.candidate_packet(view, case, root=paths[0])
+                    self.assertEqual("ROUTE_S5_POLICY", report["disposition"])
+                    self.assertEqual(case["s5_review"], report["s5_review"])
+                    self.assertEqual("G1_EXPIRED", report["reason"])
+                    self.assertEqual([], report["authority_envelope"])
+                    self.assertIsNone(report["owner"])
+                    self.assertNotIn("options", report)
+                    self.assertNotIn("decision_ref", report)
+                    self.assertNotIn("S1_application_ref", report)
+
+    @mock.patch.object(mod, "utc_now", new=lambda: END)
+    def test_incomplete_or_unrelated_escalation_keeps_the_case_under_observation(self):
+        with TemporaryDirectory() as temp:
+            paths = temp_inputs(Path(temp))
+            view = mod.observe(*paths)
+            case = sample_case()
+            question = {"reason": "policy_conflict", "question": "Which rule applies?",
+                        "evidence_ref": case["nonlocal_evidence_refs"][0]}
+            for supplied in (None, True, {}, dict(question, reason="expired"),
+                             dict(question, question=" "), dict(question, approved=True),
+                             dict(question, evidence_ref="https://github.com/opensiro/vsm-harness-index/issues/9")):
+                with self.subTest(supplied=supplied):
+                    report = mod.candidate_packet(view, dict(case, s5_review=supplied), root=paths[0])
+                    self.assertEqual("PENDING_REVIEW", report["disposition"])
+                    self.assertIn("s5_review_error", report)
+                    self.assertNotIn("s5_review", report)
+                    self.assertNotIn("options", report)
+
+    def test_expiry_report_does_not_replace_case_or_authority_checks(self):
+        with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: END):
+            paths = temp_inputs(Path(temp))
+            view = mod.observe(*paths)
+            with self.assertRaisesRegex(mod.RegulationError, "multiple source refs"):
+                mod.candidate_packet(view, dict(sample_case(), nonlocal_evidence_refs=[]), root=paths[0])
+            grant = paths[0] / "contracts" / "s3" / GRANT.name
+            grant.write_text(GRANT.read_text() * 2)
+            with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                mod.candidate_packet(view, sample_case(), root=paths[0])
+
+    def test_refresh_is_required_before_a_new_window_can_offer_options(self):
+        with TemporaryDirectory() as temp:
+            paths = temp_inputs(Path(temp))
+            with mock.patch.object(mod, "utc_now", new=lambda: END):
+                view = mod.observe(*paths)
+            grant = paths[0] / "contracts" / "s3" / GRANT.name
+            grant.write_text(GRANT.read_text().replace("2026-11-13T12:00:00Z", "2026-11-14T12:00:00Z"))
+            with mock.patch.object(mod, "utc_now", new=lambda: END):
+                with self.assertRaisesRegex(mod.RegulationError, "stale"):
+                    mod.candidate_packet(view, sample_case(), root=paths[0])
+                with self.assertRaisesRegex(mod.RegulationError, "refresh"):
+                    mod.candidate_packet(mod.observe(*paths), dict(sample_case(), s5_review={}), root=paths[0])
 
     def test_local_work_stays_s1(self):
         with TemporaryDirectory() as temp:

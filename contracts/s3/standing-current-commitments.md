@@ -21,7 +21,9 @@ This is the functional distinction from the pre-existing constructor template: a
 current Organization selection + current Index/Skills/Awesome consumed contract
   -> scripts/s3_current_regulation.py (standing shared obligation view)
   -> optional specific multi-S1 source-linked candidate
-  -> nonlocal-vs-S1-vs-S5 distinction + bounded UNSELECTED G1 options
+  -> route local work to S1 and policy questions to S5
+  -> if G1 expired, keep the case under observation and stop before options
+  -> only inside the local window, prepare bounded UNSELECTED G1 options
   -> actual human G1 choice (only after separate source/authority preflight)
   -> control/s3-current-control-v1.template.json instantiated legitimately
   -> existing prompts/apply-s3-control.md to named S1 work
@@ -39,9 +41,21 @@ python scripts/s3_current_regulation.py \
 
 The read-only view reports the [published G1 window](parent-assisted-g1.md) separately from shared-contract alignment. It clears the decision owner and response classes before the start and at or after the absolute expiry. The current G1 window ended on 2026-11-13 at 12:00 UTC. Historical evidence remains available.
 
-Only a locally in-window observation can proceed to nonlocal G1 options. The program checks the grant again before preparing a packet. An expired or stale observation stops with `NO_S3_ACTION`. Local S1 work and S5 policy routing remain available. `IN_WINDOW_UNVERIFIED` still requires independent checks of current publication, identity, scope, revocation and authority before preparing an actual case.
+### Review after expiry
 
-Optional `--case candidate.json` produces only `UNADMITTED_G1_HUMAN_OPTION_PACKET`, not `REQUESTED` nor `DECIDED`. Its caller must separately verify admitted real work, genuine beyond-local authority, exact source and currently valid G1 grant, as described in [the canonical S3 contract](current-control.md) and [G1](parent-assisted-g1.md). The tests use an expressly *hypothetical* case fixture and do not assert those cited S1 issues are currently admitted together. `--output` writes the observation to a local file; it cannot alter GitHub or S1. A mismatch in existing selected contracts is **not** auto-labelled S3.
+With `--case candidate.json` the reader checks the named work, shared constraint and cross-domain evidence. It reads the published grant again at preparation time, including when a previous observation was in date. Local repairs still go to S1. Selecting a different contract remains an S5 matter.
+
+When G1 has expired, a valid shared case stays open for review. The reader returns `PENDING_REVIEW` with the observation time, expired window, affected work, constraint and evidence. It offers no options and assigns no decision owner. Expiry ends the ability to issue new G1 instructions. It leaves prior evidence and the merits of the case intact.
+
+1. Keep the case input and save the observation separately with `--output review.json`. A successful command means that the requested report was produced.
+2. Recheck the underlying work, evidence and authority when they change. If ordinary S1 or S2 handling resolves the matter, record that outcome at its source.
+3. If a delegation or policy question remains, an operator can add an `s5_review` object to the case and run the same check. Set `reason` to `mandate_required` or `policy_conflict`, state a specific `question`, and cite one of the case's `nonlocal_evidence_refs` as `evidence_ref`. The reader returns `ROUTE_S5_POLICY` for human review. Expiry alone never requests escalation. An incomplete question leaves the observation pending with `s5_review_error`.
+
+The report is local. It creates no issue, sends no message, schedules no work and confers no authority. A later grant requires a fresh observation and separate checks. Invalid case evidence, ambiguous authority or a future window cannot produce a G1 option packet.
+
+### Preparing an option packet
+
+Only a fresh, locally in-window observation may produce `UNADMITTED_G1_HUMAN_OPTION_PACKET`. The caller must independently verify admitted real work, genuine beyond-local authority, current publication, identity, scope, revocation and expiry under [current control](current-control.md) and [G1](parent-assisted-g1.md). An option packet records no decision or S1 instruction. The tests use hypothetical inputs and make no admission claim about the example issues.
 
 ## Assessment boundary
 
