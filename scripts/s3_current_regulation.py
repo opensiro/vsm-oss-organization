@@ -8,11 +8,19 @@ cases. Never performs or attributes an S3 decision or changes S1 work.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
 import sys
 
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import check_s3_current_control as control
+
+G1_SOURCE = "contracts/s3/parent-assisted-g1.md"
 DOMAINS = {
     "Index": "vsm-harness-index",
     "Skills": "vsm-harness-skills",
@@ -53,6 +61,31 @@ def source(ref: object, name: str) -> str:
     return value
 
 
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def g1_window(path: Path, classes: object) -> dict:
+    """Local source and clock only. The caller must independently verify live authority."""
+    try:
+        begin, end = control.g1_local_time_window(path)
+        granted = control.g1_allowed_classes(path)
+    except control.InvalidS3Transaction as exc:
+        raise RegulationError(str(exc)) from exc
+    need(granted == {"CONTINUE", "REQUIRE_REPAIR", "SET_CONSTRAINT"}
+         and isinstance(classes, list) and len(classes) == len(granted)
+         and all(isinstance(item, str) for item in classes) and set(classes) == granted
+         and "xLagerFeuer" in path.read_text(encoding="utf-8"),
+         "published G1 holder or response classes differ from standing registry")
+    now = utc_now()
+    status = "IN_WINDOW_UNVERIFIED"
+    if now < begin:
+        status = "NOT_YET_EFFECTIVE"
+    elif now >= end:
+        status = "EXPIRED"
+    return {"status": status, "effective_at": begin.isoformat(), "expires_at": end.isoformat()}
+
+
 def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
     """Observe real standing commitments without confusing deterministic checks with S3."""
     selected = read_json(root / "UPSTREAM_CONTRACT.json")
@@ -64,10 +97,9 @@ def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
          {e["id"] for e in entries} == {
              "selected-methodology-continuity", "canonical-publication-continuity"
          }, "standing commitments: expected two bounded real operating obligations")
-    grant = (root / reg["grant_source"]).read_text(encoding="utf-8")
-    need("CONTINUE" in grant and "SET_CONSTRAINT" in grant and
-         "REQUIRE_REPAIR" in grant and "xLagerFeuer" in grant,
-         "published G1 source/response class missing")
+    need(reg.get("grant_source") == G1_SOURCE, "unexpected G1 grant source")
+    window = g1_window(root / G1_SOURCE, reg.get("granted_classes"))
+    in_window = window["status"] == "IN_WINDOW_UNVERIFIED"
     p = selected["profile"]["version"]
     m = selected["methodology"]["version"]
     index_rows = (index / "data" / "active-contract.psv").read_text(encoding="utf-8").strip().splitlines()
@@ -89,13 +121,14 @@ def observe(root: Path, index: Path, skills: Path, awesome: Path) -> dict:
         "index_active_contract": dict(zip(("profile", "methodology"), pair)),
         "awesome_consumes_canonical_index": True,
         "standing_commitments": entries,
-        "decision_owner": "G1 human S3 holder xLagerFeuer; each case requires separate authenticated choice",
-        "authority_envelope": reg["granted_classes"],
+        "g1_local_window": window,
+        "decision_owner": "Conditional human G1 holder xLagerFeuer, live verification required" if in_window else None,
+        "authority_envelope": reg["granted_classes"] if in_window else [],
         "assessment_boundary": "CURRENT_RULES_AND_SUPPORT_NOT_S3_C_GRADE_OR_S3_TRANSACTION",
     }
 
 
-def candidate_packet(view: dict, case: dict) -> dict:
+def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dict:
     """Build only a source-required choice envelope; cannot admit a case or select owner action."""
     need(case.get("schema_version") == 1, "case: schema_version must be 1")
     kind = case.get("kind")
@@ -103,7 +136,7 @@ def candidate_packet(view: dict, case: dict) -> dict:
                   "nonlocal_current_commitment"}, "case: unknown kind")
     basis = {"system_in_focus": view["system_in_focus"], "case_kind": kind,
              "current_contract_state": view["current_contract_state"],
-             "owner": view["decision_owner"]}
+             "owner": None}
     if kind == "local_s1_repair":
         return {**basis, "disposition": "ROUTE_LOCAL_S1",
                 "reason": "Local source/assessment/curation repairs cannot become S3 by routing."}
@@ -153,6 +186,16 @@ def candidate_packet(view: dict, case: dict) -> dict:
     text(case.get("rollback_condition"), "rollback_condition")
     need(case.get("requires_owner_confirmation") is True,
          "case: cannot pre-approve or impersonate the G1 owner")
+    # A cached observation can cross the exclusive expiry boundary.
+    path = root / G1_SOURCE
+    try:
+        control.g1_check_local_time(path, at_utc=utc_now())
+    except control.InvalidS3Transaction as exc:
+        raise RegulationError(str(exc)) from exc
+    window = g1_window(path, view.get("authority_envelope"))
+    need(window["status"] == "IN_WINDOW_UNVERIFIED" and view.get("g1_local_window") == window,
+         "G1: stale or missing local grant window")
+    basis.update(owner=view["decision_owner"], g1_local_window=window)
     options = [
         {"class": "CONTINUE", "effect": "Preserve local S1 work while verifying the exact shared constraint; no grade or authority change."},
         {"class": "REQUIRE_REPAIR", "effect": "Return a narrowly specified current shared-commitment repair to the named S1; S1 chooses its technical resolution."},
@@ -184,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         view = observe(args.root, args.index_root, args.skills_root, args.awesome_root)
-        report = candidate_packet(view, read_json(args.case)) if args.case else view
+        report = candidate_packet(view, read_json(args.case), root=args.root) if args.case else view
         result = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.write_text(result, encoding="utf-8")

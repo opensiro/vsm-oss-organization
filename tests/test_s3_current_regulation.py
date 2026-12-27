@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+from datetime import datetime, timedelta, timezone
+from contextlib import redirect_stderr
+from io import StringIO
+from unittest import mock
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,6 +19,8 @@ SPEC.loader.exec_module(mod)
 
 REGISTRY = Path(__file__).resolve().parents[1] / "control" / "s3-standing-commitments.json"
 GRANT = Path(__file__).resolve().parents[1] / "contracts" / "s3" / "parent-assisted-g1.md"
+START = datetime(2026, 10, 14, 13, 32, 30, tzinfo=timezone.utc)
+END = datetime(2026, 11, 13, 12, 0, 0, tzinfo=timezone.utc)
 
 
 def temp_inputs(base: Path, *, selected="0.3.7", index_method="0.3.7"):
@@ -84,6 +90,7 @@ class StandingRegulationTests(unittest.TestCase):
         self.assertEqual("CURRENT_SHARED_CONTRACT_DRIFT", view["current_contract_state"])
         self.assertNotIn("chosen_option", view)
 
+    @mock.patch.object(mod, "utc_now", new=lambda: START)
     def test_nonlocal_candidate_prepares_unselected_bounded_return_options(self):
         with TemporaryDirectory() as temp:
             view = mod.observe(*temp_inputs(Path(temp)))
@@ -95,6 +102,78 @@ class StandingRegulationTests(unittest.TestCase):
         self.assertIsNone(packet["decision_ref"])
         self.assertIsNone(packet["S1_application_ref"])
         self.assertIn("awesome-vsm-harness/issues/7", packet["return_target"])
+
+    def test_observation_survives_expiry_without_suggesting_authority(self):
+        for at, expected in ((START - timedelta(seconds=1), "NOT_YET_EFFECTIVE"),
+                             (START, "IN_WINDOW_UNVERIFIED"),
+                             (END - timedelta(microseconds=1), "IN_WINDOW_UNVERIFIED"),
+                             (END, "EXPIRED"), (END + timedelta(days=30), "EXPIRED")):
+            with self.subTest(at=at), TemporaryDirectory() as temp, mock.patch.object(
+                    mod, "utc_now", new=lambda: at):
+                view = mod.observe(*temp_inputs(Path(temp)))
+                self.assertEqual(view["g1_local_window"]["status"], expected)
+                self.assertEqual(view["current_contract_state"], "CURRENT_SHARED_CONTRACT_ALIGNED")
+                if expected == "IN_WINDOW_UNVERIFIED":
+                    self.assertIsNone(mod.candidate_packet(view, sample_case())["chosen_option"])
+                    continue
+                self.assertIsNone(view["decision_owner"])
+                self.assertEqual(view["authority_envelope"], [])
+                with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                    mod.candidate_packet(view, sample_case())
+                for kind, route in (("local_s1_repair", "ROUTE_LOCAL_S1"),
+                                    ("s5_contract_selection", "ROUTE_S5_POLICY")):
+                    result = mod.candidate_packet(view, {"schema_version": 1, "kind": kind})
+                    self.assertEqual(result["disposition"], route)
+                    self.assertIsNone(result["owner"])
+                    self.assertNotIn("options", result)
+
+    def test_expiry_between_observation_and_packet_is_enforced(self):
+        with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: START):
+            view = mod.observe(*temp_inputs(Path(temp)))
+        with mock.patch.object(mod, "utc_now", new=lambda: END):
+            with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                mod.candidate_packet(view, sample_case())
+
+    def test_ambiguous_window_or_unapproved_classes_block_observation(self):
+        with TemporaryDirectory() as temp:
+            paths = temp_inputs(Path(temp))
+            grant = paths[0] / "contracts" / "s3" / GRANT.name
+            grant.write_text(GRANT.read_text() * 2)
+            with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                mod.observe(*paths)
+            grant.write_text(GRANT.read_text())
+            reg = paths[0] / "control" / REGISTRY.name
+            data = json.loads(reg.read_text())
+            data["granted_classes"].append("STOP")
+            reg.write_text(json.dumps(data))
+            with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                mod.observe(*paths)
+
+    def test_in_window_packet_rechecks_canonical_source_and_observation(self):
+        with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: START):
+            paths = temp_inputs(Path(temp))
+            view = mod.observe(*paths)
+            changed = dict(view, authority_envelope=["STOP"])
+            with self.assertRaisesRegex(mod.RegulationError, "G1"):
+                mod.candidate_packet(changed, sample_case(), root=paths[0])
+            grant = paths[0] / "contracts" / "s3" / GRANT.name
+            grant.write_text(GRANT.read_text().replace("2026-11-13T12:00:00Z", "2026-11-12T12:00:00Z"))
+            with self.assertRaisesRegex(mod.RegulationError, "stale"):
+                mod.candidate_packet(view, sample_case(), root=paths[0])
+
+    def test_expired_cli_refuses_specific_case_without_writing_a_packet(self):
+        with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: END):
+            root, index, skills, awesome = temp_inputs(Path(temp))
+            source, out = Path(temp) / "case.json", Path(temp) / "packet.json"
+            source.write_text(json.dumps(sample_case()))
+            args = ["--root", str(root), "--index-root", str(index),
+                    "--skills-root", str(skills), "--awesome-root", str(awesome),
+                    "--case", str(source), "--output", str(out)]
+            errors = StringIO()
+            with redirect_stderr(errors):
+                self.assertEqual(mod.main(args), 2)
+            self.assertIn("NO_S3_ACTION", errors.getvalue())
+            self.assertFalse(out.exists())
 
     def test_local_work_stays_s1(self):
         with TemporaryDirectory() as temp:
@@ -110,6 +189,7 @@ class StandingRegulationTests(unittest.TestCase):
         self.assertEqual("ROUTE_S5_POLICY", obj["disposition"])
         self.assertNotIn("options", obj)
 
+    @mock.patch.object(mod, "utc_now", new=lambda: START)
     def test_one_affected_s1_can_receive_truly_nonlocal_regulation(self):
         with TemporaryDirectory() as temp:
             view = mod.observe(*temp_inputs(Path(temp)))

@@ -1,6 +1,6 @@
 # S3 standing current-commitment regulation — first-party operating subject
 
-**System in focus:** current OpenSiro bounded S1 **Index**, **Skills**, **Awesome**. Governing issue [M1 #39](https://github.com/opensiro/vsm-oss-organization/issues/39). This is a **standing S3 function-specific subject and usable constructor**, not a new S5 grant, an autonomous owner, an executed S3 case, or a grade claim.
+**Scope of the recorded commitments:** **Index**, **Skills**, **Awesome**. The [four-domain operating inventory](../../prompts/intake-s3-current-control.md#read-only-current-s1-source-view) also observes Upstream Contributions. This record supplies no additional control rights. Governing issue [M1 #39](https://github.com/opensiro/vsm-oss-organization/issues/39). This is a **standing S3 function-specific subject and usable constructor**, not a new S5 grant, an autonomous owner, an executed S3 case, or a grade claim.
 
 ## Present organizational commitments, not hypothetical disturbances
 
@@ -36,6 +36,10 @@ python scripts/s3_current_regulation.py \
   --skills-root ../vsm-harness-skills-selected \
   --awesome-root ../awesome-vsm-harness
 ```
+
+The read-only view reports the [published G1 window](parent-assisted-g1.md) separately from shared-contract alignment. It clears the decision owner and response classes before the start and at or after the absolute expiry. The current G1 window ended on 2026-11-13 at 12:00 UTC. Historical evidence remains available.
+
+Only a locally in-window observation can proceed to nonlocal G1 options. The program checks the grant again before preparing a packet. An expired or stale observation stops with `NO_S3_ACTION`. Local S1 work and S5 policy routing remain available. `IN_WINDOW_UNVERIFIED` still requires independent checks of current publication, identity, scope, revocation and authority before preparing an actual case.
 
 Optional `--case candidate.json` produces only `UNADMITTED_G1_HUMAN_OPTION_PACKET`, not `REQUESTED` nor `DECIDED`. Its caller must separately verify admitted real work, genuine beyond-local authority, exact source and currently valid G1 grant, as described in [the canonical S3 contract](current-control.md) and [G1](parent-assisted-g1.md). The tests use an expressly *hypothetical* case fixture and do not assert those cited S1 issues are currently admitted together. `--output` writes the observation to a local file; it cannot alter GitHub or S1. A mismatch in existing selected contracts is **not** auto-labelled S3.
 
