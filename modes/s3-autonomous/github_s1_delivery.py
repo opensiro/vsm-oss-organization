@@ -5,6 +5,7 @@ This source owns *transport only*, never D1-A authorization or S3 semantic
 admission. Require both independently attested inputs before any GitHub POST.
 """
 from __future__ import annotations
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -47,6 +48,39 @@ def delivery_message(action: dict) -> tuple[str, str]:
     return action_id, body
 
 
+def _check_authority(action, verify_authority):
+    auth = verify_authority(deepcopy(action))
+    require(type(auth) is dict and auth.get("authorized") is True and
+            auth.get("revocation_checked") is True and
+            auth.get("owner_comment_url") == action.get("grant_owner_receipt") and
+            auth.get("attested_actor") == action.get("actor_execution_id"),
+            "owner's active D1-A grant is not independently verified")
+
+
+def _check_admission(action, verify_admission):
+    target = action["return_target"]
+    admitted = verify_admission(deepcopy(action))
+    require(type(admitted) is dict and admitted.get("admitted") is True and
+            admitted.get("return_target") == target and
+            admitted.get("commitment_id") == action.get("commitment_id") and
+            admitted.get("nonlocal_right_verified") is True and
+            admitted.get("s1_s2_s5_falsifiers_checked") is True,
+            "whole-system S3 right and current S1 admission not proven")
+
+
+def _check_transport(api, login, repo, number, target):
+    actor = api("GET", "/user", None)
+    require(type(actor) is dict and actor.get("login") == login,
+            "current GitHub token identity does not match authorized transport")
+    p = api("GET", f"/repos/opensiro/{repo}/collaborators/{login}/permission", None)
+    require(type(p) is dict and p.get("permission") in ("write", "maintain", "admin"),
+            "transport account has no owning-S1 write capability")
+    issue = api("GET", f"/repos/opensiro/{repo}/issues/{number}", None)
+    require(type(issue) is dict and issue.get("state") == "open" and
+            issue.get("html_url") == target and "pull_request" not in issue,
+            "S1 issue is unavailable or not currently open")
+
+
 def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
             verify_authority: Callable[[dict], dict],
             verify_admission: Callable[[dict], dict],
@@ -71,29 +105,10 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
             "transport identity must be a distinct authenticated non-parent actor")
     require(callable(api) and callable(verify_authority) and callable(verify_admission),
             "missing required live authority/admission/GitHub transport adapters")
-    auth = verify_authority(action)
-    require(type(auth) is dict and auth.get("authorized") is True and
-            auth.get("revocation_checked") is True and
-            auth.get("owner_comment_url") == action.get("grant_owner_receipt") and
-            auth.get("attested_actor") == action.get("actor_execution_id"),
-            "owner's active D1-A grant is not independently verified")
-    admitted = verify_admission(action)
-    require(type(admitted) is dict and admitted.get("admitted") is True and
-            admitted.get("return_target") == target and
-            admitted.get("commitment_id") == action.get("commitment_id") and
-            admitted.get("nonlocal_right_verified") is True and
-            admitted.get("s1_s2_s5_falsifiers_checked") is True,
-            "whole-system S3 right and current S1 admission not proven")
-    actor = api("GET", "/user", None)
-    require(type(actor) is dict and actor.get("login") == login,
-            "current GitHub token identity does not match authorized transport")
-    p = api("GET", f"/repos/opensiro/{repo}/collaborators/{login}/permission", None)
-    require(type(p) is dict and p.get("permission") in ("write", "maintain", "admin"),
-            "transport account has no owning-S1 write capability")
-    issue = api("GET", f"/repos/opensiro/{repo}/issues/{number}", None)
-    require(type(issue) is dict and issue.get("state") == "open" and
-            issue.get("html_url") == target and not issue.get("pull_request"),
-            "S1 issue is unavailable or not currently open")
+    pending = deepcopy(action)
+    _check_authority(pending, verify_authority)
+    _check_admission(pending, verify_admission)
+    _check_transport(api, login, repo, number, target)
     # Exhaustive idempotency lookup: refuse to double-send on retry.
     for page in range(1,31):
         comments=api("GET",f"/repos/opensiro/{repo}/issues/{number}/comments?per_page=100&page={page}",None)
@@ -112,6 +127,13 @@ def deliver(action: dict, *, api: Callable[[str, str, dict | None], object],
         if len(comments)<100:break
     else:
         raise S1DeliveryError("S1 history too large to guarantee idempotency")
+    # History may span many reads. Refresh mutable facts for a new write
+    # only, with the live grant and revocation check last.
+    _check_transport(api, login, repo, number, target)
+    _check_admission(pending, verify_admission)
+    _check_authority(pending, verify_authority)
+    require(action == pending and action.get("closed") is False,
+            "pending action changed during S1 delivery")
     posted=api("POST",f"/repos/opensiro/{repo}/issues/{number}/comments",{"body":body})
     require(type(posted) is dict and type(posted.get("user")) is dict and
             posted["user"].get("login")==login and
