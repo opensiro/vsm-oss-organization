@@ -14,12 +14,15 @@ import re
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from github_s1_delivery import S1DeliveryError, delivery_message
+
 S1_REPOS = frozenset({"vsm-harness-index", "vsm-harness-skills", "awesome-vsm-harness"})
 ISSUE = re.compile(r"https://github\.com/opensiro/(vsm-harness-index|vsm-harness-skills|awesome-vsm-harness)/issues/([1-9][0-9]*)$")
 COMMENT = re.compile(r"https://github\.com/opensiro/(vsm-harness-index|vsm-harness-skills|awesome-vsm-harness)/issues/([1-9][0-9]*)#issuecomment-([1-9][0-9]*)$")
 PR = re.compile(r"https://github\.com/opensiro/(vsm-harness-index|vsm-harness-skills|awesome-vsm-harness)/pull/([1-9][0-9]*)$")
 USER = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}$")
 HEADER = "OPENSIRO_S1_ADMISSION_V1\n"
+ACK_HEADER = "OPENSIRO_S1_ACK_V1\n"
 WRITE_ROLES = frozenset({"write", "maintain", "admin"})
 
 
@@ -53,6 +56,20 @@ def instant(value: object) -> datetime:
         raise GitHubEvidenceError("invalid UTC timestamp") from e
     check(d.tzinfo is not None, "timestamp must be aware")
     return d.astimezone(timezone.utc)
+
+
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        check(key not in result, "duplicate S1 record field")
+        result[key] = value
+    return result
+
+
+def links_to(text: str, url: str) -> bool:
+    """Match an entire plain or Markdown URL, excluding fragments and ID prefixes."""
+    return re.search(r"(?<![\w/=])" + re.escape(url)
+                     + r"(?=$|[\s)>\]'\x22\x60]|[.,;:!?](?:\s|$))", text) is not None
 
 
 class GitHubS1Reader:
@@ -126,8 +143,8 @@ class GitHubS1Reader:
         text = approval["body"]
         check(text.startswith(HEADER), "no explicit standardized S1 admission record")
         try:
-            admitted = json.loads(text[len(HEADER):])
-        except ValueError as exc:
+            admitted = json.loads(text[len(HEADER):], object_pairs_hook=unique_fields)
+        except (ValueError, RecursionError) as exc:
             raise GitHubEvidenceError("invalid S1 admission record") from exc
         check(type(admitted) is dict
               and set(admitted) == {"verdict", "target", "commitment_id"}
@@ -158,46 +175,67 @@ class GitHubS1Reader:
 
     def verify_s1_return(self, action: dict, *, acknowledgement_ref: str,
                          effect_pr_ref: str) -> dict:
-        """Verify same-target actor + merged S1 PR, rejecting fake/agent-owned closure."""
-        check(type(action) is dict and action.get("status") ==
-              "S1_RETURN_SENT_EFFECT_UNVERIFIED" and action.get("closed") is False,
-              "S3 return is not an unclosed delivered action")
+        """Check delivery, positive acknowledgement and merge facts. Never certify effect."""
+        check(type(action) is dict and action.get("status") == "S1_RETURN_SENT_EFFECT_UNVERIFIED"
+              and action.get("closed") is False and "S1_acknowledgement_ref" in action
+              and action["S1_acknowledgement_ref"] is None
+              and action.get("S1_effect_refs") == [], "S3 return is not an unclosed delivered action")
         target = action.get("return_target")
         repo, issue_no = issue_parts(target)
+        try:
+            action_id, body = delivery_message(action)
+        except S1DeliveryError as exc:
+            raise GitHubEvidenceError("invalid delivered action") from exc
         self.issue(repo, issue_no, require_open=False)
         transport_ref = action.get("transport_url")
         sent = self.comment(target, transport_ref)
-        ack = self.comment(target, acknowledgement_ref)
         transport_actor = sent["user"].get("login")
+        check(isinstance(transport_actor, str) and USER.fullmatch(transport_actor)
+              and transport_actor == action.get("transport_login") and sent["body"] == body,
+              "S3 delivery differs from the original sender or action")
+        sent_at = instant(sent.get("created_at"))
+        check(instant(sent.get("updated_at")) == sent_at, "edited S3 delivery")
+
+        ack = self.comment(target, acknowledgement_ref)
         ack_actor = self._authorized_user(repo, ack["user"].get("login"))
-        check(ack_actor != transport_actor,
+        check(ack_actor.casefold() != transport_actor.casefold(),
               "S3 transport actor cannot self-attest S1 acknowledgement")
-        check(instant(ack.get("created_at")) > instant(sent.get("created_at")),
-              "S1 acknowledgement predates current S3 return")
+        ack_at = instant(ack.get("created_at"))
+        check(ack_at > sent_at and instant(ack.get("updated_at")) == ack_at,
+              "S1 acknowledgement was edited or does not postdate delivery")
+        check(ack["body"].startswith(ACK_HEADER), "explicit S1 acknowledgement required")
+        try:
+            record = json.loads(ack["body"][len(ACK_HEADER):], object_pairs_hook=unique_fields)
+        except (ValueError, RecursionError) as exc:
+            raise GitHubEvidenceError("invalid S1 acknowledgement") from exc
+        check(record == {"verdict": "ACK", "action_id": action_id, "transport_url": transport_ref},
+              "S1 did not acknowledge this exact action and delivery")
+
         m = PR.fullmatch(effect_pr_ref) if isinstance(effect_pr_ref, str) else None
         check(m is not None and m.group(1) == repo,
               "effect PR must belong to exact owning S1 repository")
         p = self._get(repo, "pulls/" + m.group(2))
-        check(p.get("html_url") == effect_pr_ref
-              and p.get("merged_at") is not None
+        check(p.get("html_url") == effect_pr_ref and p.get("merged") is True
               and isinstance(p.get("merge_commit_sha"), str)
               and re.fullmatch(r"[0-9a-f]{40}", p["merge_commit_sha"]) is not None
               and type(p.get("changed_files")) is int and p["changed_files"] > 0,
               "effect PR not demonstrably merged and changed")
-        check(instant(p.get("merged_at")) >= instant(ack.get("created_at")),
-              "effect merge predates S1 acknowledgement")
-        check(isinstance(p.get("body"), str)
-              and target in p["body"]
-              and transport_ref in p["body"],
+        check(instant(p.get("merged_at")) > ack_at, "merge must postdate S1 acknowledgement")
+        check(isinstance(p.get("body"), str) and links_to(p["body"], target)
+              and links_to(p["body"], transport_ref),
               "merged S1 PR does not link exact work and S3 instruction")
-        check(type(p.get("user")) is dict and p["user"].get("login") != transport_actor,
+        check(type(p.get("user")) is dict, "missing PR author")
+        author = self._authorized_user(repo, p["user"].get("login"))
+        check(author.casefold() != transport_actor.casefold(),
               "S3 actor authored alleged independent S1 repair")
-        self._authorized_user(repo, p["user"]["login"])
+        commit_url = f"https://github.com/opensiro/{repo}/commit/{p['merge_commit_sha']}"
         return {
+            "action_id": action_id,
+            "transport_url": transport_ref,
+            "transport_login": transport_actor,
             "acknowledgement_ref": acknowledgement_ref,
-            "effect_refs": [effect_pr_ref],
-            "s1_owner_verified": True,
-            "effect_verified": True,
-            "s1_independent_of_s3_actor": True,
-            "limitation": "GitHub source/permission/chronology checked; semantic correctness still requires task-level assessment."
+            "acknowledgement_login": ack_actor,
+            "pr_author": author,
+            "effect_refs": [effect_pr_ref, commit_url],
+            "effect_verified": False,
         }

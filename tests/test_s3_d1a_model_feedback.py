@@ -57,6 +57,7 @@ def pending():
 
 def observed(_action):
     return {
+        "transport_url": TARGET + "#issuecomment-10",
         "acknowledgement_ref": TARGET + "#issuecomment-11",
         "effect_refs": ["https://github.com/opensiro/awesome-vsm-harness/pull/12"],
         "s1_owner_verified": True, "effect_verified": True,
@@ -127,6 +128,17 @@ class S1FeedbackTests(unittest.TestCase):
         self.assertEqual("S1_RETURNED_EFFECT_VERIFIED", result["status"])
         self.assertTrue(result["closed"])
         self.assertEqual(TARGET + "#issuecomment-11", result["S1_acknowledgement_ref"])
+
+    def test_no_preloaded_effect_or_recycled_comment_can_close(self):
+        for bad in ({"S1_effect_refs": ["preloaded"]}, {"transport_url": TARGET}):
+            with self.subTest(bad=bad), self.assertRaises(feedback.FeedbackError):
+                feedback.reconcile({**pending(), **bad}, fetch_verified_s1_result=observed)
+        for bad in ({"transport_url": TARGET + "#issuecomment-9"},
+                    {"acknowledgement_ref": pending()["transport_url"]},
+                    {"effect_refs": [pending()["transport_url"]]},
+                    {"effect_refs": [observed({})["acknowledgement_ref"]]}):
+            with self.subTest(bad=bad), self.assertRaises(feedback.FeedbackError):
+                feedback.reconcile(pending(), fetch_verified_s1_result=lambda a: {**observed(a), **bad})
 
     def test_bad_owner_wrong_target_and_self_claims_cannot_close(self):
         for item in (

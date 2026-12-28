@@ -48,6 +48,8 @@ Create a real [S3 current-control transaction](../../control/s3-current-control-
 
 Follow [`apply-s3-control.md`](../../prompts/apply-s3-control.md) with existing named S1 work, exact owner and bounded instruction. Preserve S1 authority to choose the *technical/evidentiary fix*, decline an illegitimate instruction, re-admit a changed local work boundary or escalate. The agent must **not fabricate** an S1 acknowledgement, action or effect: record independently verifiable owning-S1 receipts. Only then mark `APPLIED`/`CLOSED`; otherwise remain pending or `ESCALATED`.
 
+For the GitHub path, preserve the [exact acknowledgement and merge evidence](GITHUB_AND_S3STAR.md#verifying-a-returned-action) and supply the [independent S1 effect review](MODEL_AND_FEEDBACK.md#host-contract-for-the-github-path) to `reconcile_s1`. Preserve pending state when either step is unavailable.
+
 ## 5. Recover, revoke or stop
 
 On grant revocation/expiry, actor-identity mismatch, unavailable source, simultaneous conflicting human G1 case, nonlocal-proof failure or false effect: stop deciding immediately, leave an attributable pending/escalation record, do not silently switch to human G1 or extend authority. CI, labels, GitHub privileges and deterministic state checks are *enforcers only*.

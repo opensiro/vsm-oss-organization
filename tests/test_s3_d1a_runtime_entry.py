@@ -91,7 +91,8 @@ class TestD1AV1Runtime(TestCase):
         def fake_delivery(a,**kw):
             refs.append("s1send")
             self.assertEqual("REQUIRE_REPAIR",a["selected_class"])
-            return {"target_issue":ISSUE,"transport_url":ISSUE+"#issuecomment-21"}
+            return {"target_issue":ISSUE,"transport_login":kw["transport_login"],
+                    "transport_url":ISSUE+"#issuecomment-21"}
         with patch.object(m,"GRANT_PATH") as source, \
              patch.object(m.github_rest,"GitHubREST",FakeGithub), \
              patch.object(m.github_s1_receipts,"GitHubS1Reader",FakeS1), \

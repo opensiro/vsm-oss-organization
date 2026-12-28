@@ -26,6 +26,14 @@ This is a **real model API implementation**, not a hard-coded `CONTINUE` or `REQ
 
 The [decision loop](decision_loop.py) intentionally returns `S1_RETURN_SENT_EFFECT_UNVERIFIED` on delivery; this new function performs a **separate subsequent feedback reconciliation**. A first-party host must still supply a real owner-authenticated verifier for current GitHub sources, without relying on test fixtures.
 
+### Host contract for the GitHub path
+
+Call `runtime_entry.reconcile_s1` with the pending action, the acknowledgement and merged PR URLs, and an independent `verify_s1_effect(action, facts)` callback. The [GitHub reader](GITHUB_AND_S3STAR.md#verifying-a-returned-action) checks source and timing before the host reviews the change. The callback receives copies of the action and facts.
+
+The host must authenticate the owning S1 reviewer independently of the S3 actor, examine the change at the pinned commit, and verify the actual result against the bounded instruction. A positive review must return the exact `action_id`, `transport_url`, `acknowledgement_ref` and `effect_refs` from the facts (PR URL followed by merge commit URL), plus explicit true values for `s1_owner_verified`, `s1_independent_of_s3_actor` and `effect_verified`. Reuse of an acknowledgement or delivery comment as an effect is invalid.
+
+If the host cannot substantiate the effect, withhold verification and retain the pending action for recovery or escalation. A missing reviewer, a mismatched review or an incomplete receipt prevents closure. The trustworthiness of host review remains an explicit operating assumption. No grant or new GitHub write follows from this interface.
+
 ## D1-A entry conditions still not met
 
 The [current grant](../../contracts/s3/autonomous-d1a.json) lacks public attributable owner issuance and actual runtime identity. The first-party mode still lacks **trusted live authority and S1-admission adapters and a GitHub S1 write transport**; the newly added model adapter alone is not a complete activated mode. Do not mark M3 or `S3=A` complete merely because the library can call an API or the unit tests pass. Source-first assessment is admissible, but the decisive autonomy/closure path and real S5 right must be fully supported by the evaluated first-party boundary.
