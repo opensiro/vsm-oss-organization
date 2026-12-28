@@ -1,7 +1,9 @@
 # Upstream external outcome — agent review dossier template
 
-Use only after a current `upstream outcomes` invocation and the owning
-[Upstream outcome contract](https://github.com/opensiro/upstream/blob/main/docs/VERIFIED_EXTERNAL_OUTCOMES.md).
+Use this template only for a [historical `upstream outcomes` review](../docs/UPSTREAM_OUTCOMES.md) under the
+[predecessor outcome contract](https://github.com/opensiro/upstream-old/blob/1e021a2cfcac4312d7d8fcb26f0c1afffd1b0d0d/docs/VERIFIED_EXTERNAL_OUTCOMES.md).
+For new work, follow the [current Upstream protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md).
+
 This is an **agent-authored proposal**, not an accepted fact, formal S3* audit,
 or permission to edit an external project.
 
