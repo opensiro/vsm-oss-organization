@@ -38,21 +38,24 @@ class OSMRoutingTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, self.control_section)
 
-    def test_no_silent_upstream_admission_or_live_authorization(self):
-        for phrase in ("Organization #274", "PROPOSED / NOT ADMITTED",
-                       "Upstream #6", "external PR publication decision",
-                       "no code/doc change", "stage-specific live authorization"):
+    def test_new_standing_publication_still_requires_effective_source_gates(self):
+        # Distinct parent decisions: S1 admission did not grant writes; the
+        # later publication mandate did, but is not an executor or grade.
+        for phrase in ("separately delegated standing external-PR publication",
+                       "current Upstream policy", "exact current-conversation owner approval",
+                       "before** exercising new rights", "provider capabilities",
+                       "No permission override or autonomy grade"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase.lower(), self.control_section.lower())
         for phrase in ("authorize=True", "GitHub login", "proposal digest"):
             self.assertIn(phrase, self.control_section)
         self.assertIn("into an S5 grant", self.bootstrap_section)
 
-    def test_adjacent_upstream_local_mandate_does_not_imply_s5_admission(self):
-        self.assertIn("adjacent", self.control_section.lower())
-        self.assertIn("repository/fork owner's", self.control_section)
+    def test_upstream_local_grant_is_distinct_from_s5_domain(self):
+        self.assertIn("repository/fork owner", self.control_section)
         self.assertIn("different rights", self.control_section)
-        self.assertIn("Organization #274", self.control_section)
+        self.assertIn("#274", self.control_section)
+        self.assertIn("S1 admission alone", self.control_section)
 
 
 

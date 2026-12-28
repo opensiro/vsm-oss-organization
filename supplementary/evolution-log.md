@@ -969,6 +969,86 @@ For this case the S5 matter is the identity/system-scope decision, not the PR, G
 
 Prefer reconstructing a real earlier event over manufacturing a new one when the primary evidence can establish the missing functional and ownership links. Preserve the chronology of recognition: later formalization may make an earlier event classifiable, but it must not be written as if the later governance contract already existed at the time.
 
+## 2026-11-13 — Bound autonomous CLA acceptance to organization-specific, approved templates
+
+**Status:** `provisional — owner direction recorded; effect and external acceptance unmeasured`
+
+### Context
+
+Upstream Contributions became the fourth S1 operational domain after the 2026-10-26 parent decision. Its external environment includes separately governed OSS repositories, each with its own legal contributor requirements. A 2026-11-11 standing policy permitted qualifying external PR publication but did not authorize fabricated personal CLA/DCO attestations.
+
+### Observed problem
+
+Technical contributions were already prepared while legal contribution rules were heterogeneous: Revka's CLA treats submitting a PR as assent; Microsoft's Fara CLA bot requests an explicit first-person `agree` comment; VOLY requires a DCO attestation on each commit. Treating all three as identical GitHub workflow steps risks confusing execution credentials with genuine legal capacity.
+
+### Alternatives considered
+
+- keep every CLA acceptance as a repeated manual action;
+- authorize blanket automatic acceptance of unknown future contracts;
+- permit automation only for exact, source-pinned templates approved by the real signatory, with a fail-closed exception route.
+
+### Decision / experiment
+
+On 2026-11-13, the parent authorized agents to handle CLA acceptance on the owner's behalf using specific templates for specific organizations. The governance application separates the owner-level delegation category from individual exact-term template enrolment and live acceptance evidence. Upstream built an initial deny-by-default static preflight; no actual third-party CLA agreement was submitted as part of this work. DCO remains outside the CLA scope.
+
+### Evidence
+
+- [S5 authorization/transcription #323](https://github.com/opensiro/vsm-oss-organization/issues/323)
+- [Governance application PR #324](https://github.com/opensiro/vsm-oss-organization/pull/324) and [dated S5 decision record](../records/s5/2026-11-13-cla-template-delegation-decision.md)
+- [Upstream implementation issue #274](https://github.com/opensiro/upstream/issues/274), [merged preflight PR #275](https://github.com/opensiro/upstream/pull/275)
+- First-party [Revka CLA](https://github.com/KumihoIO/Revka/blob/main/docs/contributing/cla.md), [Microsoft Fara CLA-bot comment](https://github.com/microsoft/fara/pull/96#issuecomment-6810190721) and [VOLY DCO](https://github.com/voly-codes/voly/blob/main/CONTRIBUTING.md)
+- [Research note](2026-11-13-cla-template-delegation-in-oss-vsm.md) with hypotheses, metrics and falsification conditions
+
+### Result
+
+The bounded governance direction was recorded and a technical registry/static block-first gate was implemented and tested. No independently confirmed third-party CLA acceptance, avoided-work metric, acceleration, legal-validity finding, or VSM autonomy-grade improvement has been demonstrated. The proposed exact-term template signatory gate remains unresolved for real external submission.
+
+### VSM interpretation
+
+The legitimate parent's S5 decision concerns whether a class of legally consequential acts may be delegated and under what limits. Subsequent source-native checks and permitted actions may be Upstream S1 work, but neither a GitHub token nor a policy marked active proves legal consent or operational closure. One must distinguish parent authority, delegated exercise, target-side result and assessment evidence.
+
+### Reusable lesson
+
+Preserve the difference between reducing procedural human interruption and making an unsupported legal representation. Future comparisons should count blocked cases and terms-drift incidents, not only accepted PRs, and should allow the hypothesis of improved autonomy to be falsified.
+
+## 2026-11-19 — Move Upstream from centralized history to fork-local contribution ownership
+
+**Status:** `provisional` — the repository split and bounded migration are evidenced; development-cost effects are not measured.
+
+### Context
+
+After the [parent admitted Upstream Contributions as a fourth S1 domain](https://github.com/opensiro/vsm-oss-organization/issues/274), the original Upstream repository accumulated screening batches, native experiments, contribution handoffs, CI evidence and external-PR observations. Its [protocol history through v0.11.0](https://github.com/opensiro/upstream-old/blob/main/CHANGELOG.md) remains historical evidence, not proof that every retrospective version was released when the underlying work occurred.
+
+### Observed problem
+
+A central repository mixed long-lived historical receipts with per-harness operating state. The [2026-11-11 Actions audit](https://github.com/opensiro/upstream-old/blob/main/reports/2026-11-11-actions-run-volume.md) also found a duplicated full-suite workflow among 1,477 *cumulative* runs; that count alone established neither expense nor wasted engineering time. Historical candidate, fork, intervention and external-PR counts represented different units and could not safely be treated as one portfolio denominator.
+
+### Alternatives considered
+
+Retiring redundant central CI was a narrower repair but did not settle per-harness record ownership. A new permanent migration queue or parallel mutable ledger was explicitly rejected in the [one-time migration contract](https://github.com/opensiro/upstream/issues/2). The chosen boundary kept historical material intact and placed ongoing source-specific records with verified forks.
+
+### Decision / experiment
+
+On 2026-11-15, the predecessor became [`upstream-old`](https://github.com/opensiro/upstream-old); a new [`upstream`](https://github.com/opensiro/upstream) took the lean aggregate, intake and protocol role. Verified `opensiro-contributions` forks became owners of `.opensiro/` attention, intervention and event records on dedicated `opensiro/meta` branches. Original repositories still own product behavior and external PR decisions; Organization retains shared control and metrics. The [architecture contract](https://github.com/opensiro/upstream/blob/main/docs/ARCHITECTURE.md) prevents a second VSM control plane.
+
+### Evidence
+
+- [Old protocol history](https://github.com/opensiro/upstream-old/blob/main/CHANGELOG.md), [new migration boundaries](https://github.com/opensiro/upstream/blob/main/docs/MIGRATION.md) and [published v0.13.0](https://github.com/opensiro/upstream/releases/tag/v0.13.0).
+- [Final one-time migration reconciliation, 2026-11-16](https://github.com/opensiro/upstream/issues/2#issuecomment-6913613849) and [closed issue #2](https://github.com/opensiro/upstream/issues/2).
+- [Published v0.17.0, 2026-11-19](https://github.com/opensiro/upstream/releases/tag/v0.17.0), including [parallel contribution-on-top review](https://github.com/opensiro/upstream/pull/57).
+
+### Result
+
+The *bounded* migration classified 73 source-backed historical projects: 60 matching forks received 61 verified intervention records; eight had no verified destination, three were security-blocked, and two were screened out. Issue #2 closed for that declared cohort, **not** for every historical research lead. The subsequent v0.17.0 protocol requires an accepted Index assessment, source-native overlap research and a concrete GO/NO_GO/BLOCKED recommendation for a proposed change; it does not claim that missing VSM functions must be implemented.
+
+### VSM interpretation
+
+This makes the fourth S1 domain's operating boundary and source-of-truth handoffs more explicit; it does **not** construct another S2–S5 layer or change Index assessments. The split incurred migration/reconciliation work, and there is no controlled before/after evidence yet that it reduced coordination cost, improved maintainer acceptance or delivered user benefit. Ordinary repository modularization and CI hygiene are viable alternative explanations for any future gains.
+
+### Reusable lesson
+
+Separate historical evidence, fork-local work, original maintainer decisions and organization-level control before aggregating results. Treat source-native alternatives and unmeasured outcomes as constraints on an improvement claim, not as details to smooth over.
+
 ## Backfill policy
 
 Important decisions that predate this log may be added later only when primary evidence supports their date, context, and interpretation. Do not infer a historical sequence solely from the current contents of `design-reasoning.md`.

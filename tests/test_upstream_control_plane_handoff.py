@@ -1,4 +1,4 @@
-"""The existing Control Plane's adjacent Upstream handoff stays non-operational."""
+"""Upstream admission never activates the exact-stage write handoff."""
 from pathlib import Path
 import unittest
 
@@ -19,9 +19,9 @@ class UpstreamControlPlaneHandoffTests(unittest.TestCase):
         )[1].split("### Selected contribution execution and outcome", 1)[0]
 
     def test_menu_and_command_route_to_existing_control_plane(self):
-        self.assertIn("| **Prepare Upstream Change** | `prepare upstream contribution` |", self.control)
-        self.assertIn("| `prepare upstream contribution` / `prepare upstream contribution <source/issue>` |",
-                      self.control)
+        self.assertNotIn("| **Upstream Prepare** | `upstream prepare` |", self.control)
+        self.assertIn("**Legacy:**", self.control)
+        self.assertIn("### Control Plane → Upstream preparation handoff (one stage, read-only)", self.control)
         self.assertIn("## External upstream contributions", self.control)
         self.assertIn("prepare upstream contribution", self.guide)
 
@@ -29,7 +29,7 @@ class UpstreamControlPlaneHandoffTests(unittest.TestCase):
         for path in ("docs/CONTROL_PLANE_HANDOFF.md", "scripts/control_plane_handoff.py",
                      "scripts/connected_stage_adapter.py", "scripts/batch_proposals.py"):
             with self.subTest(path=path):
-                self.assertIn("https://github.com/opensiro/upstream/blob/main/" + path,
+                self.assertIn("https://github.com/opensiro/upstream-old/blob/main/" + path,
                               self.handoff)
         self.assertIn("Upstream #6", self.handoff)
         self.assertIn("Organization #274", self.boundary)
@@ -52,12 +52,12 @@ class UpstreamControlPlaneHandoffTests(unittest.TestCase):
                      "matching fork and push rights", "40-hex base SHA"):
             with self.subTest(term=term):
                 self.assertIn(term, self.handoff)
-        self.assertIn("only current", self.handoff)
-        self.assertIn("not admitted", self.handoff)
+        self.assertIn("current", self.handoff)
+        self.assertIn("does not activate this live write stage", self.handoff)
         self.assertNotIn("active writer", self.boundary.lower())
 
     def test_source_of_truth_not_duplicated_as_local_executor(self):
-        self.assertIn("no Organization permission", self.boundary)
+        self.assertIn("no external execution permission", self.boundary)
         self.assertIn("Upstream #6 owns", self.boundary)
         self.assertIn("Organization #274", self.boundary)
         self.assertIn("not a second interface", self.handoff.lower())

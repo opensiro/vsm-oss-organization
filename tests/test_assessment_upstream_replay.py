@@ -62,12 +62,45 @@ class AssessmentUpstreamReplayTests(unittest.TestCase):
         self.assertIn("not merged", self.receipt.lower())
         self.assertIn("unpublished", self.receipt.lower())
 
-    def test_non_admitted_boundary_and_human_decision(self):
-        for phrase in ("PROPOSED / NOT ADMITTED", "Organization #274",
-                       "Upstream #6", "generic `продолжай`", "no write"):
+    def test_admission_is_current_and_separate_from_action_authority(self):
+        for phrase in ("fourth S1 domain", "Organization #274", "Upstream #6",
+                       "generic `продолжай`", "no write", "read-only"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase.lower(), self.protocol.lower())
-        self.assertIn("not an admitted Organization S1 domain".lower(), self.protocol.lower())
+        for text in (self.protocol, self.control, self.prompt):
+            self.assertNotIn("PROPOSED / NOT ADMITTED", text)
+            self.assertNotIn("not an admitted Organization S1 domain", text)
+        self.assertIn("issues/274#issuecomment-6420871211", self.protocol)
+        self.assertIn("No fourth admitted S1 at snapshot", self.receipt.replace("**", ""))
+        route = self.control.split("### S1 function test — Upstream Contributions", 1)[1]
+        self.assertNotIn("`proposal_only`", route.split("### Discovery and the offered list", 1)[0])
+        self.assertIn("opensiro/upstream/blob/main/PROTOCOL.md", self.protocol)
+        self.assertIn("opensiro/upstream/blob/main/docs/FORK_METADATA.md", self.protocol)
+
+    def test_historical_issue_and_pr_numbers_stay_with_their_owner(self):
+        archive = "https://github.com/opensiro/upstream-old/"
+        current = "https://github.com/opensiro/upstream/"
+        for path in ("issues/6", "issues/56", "issues/61", "pull/64", "pull/65", "pull/72"):
+            with self.subTest(path=path):
+                self.assertIn(archive + path + ")", self.receipt)
+                for text in (self.receipt, self.protocol, self.prompt):
+                    self.assertNotIn(current + path + ")", text)
+        self.assertIn(archive + "actions/runs/39683286746", self.receipt)
+        self.assertNotIn(current, self.receipt)
+        self.assertIn("/blob/5393b698bfdfa4ca14d97a79238234eca20694e5/", self.receipt)
+        self.assertIn("/blob/0ac60e589993f6cedf00fe074c48977e20aea28f/", self.receipt)
+
+    def test_selection_precedes_comparison_with_prior_work(self):
+        fresh = self.protocol.split("## FRESH_INDEX_FIRST", 1)[1].split("## CONTINUE_PINNED_CASE", 1)[0]
+        self.assertLess(fresh.index("`selection_lock`"), fresh.index("/upstream-old/issues/56"))
+        for text in (fresh, self.prompt):
+            for expected in ("included", "data/catalog.psv", "review_ref", "selection_lock",
+                             "POTENTIALLY_CONTAMINATED", "BLOCKED_EVIDENCE"):
+                with self.subTest(expected=expected):
+                    self.assertIn(expected, text)
+        self.assertIn("`assessment_blob_sha`", fresh)
+        self.assertNotIn("/upstream-old/", self.prompt)
+        self.assertIn("../docs/ASSESSMENT_UPSTREAM_REPLAY.md", self.prompt)
 
     def test_replay_and_case_history_separate(self):
         self.assertIn("only in explicit", self.receipt)

@@ -4,7 +4,7 @@
 
 ## Why this case was selected
 
-Canonical [Index assessment](https://github.com/opensiro/vsm-harness-index/blob/main/assessments/ag/agentbox.md) observes that cross-box same-file task grouping/coordination is manual; future manager instructions are planned. This gave an `ASSESSMENT_DERIVED` **S2 hypothesis origin** about attenuating interfering parallel work, not a measured breakage in real concurrently writing boxes, positive S2 autonomy evidence or a desire to upgrade an Index grade.
+Canonical [Index assessment](https://github.com/opensiro/vsm-harness-index/blob/5393b698bfdfa4ca14d97a79238234eca20694e5/assessments/ag/agentbox.md) observes that cross-box same-file task grouping/coordination is manual; future manager instructions are planned. This gave an `ASSESSMENT_DERIVED` **S2 hypothesis origin** about attenuating interfering parallel work, not a measured breakage in real concurrently writing boxes, positive S2 autonomy evidence or a desire to upgrade an Index grade.
 
 Historical Index discovery source: `opensiro/vsm-harness-index@5393b698bfdfa4ca14d97a79238234eca20694e5`, assessed AgentBox source `review_ref=463a6a0a20176147f0b0dbfa8a261aba5e43cbd6`. Latest Index default must be queried afresh. Historical AgentBox pilot was source-pinned at `madarco/agentbox@605ee75d63319003c188bc532d4e5b2ba36a51d6`, not asserted to remain its current head.
 
@@ -12,23 +12,23 @@ Historical Index discovery source: `opensiro/vsm-harness-index@5393b698bfdfa4ca1
 
 | Phase | Immutable evidence / observation | Important bound |
 | --- | --- | --- |
-| Index-first hypothesis | [Candidate card](https://github.com/opensiro/upstream/blob/design/improvement-candidates-intake-20261020/candidates/agentbox-overlap-manager-20261020.md), [Upstream #61](https://github.com/opensiro/upstream/issues/61) | Candidate source records `BLOCKED_EVIDENCE` until first-party scope/benefit fit; VSM assessment does not itself prove product bug |
-| Actual CLI assignment baseline | [Merged research PR #64](https://github.com/opensiro/upstream/pull/64) | With a mock Hub API, two descriptions sharing an intended path can be assigned to separate boxes. Not a real two-worker collision |
-| Separate dependency allocation baseline | [Merged research PR #65](https://github.com/opensiro/upstream/pull/65) | `dependsOn` predecessor still `todo`, dependent task can be allocated/marked in progress. Allocation is not child execution; may be valid |
-| Opt-in source-only advisory | [OpenSiro PR #72](https://github.com/opensiro/upstream/pull/72) | Pure module grouping explicitly supplied write scopes; no default AgentBox manager/worker integration and no changes in third-party repo |
-| Paired planning-decision exercise | [Native CI #39683286746](https://github.com/opensiro/upstream/actions/runs/39683286746) | Native AgentBox TS/Vitest **20/20 PASS**, build, TS typecheck and ESLint PASS. Existing assignment recommends three separate box targets through stub; advisory suggests co-grouping overlapping pair and parallel docs. **Not real product before/after** |
-| Final pinned pilot head at snapshot | `opensiro/upstream` [PR #72](https://github.com/opensiro/upstream/pull/72), `0ac60e589993f6cedf00fe074c48977e20aea28f` | All four workflows at that head `SUCCESS`; PR **open / ready for internal review**, **not merged** at snapshot |
-| Upstream issue-first handoff | [Prepared AgentBox issue draft](https://github.com/opensiro/upstream/blob/research/agentbox-s2-manager-advisory-prototype-20261022/pilots/agentbox-s2/manager-advisory/UPSTREAM_ISSUE_HANDOFF.md) | External issue **unpublished**, third-party PR **none**, no first-party acceptance |
+| Index-first hypothesis | [Candidate card](https://github.com/opensiro/upstream-old/blob/3f006c47385398b562158f711bd249506c727fd7/candidates/agentbox-overlap-manager-20261020.md), [Upstream #61](https://github.com/opensiro/upstream-old/issues/61) | Candidate source records `BLOCKED_EVIDENCE` until first-party scope/benefit fit; VSM assessment does not itself prove product bug |
+| Actual CLI assignment baseline | [Merged research PR #64](https://github.com/opensiro/upstream-old/pull/64) | With a mock Hub API, two descriptions sharing an intended path can be assigned to separate boxes. Not a real two-worker collision |
+| Separate dependency allocation baseline | [Merged research PR #65](https://github.com/opensiro/upstream-old/pull/65) | `dependsOn` predecessor still `todo`, dependent task can be allocated/marked in progress. Allocation is not child execution; may be valid |
+| Opt-in source-only advisory | [OpenSiro PR #72](https://github.com/opensiro/upstream-old/pull/72) | Pure module grouping explicitly supplied write scopes; no default AgentBox manager/worker integration and no changes in third-party repo |
+| Paired planning-decision exercise | [Native CI #39683286746](https://github.com/opensiro/upstream-old/actions/runs/39683286746) | Native AgentBox TS/Vitest **20/20 PASS**, build, TS typecheck and ESLint PASS. Existing assignment recommends three separate box targets through stub; advisory suggests co-grouping overlapping pair and parallel docs. **Not real product before/after** |
+| Final pinned pilot head at snapshot | `opensiro/upstream` [PR #72](https://github.com/opensiro/upstream-old/pull/72), `0ac60e589993f6cedf00fe074c48977e20aea28f` | All four workflows at that head `SUCCESS`; PR **open / ready for internal review**, **not merged** at snapshot |
+| Upstream issue-first handoff | [Prepared AgentBox issue draft](https://github.com/opensiro/upstream-old/blob/0ac60e589993f6cedf00fe074c48977e20aea28f/pilots/agentbox-s2/manager-advisory/UPSTREAM_ISSUE_HANDOFF.md) | External issue **unpublished**, third-party PR **none**, no first-party acceptance |
 
 **Effect:** positive deterministic *planning-output* difference in a source-compatible injected helper, **not** measured saved user files, prevented collisions, independent box execution or operator effort. **No shipped native benefit** or full assessment-to-upstream causal outcome can be claimed.
 
 ## Decisions and open gates (do not silently resolve)
 
-- [Upstream experiment #56](https://github.com/opensiro/upstream/issues/56) owns the origin-class distinction and full strict experimental objective, separate from issue-driven Kit / HarnessDesk / Agent Code engineering.
-- [Upstream case #61](https://github.com/opensiro/upstream/issues/61) owns the AgentBox hypothesis, native-fit gates and staged work; operator allowed **bounded internal prototype before maintainer response**, not blanket external consent.
-- [Upstream proposal PR #72](https://github.com/opensiro/upstream/pull/72) owns the implementation receipt and test status; retrieve current ref/reviews before action.
-- [AgentBox CONTRIBUTING](https://github.com/madarco/agentbox/blob/main/CONTRIBUTING.md) requests an issue before work larger than bugfix; external maintainers own feature direction, CLA and merge. Silence is not approval.
-- [Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274) and [Upstream #6](https://github.com/opensiro/upstream/issues/6) own scope/authorization boundaries. **No fourth admitted S1** at snapshot. External issue, fork, branch and PR actions require their actual current authority.
+- [Upstream experiment #56](https://github.com/opensiro/upstream-old/issues/56) owns the origin-class distinction and full strict experimental objective, separate from issue-driven Kit / HarnessDesk / Agent Code engineering.
+- [Upstream case #61](https://github.com/opensiro/upstream-old/issues/61) owns the AgentBox hypothesis, native-fit gates and staged work; operator allowed **bounded internal prototype before maintainer response**, not blanket external consent.
+- [Upstream proposal PR #72](https://github.com/opensiro/upstream-old/pull/72) owns the implementation receipt and test status; retrieve current ref/reviews before action.
+- [AgentBox CONTRIBUTING](https://github.com/madarco/agentbox/blob/605ee75d63319003c188bc532d4e5b2ba36a51d6/CONTRIBUTING.md) requests an issue before work larger than bugfix; external maintainers own feature direction, CLA and merge. Silence is not approval.
+- [Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274) and [Upstream #6](https://github.com/opensiro/upstream-old/issues/6) own scope/authorization boundaries. **No fourth admitted S1** at snapshot. External issue, fork, branch and PR actions require their actual current authority.
 
 ### Next real measurements / acceptable stop conditions
 

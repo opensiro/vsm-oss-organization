@@ -14,9 +14,13 @@ Use `opensiro/vsm-oss-organization` for organization-wide contributor roles, aut
 
 Public repositories outside the declared scope are not governed by this routing contract merely because they live under `opensiro`.
 
+For **current Upstream Contributions**, route to the [current Upstream protocol (fork-local since v0.13.0)](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md), then the original harness and its verified matching [opensiro-contributions](https://github.com/opensiro-contributions) fork. The fork's separate `opensiro/meta` branch `.opensiro/` owns attention, independent improvement records and attributed events; code/native CI remain in target work branches. Upstream displays a derived aggregate and owns minimal pre-fork intake/coordination, not a second detailed ledger. No compulsory maintenance TTL. [Migration #2](https://github.com/opensiro/upstream/issues/2) owns historic transfer progress. Use [upstream-old](https://github.com/opensiro/upstream-old) for historical batch/PR/issue evidence (for example [old #56](https://github.com/opensiro/upstream-old/issues/56)). A bare `upstream upgrade` means selecting **one original harness**, completing its own qualified native implementation/tests and presenting the **review PR in its `opensiro-contributions` fork** with the exact proposed external title/body. Failed hypotheses and source-local CLA/PAUSE/missing-meta do not authorize switching to a different harness; exhaust safe ideas within the selected source or stop with a truthful blocker. Public fork-local PR creation and later external PR creation each need their own exact current-conversation owner approval; before fork-local consent, show the read-only compare and draft without claiming a PR exists. This does not create another VSM organization or current-work queue; keep Organization `TODO.md` as selector.
+
+**Upstream publication handoff requirement:** the human-facing review packet and the proposed external PR AI-assisted disclosure must link the verified `opensiro-contributions` fork, product branch, exact implementation commit, existing fork-local review PR and pinned `.opensiro/` contribution record. Follow the [Upstream owner protocol](https://github.com/opensiro/upstream/blob/main/docs/UPGRADE_PR_REVIEW.md) and its validation; missing or mismatched links block new external publication. Never fabricate an uncreated review PR or retroactive human review of an already public historical PR. This routing reminder grants no additional public-write rights.
+
 ## Supported autonomous S1 entry
 
-When the resolved work is one ordinary bounded operational contribution in exactly one S1 domain — Index, Skills, or Awesome — use [`modes/s1-autonomous/README.md`](modes/s1-autonomous/README.md).
+When the resolved work is one ordinary bounded operational contribution in exactly one S1 domain — Index, Skills, Awesome, or Upstream Contributions — use [`modes/s1-autonomous/README.md`](modes/s1-autonomous/README.md). Upstream's separate exact-stage external-write gates remain controlling.
 
 ```text
 CONTRIBUTOR_START.md
@@ -84,6 +88,7 @@ Direct discoverability of the shared bootstrap/current-work/Organization route i
 | `opensiro/vsm-harness-skills` | assessment methodology, skills, validation tooling |
 | `opensiro/vsm-harness-index` | evidence-backed assessments, catalog/provenance, generated views |
 | `opensiro/awesome-vsm-harness` | curated downstream organizational examples |
+| `opensiro/upstream` | third-party OSS improvements, authorized contributor-fork work, external PR lifecycle/maintenance and native functional evidence |
 | `opensiro/vsm-oss-organization` | contributor roles, authority, escalation, cross-repository control, work selection, organizational evolution |
 
 ## Agent decision procedure
@@ -91,7 +96,7 @@ Direct discoverability of the shared bootstrap/current-work/Organization route i
 1. Existing tracked work → [`TODO.md`](TODO.md) → linked owner.
 2. Otherwise identify the starting repository's local source-of-truth responsibility.
 3. Local change → stay with that repository.
-4. Ordinary bounded Index/Skills/Awesome S1 contribution → [`modes/s1-autonomous/README.md`](modes/s1-autonomous/README.md).
+4. Ordinary bounded Index/Skills/Awesome/Upstream S1 contribution → [`modes/s1-autonomous/README.md`](modes/s1-autonomous/README.md), then its owning repository/issue and exact action gate.
 5. Cross-repository authority/escalation/current-work/milestone/control-plane change → Organization.
 6. Identity/ultimate-policy/system-boundary matter → parent-governed S5 admission above.
 

@@ -14,6 +14,7 @@ Only these current public repositories are in scope:
 - `opensiro/vsm-harness-skills`
 - `opensiro/vsm-harness-index`
 - `opensiro/awesome-vsm-harness`
+- `opensiro/upstream`
 - `opensiro/vsm-oss-organization`
 
 Repositories outside this set are excluded even if they belong to OpenSiro or consume these artifacts.
@@ -32,6 +33,7 @@ The public scoreboard measures **durable repository-owned state** and qualified 
 | reassessment event accepted into canonical history | yes |
 | released Profile/Methodology state validated under its repository contract | yes |
 | Awesome entry admitted and canonical-Index consistency validated | yes |
+| external OSS PR submitted or merged without independent outcome/fit evidence | lifecycle observation, not verified improvement KPI |
 | organization control/audit transaction completed with the required semantic evidence | yes |
 
 Commits, merged PRs, workflow runs, and similar quantities may be exposed as **secondary engineering telemetry**. They must never be presented as productivity, quality, or verified-output metrics.
@@ -147,6 +149,16 @@ A change in the stock over 24h/7d/30d is net curation-state change; a negative v
 
 Not KPIs: link count, section count, candidate count, README LOC, commits, PR count, issue count.
 
+### `opensiro/upstream`
+
+**Role:** operational S1 for source-backed external OSS contributions, attributed lifecycle and maintenance outcomes.
+
+Primary: **Verified external merged changes** (`verified_external_outcomes`, `stock`, `semantic_evidence`). The Organization collector may claim only a **fresh live Upstream-owned export** produced by `scripts/verified_external_outcomes.py` then `scripts/accepted_external_outcomes.py`, whose separate first-party GitHub revalidation and exact source/cohort digest checks have succeeded. Every accepted intervention is an `ACCEPTED_MERGED_CHANGE_ONLY` with immutable native evidence and `benefit_claim=NOT_MEASURED`. This does **not** certify deployment, productivity or measured user benefit.
+
+When a live export is unavailable (for example due to an external API outage), the primary metric stays **unclaimed**, not zero. Malformed, conflicting, stale, duplicated or source-drifted exports fail closed. Historical 24h/7d/30d numeric changes remain unavailable until the owning Upstream process can generate comparable accepted-source evidence at those cutoffs; do not infer a delta from the current total. A GitHub PR count does not establish deployed improvement or productivity; blocked, closed-unmerged and duplicate/replacement chains must remain distinct. Upstream owns its receipts and portfolio. Organization preserves the [deprecated product-native fit experiment](../experiments/upstream-intervention-fit/README.md) strictly as historical evidence; its 60% ratio is **not an active metric** and is not a substitute for verified outcomes or PR acceptance.
+
+**2026-11-15 repository split:** the former Upstream repository is now [upstream-old](https://github.com/opensiro/upstream-old); it retains the historical accepted-export scripts, ledgers and workflow observations. The newly created [upstream](https://github.com/opensiro/upstream) holds prospective v0.12.0 case-first issues and [architecture](https://github.com/opensiro/upstream/blob/main/docs/ARCHITECTURE.md) but **does not yet contain the accepted-export producer** named above. Therefore the existing `metrics.yaml` source contract cannot be interpreted as a live, newly validated new-Upstream export. Until an independently checked new collector/export and an atomic Organization contract update exist, its current-value claim is **unclaimed**, not zero; predecessor output may be shown separately as dated historical context only. Do not count replacement PR chains twice or infer deployed benefit.
+
 ### `opensiro/vsm-harness-profile`
 
 **Role:** normative semantic authority.
@@ -220,7 +232,7 @@ A large commit count may demonstrate the amount of auditable Git activity behind
 
 ## Secondary PR lifecycle observability (Organization #208)
 
-A separate, GitHub-owned telemetry surface records the **five public in-scope repositories** as explicitly *non-KPI* PR lifecycle activity. It must not be added to canonical assessment counts, primary repository outcomes, productivity scores, contributor rankings, or the experimental external-upstream intervention cohort.
+A separate, GitHub-owned telemetry surface records the **six public in-scope repositories** as explicitly *non-KPI* PR lifecycle activity. It must not be added to canonical assessment counts, primary repository outcomes, productivity scores, contributor rankings, or the experimental external-upstream intervention cohort.
 
 The source is GitHub's PR/review REST records, not website HTML. The collector `scripts/collect_pr_activity.py` produces a machine-readable snapshot with each repository, UTC `collected_at`, API provenance, data completeness and the half-open event windows **(cutoff, collected_at]** for **24h, 7d, 30d**. For each window:
 

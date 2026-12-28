@@ -29,6 +29,7 @@ Source-of-truth rules:
 - `opensiro/vsm-harness-skills` owns the Methodology used to apply the Profile, including `A/C/P/—/?`, evidence procedure, synthesis, and deterministic ranking projection rules.
 - `opensiro/vsm-harness-index` owns the evidence-backed corpus and its active assessment contract. The exact Index Git revision identifies one corpus/output state.
 - `opensiro/awesome-vsm-harness` owns its curated representative downstream view; it does not redefine Profile or Index facts.
+- `opensiro/upstream` owns externally attributable OSS contribution proposals, native improvement evidence, public fork/PR lifecycle and maintenance/negative outcomes; third-party maintainers own external acceptance and merges.
 - this repository owns only the bounded VSM Harness OSS contribution organization, its OSM construction sequence, and which upstream contract it elects to consume.
 - `opensiro/terminal-bench-vsm`, `opensiro/arctic-0`, and `opensiro/opensiro.com` are outside this organizational scope even when they consume, demonstrate, experiment with, or present related artifacts.
 
@@ -80,54 +81,56 @@ For S1 work, the existing S1 contract already owns the transition from ordinary 
 
 If the reusable semantics need clarification, route that change to `vsm-harness-profile`; do not create an Organization-local competing definition. Organization consumes accepted Profile releases through the compatibility gate below.
 
-## Adjacent S1 function test — upstream contribution operations
+## Upstream S1 domain and assessment-driven function test
 
-The [maintainer-facing Control Plane](AGENT_CONTROL_PLANE.md#s1-function-test--upstream-contributions-candidate-not-admitted)
+The [maintainer-facing Control Plane](AGENT_CONTROL_PLANE.md#s1-function-test--upstream-contributions)
 supports an explicit `test S1 function: upstream contributions` request.
 It is **observational testing of a candidate S1 operational loop** —
 discover an upstream-native need, propose an improvement, select precisely
 scoped actions, exercise an authorized action if one separately exists,
 validate, preserve feedback and identify actual closure/escalation.
 
-**This test does not add a fourth operational S1 domain.** The current
-bounded system and its S1 actor contract remain **Index, Skills, Awesome**.
-[Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274)
-still reserves the separate S5 choice about formally admitting
-`opensiro/upstream`; that issue is `PROPOSED / NOT ADMITTED`.
+The S5 parent explicitly selected [Organization #274 `ADMIT_WITH_ENVELOPE`](https://github.com/opensiro/vsm-oss-organization/issues/274#issuecomment-6420871211) on 2026-10-26. Upstream Contributions is the **fourth declared S1 domain**, separate from Index, Skills and Awesome, under the [bounded Upstream envelope](../contracts/s1/domain-contracts.md#upstream-contributions-domain). That organizational act did **not** prove `S1=A`, complete this assessment-driven experiment, or authorize any new external write.
 The owning implementation contract for external contributions and
-batch authorization is [Upstream #6](https://github.com/opensiro/upstream/issues/6),
+batch authorization is [Upstream #6](https://github.com/opensiro/upstream-old/issues/6),
 not an Organization-controlled GitHub credential. The already-merged
-[read-only batch proposal preview](https://github.com/opensiro/upstream/blob/main/docs/BATCH_PROPOSALS.md)
+[read-only batch proposal preview](https://github.com/opensiro/upstream-old/blob/main/docs/BATCH_PROPOSALS.md)
 can establish that a contribution is *proposed* and stages can be
 *selected for preview*, but it cannot demonstrate actual authorized
 fork/patch/PR execution or autonomous operational closure.
 
 The Control Plane reports **witnesses and missing evidence** at each
-function step without assigning an autonomy grade, asserting parent
-approval, generating simulated transactions, modifying `TODO.md`, or
-routing external writes through the bounded Organization S1 actor.
+function step without assigning an autonomy grade, generating simulated transactions, modifying `TODO.md`, or
+routing unauthorized external writes through the Organization S1 actor.
 This is a testing/control-plane *interface*, not the missing executor.
 Any attempted real GitHub write still requires its own authorization,
 stage scope, verified tool capability, tests and source-of-truth owner.
-Keep the candidate-function test distinct from canonical Skills/Index
-assessments and from any later S5 admission/application.
+Keep this strict Index-first function test distinct from canonical Skills/Index
+assessments and the already recorded S5 membership decision.
+
+The **predecessor upstream-old historically offered two technical batch commands**: [`upstream batch`](AGENT_CONTROL_PLANE.md#batch-upstream--assessment-first-technical-contribution) and [`upstream upgrade batch`](AGENT_CONTROL_PLANE.md#upstream-upgrade-batch--strict-assessment-derived-improvement). Both search source-backed VSM function/ownership/feedback hypotheses; the latter requires pre-registered `ASSESSMENT_DERIVED` origin and separate deterministic CI/runner evidence. The earlier [`batch upgrade` concept](BATCH_UPGRADE.md) is retained as historical rationale, not a third command. A product function may improve while remaining `C`; any `C → A` claim still requires independently observed owner/closure evidence and a new Index/Skills assessment. External publication and maintainer acceptance rights do not change.
 
 ### Read-only contribution preparation under the existing Control Plane
 
-The adjacent external-contribution interface also accepts
+The Upstream-owned external-contribution interface also accepts
 `prepare upstream contribution` once a real candidate has been chosen.
 Its [operator-facing procedure](AGENT_CONTROL_PLANE.md#control-plane--upstream-preparation-handoff-one-stage-read-only)
-routes to [Upstream-owned `control_plane_handoff.py`](https://github.com/opensiro/upstream/blob/main/docs/CONTROL_PLANE_HANDOFF.md).
+routes to [Upstream-owned `control_plane_handoff.py`](https://github.com/opensiro/upstream-old/blob/main/docs/CONTROL_PLANE_HANDOFF.md).
 The local command produces only `ACTION_PREPARED_NOT_AUTHORIZED`, binding
 one proposed `prepare_contribution` stage to a pinned branch, new test
-file and content digest; no Organization permission or active S1 domain
+file and content digest; no external execution permission
 is added. Any actual GitHub write still requires separately verified
 current-session exact-item authorization, a supported connected operation
 and stage enforcement. The current Upstream adapter is source-prepared but
 not connected to a trusted host. A generic `continue` is not write consent;
 missing host/rights/target evidence means **BLOCKED**. Upstream #6 owns
-activation and negative-case receipts; Organization #274 owns prospective
-S5 domain admission.
+activation and negative-case receipts; Organization #274 owns the parent boundary decision and its separate applied return.
+
+### Current Upstream fork-local S1 operation (since v0.13.0; current protocol v0.16.0)
+
+[New Upstream](https://github.com/opensiro/upstream) now uses a [fork-local `.opensiro/` contract](https://github.com/opensiro/upstream/blob/main/docs/FORK_METADATA.md). Detailed attention, contribution and event records belong on the **separate `opensiro/meta` branch** of each correctly parented [opensiro-contributions](https://github.com/opensiro-contributions) fork, while product code and native tests remain in target-native branches. The external original GitHub repository owns review/PR/merge status. New Upstream aggregates **source-linked, dated projections**, not complete logs or one issue per contribution; a minimal intake issue is permitted before a verified fork exists. A harness may stay dormant indefinitely, without mandatory maintenance TTL. [Legacy transfer #2](https://github.com/opensiro/upstream/issues/2) owns parallel migration progress. Old frozen batches and related code/gates are still historically owned by [upstream-old](https://github.com/opensiro/upstream-old); they are **not** new Upstream work by default.
+
+The current operator routes are `upstream upgrade [OWNER/REPO]` (**full engineering cycle through native implementation/testing and complete external PR package for exact human approval, but no publication**), `upstream discover` (research/shortlist), `upstream continue <harness>` (or an exact pre-fork intake issue URL), and `upstream status` (read-only) under this **existing Organization control plane**. The command chooses **one original harness once**; a failed hypothesis or source-local CLA/PAUSE does not authorize rerouting to another original. Investigate other supported capabilities only inside the selected source; stop honestly if further safe code/test work there is blocked. A successful Upgrade uses an approved public **review PR in the matching `opensiro-contributions` fork** (or a read-only proposal pending the separate fork-local posting consent), and the later third-party PR remains a separate exact owner-approved action. The [Upstream review/disclosure contract](https://github.com/opensiro/upstream/blob/main/docs/UPGRADE_PR_REVIEW.md) owns the detailed format; this Control Plane does not. The old `upstream upgrade batch` historical route is distinct from the new repository's bounded research compatibility mode. Its `TODO.md` remains the one shared current-work scheduler. Upstream does not independently establish S2–S5, a daemon, a new outcomes metric or permission for external-public writes. Third-party communication requires [exact current-conversation owner approval](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md#external-publication-consent).
 
 ## Upstream contract selection
 
