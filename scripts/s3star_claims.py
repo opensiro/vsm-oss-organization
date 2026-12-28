@@ -138,8 +138,11 @@ def commit_at(tag, expected_ref):
     return obj["sha"]
 
 
-def main_head(api):
-    return commit_at(read_ref(api, "refs/heads/main"), "refs/heads/main")
+def main_head(api, *, expected=None):
+    head = commit_at(read_ref(api, "refs/heads/main"), "refs/heads/main")
+    if expected is not None and head != expected:
+        raise AuditLockError("Organization main moved, refresh the handoff before retrying")
+    return head
 
 
 def unique_keys(pairs):
@@ -183,6 +186,33 @@ def event(api, payload, name):
     return data
 
 
+def handoff_history(api, payload, handoff):
+    """Reconstruct the freeze and used claim IDs from append-only claim tags."""
+    used = {handoff["next_claim_id"]}
+    frozen = None
+    previous = finished = None
+    for epoch in range(handoff["active_epoch"]):
+        old = dict(payload, epoch=epoch)
+        previous = event(api, old, "claim")
+        if not previous:
+            raise AuditLockError("missing handoff predecessor claim")
+        if previous["claim_id"] in used:
+            raise AuditLockError("reused claim ID in handoff history")
+        used.add(previous["claim_id"])
+        pins = {k: previous[k] for k in PINS}
+        if frozen is not None and frozen != pins:
+            raise AuditLockError("handoff history changes the frozen source, Index or manifest")
+        frozen = pins
+        finished = event(api, old, "terminal")
+        if finished and not same_claim(previous, finished):
+            raise AuditLockError("handoff predecessor terminal belongs to a different claim")
+    if not previous or previous["claim_id"] != handoff.get("previous_claim_id"):
+        raise AuditLockError("handoff predecessor mismatch")
+    if (not finished or finished["outcome"] != "YIELDED") and not handoff.get("maintainer_override_issue"):
+        raise AuditLockError("requires YIELDED or explicit maintainer override")
+    return frozen
+
+
 def active_epoch(api, payload, *, main=None):
     path = "records/s3star/handoffs/" + base(payload) + ".json"
     main = main or main_head(api)
@@ -195,28 +225,19 @@ def active_epoch(api, payload, *, main=None):
     epoch = handoff.get("active_epoch")
     if handoff.get("schema") != "s3star-handoff-v1" or type(epoch) is not int or epoch < 1:
         raise AuditLockError("invalid integrated handoff record")
-    old = dict(payload, epoch=epoch - 1)
-    previous = event(api, old, "claim")
-    if not previous or previous["claim_id"] != handoff.get("previous_claim_id"):
-        raise AuditLockError("handoff predecessor mismatch")
-    finished = event(api, old, "terminal")
-    if finished and not same_claim(previous, finished):
-        raise AuditLockError("handoff predecessor terminal belongs to a different claim")
     override = handoff.get("maintainer_override_issue")
     if override is not None and not matches(OVERRIDE, override):
         raise AuditLockError("maintainer override must identify an Organization issue")
-    if (not finished or finished["outcome"] != "YIELDED") and not override:
-        raise AuditLockError("requires YIELDED or explicit maintainer override")
     if not matches(AUTHORIZATION, handoff.get("authorization_pr")):
         raise AuditLockError("handoff must identify its integrated Organization PR")
     if not all(matches(IDENT, handoff.get(k)) for k in ("next_claim_id", "next_actor")):
         raise AuditLockError("handoff must name exact next actor and claim")
-    return epoch, {**handoff, "frozen": {k: previous[k] for k in PINS}}
+    return epoch, {**handoff, "frozen": handoff_history(api, payload, handoff)}
 
 
-def create_event(api, payload, state, outcome=None, evidence=None):
+def create_event(api, payload, state, outcome=None, evidence=None, *, main=None):
     """Only POST /git/refs admits a winner: on existing tag return LOCKED."""
-    main = main_head(api)
+    main = main_head(api, expected=main)
     parent = api.request("GET", "/git/commits/" + main)
     data = {
         "schema": "s3star-slot-v1",
@@ -241,6 +262,7 @@ def create_event(api, payload, state, outcome=None, evidence=None):
         "tree": tree["sha"], "parents": [main],
     })
     ref = reference(payload, state)
+    main_head(api, expected=main)
     try:
         api.request("POST", "/git/refs", {"ref": ref, "sha": commit["sha"]})
     except GitHubError as exc:
@@ -252,19 +274,21 @@ def create_event(api, payload, state, outcome=None, evidence=None):
 
 def claim(api, payload):
     validate(payload)
-    epoch, successor = active_epoch(api, dict(payload, epoch=0))
+    main = main_head(api)
+    epoch, successor = active_epoch(api, payload, main=main)
     if payload["epoch"] != epoch:
         raise AuditLockError("stale or unauthorized claim epoch")
     check_successor(successor, payload)
     if read_ref(api, reference(payload, "claim")) is not None:
         return {"status": "LOCKED", "ref": reference(payload, "claim")}
-    return create_event(api, payload, "claim")
+    return create_event(api, payload, "claim", main=main)
 
 
 def finalize(api, payload, outcome, evidence_url):
     validate(payload)
     validate_terminal(outcome, evidence_url)
-    epoch, successor = active_epoch(api, payload)
+    main = main_head(api)
+    epoch, successor = active_epoch(api, payload, main=main)
     if epoch != payload["epoch"]:
         raise AuditLockError("old claimant was superseded")
     check_successor(successor, payload)
@@ -273,7 +297,7 @@ def finalize(api, payload, outcome, evidence_url):
         raise AuditLockError("nonowner or changed source/ref cannot finalize")
     if read_ref(api, reference(payload, "terminal")) is not None:
         return {"status": "LOCKED", "ref": reference(payload, "terminal")}
-    return create_event(api, payload, "terminal", outcome, evidence_url)
+    return create_event(api, payload, "terminal", outcome, evidence_url, main=main)
 
 
 def reduce_receipts(receipts):
@@ -321,8 +345,7 @@ def verify_slots(api, slots):
         if last["outcome"] in OUTCOMES and all(k in scope for k in PINS):
             pinned.add(tuple(scope[k] for k in SCOPE))
         results.append({**last, **last["slot"], "verified_owner": True})
-    if main_head(api) != main:
-        raise AuditLockError("Organization main moved during coverage verification")
+    main_head(api, expected=main)
     return {**reduce_receipts(results), "pinned": len(pinned)}
 
 

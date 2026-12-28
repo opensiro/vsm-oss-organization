@@ -265,6 +265,83 @@ class S3StarClaimTests(unittest.TestCase):
         with self.assertRaisesRegex(s.AuditLockError, "frozen"):
             s.verify_slots(self.api, [scope])
 
+    def two_handoffs(self):
+        s.claim(self.api, P)
+        s.finalize(self.api, P, "YIELDED", ISSUE)
+        second, handoff = self.handoff()
+        s.claim(self.api, second)
+        s.finalize(self.api, second, "YIELDED", ISSUE)
+        third = dict(P, epoch=2, claim_id="claim-context-c", actor="audit-context-c")
+        handoff.update(active_epoch=2, previous_claim_id=second["claim_id"],
+                       next_claim_id=third["claim_id"], next_actor=third["actor"])
+        return third, handoff
+
+    def test_second_handoff_still_needs_the_original_frozen_claim(self):
+        third, _ = self.two_handoffs()
+        s.claim(self.api, third)
+        s.finalize(self.api, third, "PASS", ISSUE)
+        self.assertEqual(1, s.verify_slots(self.api, [third])["pinned"])
+        for key, changed in (("source_sha", "c" * 40), ("index_sha", "d" * 40),
+                             ("manifest", P["manifest"] + "1")):
+            with self.subTest(key=key):
+                for event in ("claim", "terminal"):
+                    self.record(P, event)[key] = changed
+                with self.assertRaisesRegex(s.AuditLockError, "frozen"):
+                    s.verify_slots(self.api, [third])
+                for event in ("claim", "terminal"):
+                    self.record(P, event)[key] = P[key]
+        del self.api.refs[s.reference(P, "claim")]
+        with self.assertRaisesRegex(s.AuditLockError, "predecessor"):
+            s.verify_slots(self.api, [third])
+
+    def test_handoff_cannot_recycle_an_earlier_claim_id_even_with_override(self):
+        third, handoff = self.two_handoffs()
+        handoff["maintainer_override_issue"] = ISSUE
+        before = self.api.refs.copy()
+        for used in (P["claim_id"], handoff["previous_claim_id"]):
+            handoff["next_claim_id"] = used
+            with self.subTest(claim_id=used), self.assertRaisesRegex(s.AuditLockError, "reused"):
+                s.claim(self.api, dict(third, claim_id=used))
+        self.assertEqual(before, self.api.refs)
+
+    def test_earlier_override_can_leave_a_claim_without_a_terminal(self):
+        s.claim(self.api, P)
+        second, handoff = self.handoff()
+        handoff["maintainer_override_issue"] = ISSUE
+        s.claim(self.api, second)
+        s.finalize(self.api, second, "YIELDED", ISSUE)
+        third = dict(P, epoch=2, claim_id="claim-context-c", actor="audit-context-c")
+        handoff.pop("maintainer_override_issue")
+        handoff.update(active_epoch=2, previous_claim_id=second["claim_id"],
+                       next_claim_id=third["claim_id"], next_actor=third["actor"])
+        s.claim(self.api, third)
+        s.finalize(self.api, third, "FINDING", ISSUE)
+        self.assertEqual(1, s.verify_slots(self.api, [third])["pinned"])
+
+    def test_main_change_during_preparation_blocks_claim_and_terminal_tags(self):
+        for state in ("claim", "terminal"):
+            for step in ("commit", "lookup"):
+                with self.subTest(state=state, step=step):
+                    api = InMemoryGitHub()
+                    if state == "terminal":
+                        s.claim(api, P)
+                    original = api.request
+
+                    def advance(method, path, data=None):
+                        if ((step == "commit" and path == "/git/commits")
+                                or (step == "lookup" and path.startswith("/git/ref/tags/"))):
+                            api.refs["refs/heads/main"] = "d" * 40
+                            api.commits["d" * 40] = {"tree": {"sha": "updated-main"}}
+                        return original(method, path, data)
+
+                    api.request = advance
+                    with self.assertRaisesRegex(s.AuditLockError, "main moved"):
+                        if state == "claim":
+                            s.claim(api, P)
+                        else:
+                            s.finalize(api, P, "PASS", ISSUE)
+                    self.assertNotIn(s.reference(P, state), api.refs)
+
     def test_moving_main_or_wrong_ref_fails_closed(self):
         s.claim(self.api, P)
         s.finalize(self.api, P, "PASS", ISSUE)
