@@ -32,7 +32,7 @@ For requests about **transferring decisions from a human to an agent**, expandin
 2. [S1 domain contracts](contracts/s1/domain-contracts.md), [S1 admission/recovery](contracts/s1/task-admission-recovery.md), and [S5 parent authority](contracts/s5/parent-authority.md) for the **current** delegated vs reserved decisions.
 3. [Agent Control Plane's OSM delegation route](docs/AGENT_CONTROL_PLANE.md#osm-aware-delegation-and-authority-transfer), then the exact owning issue/PR and runtime capability for the **proposed** new envelope.
 
-Determine the function and decisive decision owner **before** asking for task-level approvals or inventing a new agent, gate, scheduler, or infrastructure. Keep (a) existing operative permission, (b) proposed future delegation, and (c) evidence for an autonomy assessment strictly separate. **Do not** turn this routing into an S5 grant, a fourth S1 domain, a GitHub write, or a waiver of any currently effective exact-action gate.
+Determine the function and decisive decision owner **before** asking for task-level approvals or inventing a new agent, gate, scheduler, or infrastructure. Keep (a) existing operative permission, (b) proposed future delegation, and (c) evidence for an autonomy assessment strictly separate. **Do not** turn this routing into an S5 grant, a new S1 domain, a GitHub write, or a waiver of any currently effective exact-action gate.
 
 ## External-public communication consent (current owner restriction)
 
@@ -81,7 +81,7 @@ For a fresh task:
 5. keep local work with its owner;
 6. validate relevant tests, generated artifacts, provenance, and source-of-truth consistency before closure.
 
-When the resolved work is one ordinary bounded S1 contribution in Index, Skills, or Awesome, [`CONTRIBUTOR_START.md`](CONTRIBUTOR_START.md) routes the agent to the supported [`modes/s1-autonomous/`](modes/s1-autonomous/) operating mode. The mode is an execution path, not an autonomy grade.
+When the resolved work is one ordinary bounded S1 contribution in Index, Skills, Awesome, or Upstream Contributions, [`CONTRIBUTOR_START.md`](CONTRIBUTOR_START.md) routes the agent to the supported [`modes/s1-autonomous/`](modes/s1-autonomous/) operating mode. The mode is an execution path, not an autonomy grade.
 
 For substantial autonomous work, follow [`docs/AUTONOMOUS_WORK_REPORTING.md`](docs/AUTONOMOUS_WORK_REPORTING.md).
 

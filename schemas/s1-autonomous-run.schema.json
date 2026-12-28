@@ -30,7 +30,7 @@
       "const": "s1-autonomous"
     },
     "domain": {
-      "enum": ["Index", "Skills", "Awesome"]
+      "enum": ["Index", "Skills", "Awesome", "Upstream Contributions"]
     },
     "work_item": {
       "type": "string",

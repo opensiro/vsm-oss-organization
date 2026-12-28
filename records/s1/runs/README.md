@@ -7,7 +7,7 @@ Records are evidence artifacts, not autonomy grades and not canonical Index asse
 A record intended for later `S1=A` review must:
 
 - correspond to one real bounded S1 work item;
-- identify exactly one declared domain: Index, Skills, or Awesome;
+- identify one declared domain from Index, Skills, Awesome, or Upstream Contributions;
 - preserve the starting revision and governing task/contract artifacts;
 - separate agent-owned decisions from runtime/support machinery;
 - record every human intervention that affected a decision right;
@@ -17,7 +17,7 @@ A record intended for later `S1=A` review must:
 
 Use [`../../../templates/s1-autonomous-run.md`](../../../templates/s1-autonomous-run.md) and [`../../../schemas/s1-autonomous-run.schema.json`](../../../schemas/s1-autonomous-run.schema.json).
 
-The initial evidence sequence is one real run per declared domain before any fresh independent general reassessment:
+The original M0 evidence sequence covered three domains. Its frozen evidence remains unchanged.
 
 ```text
 Index witness
@@ -30,5 +30,7 @@ frozen evidence set
     ↓
 independent assessment
 ```
+
+For current Upstream Contributions runs, use the same record format and the [Upstream domain contract](../../../contracts/s1/domain-contracts.md#upstream-contributions-domain). Preserve separate publication permissions, unresolved blockers and actual outcomes. See the [current coverage record](../autonomy-coverage.md) for the later fourth domain.
 
 Do not manufacture synthetic work solely to create a positive autonomy witness.
