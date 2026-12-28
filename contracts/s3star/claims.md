@@ -22,7 +22,7 @@ Use authorized `GH_TOKEN` / `GITHUB_TOKEN` with Organization Git contents write 
 python scripts/s3star_claims.py claim \
   --wave S3STAR-INDEX-BATCH-20261011-W003 --batch 1500 \
   --kind semantic --row 1 --epoch 0 \
-  --source-sha <actual-40-character-frozen-source-SHA> \
+  --source-sha <full-40-or-64-hex-original-revision> \
   --index-sha <actual-40-character-Index-main-SHA> \
   --manifest https://github.com/opensiro/vsm-oss-organization/issues/188#issuecomment-6107447382 \
   --claim-id <unique-context-identifier> --actor <actual-reviewer-context>
@@ -32,7 +32,17 @@ This is an **example**, not authorization to create a W003 wave or claim #1302. 
 
 Perform actual complementary first-party source review under the frozen Organization S3* contract. Publish the separate audit receipt with primary-source links, exact claim and judgment owner; then call the **same exact slot and owner inputs** using `terminal --outcome PASS|FINDING|INSUFFICIENT --evidence-url <owning-public-issue-comment>`. Additional administrative terminal states are `YIELDED` and `BLOCKED`; neither counts as an audit result. A posted `FINDING` does not close the downstream Index correction.
 
-`verify_slots(api, slots)` fetches accepted claim and terminal tags and validates owner/ref equality **before** `reduce_receipts` counts each unique slot once. The reducer refuses conflicting distinct outcomes/owners. Plain comments without an admitted tag are **not** tagged as verified by this API.
+### Verifying frozen coverage
+
+Use `verify_slots(api, slots)` with the expected `wave`, `batch`, `kind` and `row` for each slot. For a claim about a frozen population, also supply the exact `manifest`, `source_sha` and `index_sha` from the independently inspected freeze. The original source may use a full 40- or 64-digit hexadecimal revision. The Index commit still requires 40 lowercase hexadecimal digits.
+
+- `unique` counts distinct slots with verified claim and terminal records. A four-field lookup supports discovery.
+- `pinned` counts the subset verified against all three caller-supplied freeze fields. Use this count for coverage of a specific freeze. Supplying only part of the freeze leaves that lookup outside `pinned`.
+- `supplements` counts exact duplicates. The `semantic` and `lifecycle` counts partition `unique`. A yielded, blocked or unfinished slot contributes no audit result.
+
+The reader checks every supplied freeze or owner field and any requested epoch. It validates identities and evidence URLs on readback, even if both tags contain the same malformed data. It reads handoffs at a single Organization commit and stops if `main` moves during verification. A handoff preserves the predecessor's freeze and requires the named successor. An override must link to an Organization issue.
+
+A mismatch or conflicting receipt blocks the result. Inspect the sources and retry from the correct freeze. The reducer alone trusts its caller's verification marker. URL checks establish the location of evidence. A reviewer still needs to read that evidence, judge independence and follow any finding through its owning domain.
 
 ## No stale-lock theft; exact handoff
 
@@ -52,6 +62,10 @@ A silent claimant stays claimed. Prospective epoch 1+ requires an **explicit new
 ```
 
 Require either the preceding actual `YIELDED` terminal or, for a maintainer-authorized exceptional takeover, an additional `maintainer_override_issue` linking the separately governed decision. A reviewer must check that the authorization PR was actually merged; the script checks the corresponding handoff JSON **on main** and predecessor evidence but does not itself confer GitHub approval or independently establish that an arbitrary PR URL was approved. It admits only the exact named successor; older epochs become stale. Historical tags/events are never rewritten.
+
+For each handoff the reader checks the claim tags back to epoch zero. A missing claim, a reused claim ID within the slot or a change to any of the three freeze fields stops verification. Each available terminal record must match its claimant. An earlier override may have left a claim without a terminal record. The current handoff file supplies the release or override check for the immediate predecessor. Reviewers still need the earlier merged handoff records to confirm historical authorizations.
+
+Claim and terminal preparation use the same Organization commit as the handoff check. The writer checks `main` again before creating Git objects and immediately before submitting a new tag. If it moved, refresh the handoff and inspect existing tags before retrying. GitHub performs the last read and tag creation as separate operations. A concurrent change can still occur between them. Always read the current handoff and winning tag back before relying on the result.
 
 ## Legacy wave boundaries and tests
 
