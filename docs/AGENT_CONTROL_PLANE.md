@@ -281,9 +281,10 @@ it does **not** substitute for this assessment-driven test.
 This is a read-only-by-default **S1 construction/evidence test** for the fourth admitted domain, not
 a new permission envelope or autonomy grade. Index, Skills and Awesome retain their functions. [Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274#issuecomment-6420871211)
 already records the formal S5 boundary decision; it does not authorize external writes.
-The Upstream owner defines the [assessment-driven S1 test contract](https://github.com/opensiro/upstream-old/blob/main/docs/ASSESSMENT_DRIVEN_S1_TEST.md);
-[Upstream #6](https://github.com/opensiro/upstream-old/issues/6) owns implementation
-and actual stage capability.
+The [assessment-driven S1 test contract](https://github.com/opensiro/upstream-old/blob/main/docs/ASSESSMENT_DRIVEN_S1_TEST.md)
+and [Upstream #6](https://github.com/opensiro/upstream-old/issues/6) document the historical experiment.
+For current work consult the [Upstream protocol](https://github.com/opensiro/upstream/blob/main/PROTOCOL.md)
+and the [verified working fork's records](https://github.com/opensiro/upstream/blob/main/docs/FORK_METADATA.md).
 
 Follow these gates **in order**; do not promote a later GitHub opportunity over a
 failed earlier Index-evidence gate:
@@ -293,14 +294,13 @@ failed earlier Index-evidence gate:
 | 1. Assessment discovery | Canonical Index assessment path at exact Index commit SHA; assessed system identity/upstream URL, actual function/ownership findings and source evidence | An issue URL alone, a low VSM grade, or an unpinned remembered result is **not** an assessment-driven candidate |
 | 2. Candidate qualification | Derive a falsifiable engineering hypothesis from that assessment; refresh the harness upstream default branch, current code, contributor policy and overlapping PRs | The assessment does not prove a software bug, right to change code, or need for a higher VSM grade |
 | 3. Upstream-native justification | Separately check source-backed upstream need, native implementation mechanism, useful counterfactual **without any VSM branding**, and compatibility with current upstream scope; this is an engineering preflight, not the deprecated fit metric | If need/scope is not supported, report `NO_ELIGIBLE_ASSESSMENT_CANDIDATE` / `BLOCKED_EVIDENCE`; do not fall back to generic issue hunting or manufacture work |
-| 4. Propose and select | Trace `Index assessment → harness/finding → evidence → proposed change → tests`; present Upstream `proposal_only` candidate IDs and independently selected stages | Preview selection/hash is not authorization; no silent project substitution |
-| 5. Execute only if separately authorized | Actual GitHub actor/grant, destination, stage, tested diff/branch and verified provider rights | Existing [Upstream #6](https://github.com/opensiro/upstream-old/issues/6) live gates prevail; an old fork does not prove `create_public_fork`, and a test command is not permission to write |
+| 4. Propose and select | Trace `Index assessment → harness/finding → evidence → proposed change → tests`. Record the selection before opening case histories and identify the proposed stage | The selection record grants no permission. Preserve the chosen target with no silent project substitution |
+| 5. Execute only if separately authorized | Actual GitHub actor/grant, destination, stage, tested diff/branch and verified provider rights | Apply the current Upstream protocol and original project's rules. An old fork does not prove `create_public_fork`, and a test command is not permission to write |
 | 6. Validate, recover and return | Tested artifact and real receipts or precise blocker, human interventions, upstream review disposition when available and what feedback changes later work | A green mock CI or internal PR does not prove an upstream contribution, acceptance, full S1 closure or autonomy |
 
 On each invocation: refresh [Index](https://github.com/opensiro/vsm-harness-index)
 and discover candidate harness assessments **before** selecting one; inspect
-the owning assessment, [Upstream #6](https://github.com/opensiro/upstream-old/issues/6),
-current Upstream `main`, [Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274)
+the owning assessment, current Upstream `main`, [Organization #274](https://github.com/opensiro/vsm-oss-organization/issues/274)
 and present S1 rights. Preserve assessment provenance (including historical
 source pin) without rewriting Index grades. For an eligible candidate report
 an evidence/decision/feedback matrix including assessed function, hypothesized
@@ -320,6 +320,15 @@ Preserve the [Skills-owned assessment methodology](https://github.com/opensiro/v
 the deferred [Organization #276](https://github.com/opensiro/vsm-oss-organization/issues/276)
 autonomy investigation and all S5 rights. No `S1=A`, `S1=C` or `S1=C(P)`
 follows from this contract or a successful technical test.
+
+### Repeating the assessment-first test
+
+Use the [replay protocol](ASSESSMENT_UPSTREAM_REPLAY.md) for two distinct requests.
+
+- `FRESH_INDEX_FIRST` starts with an included assessment in the current Index. Record the choice and its basis before looking at case histories, prior proposals or the original project's issues. The [fresh-session prompt](../prompts/assessment-upstream-fresh-replay.md) gives the operator a starting point.
+- `CONTINUE_PINNED_CASE` resumes a specific case named by the operator. Check the owning repository and full URL before consulting the [dated evidence](reviews/2026-10-22-assessment-upstream-prior-case.md). A case number from `opensiro/upstream-old` can identify unrelated work in `opensiro/upstream`.
+
+Both routes are read-only. Report an unsupported candidate or missing evidence directly. A routing test leaves the authority for any later action with its existing owner.
 
 ### Discovery and the offered list
 
