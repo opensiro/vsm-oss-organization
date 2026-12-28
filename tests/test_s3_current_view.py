@@ -187,6 +187,91 @@ class ScheduledEvidenceTests(unittest.TestCase):
             s.collect(get, include_scheduled_runs=True)
 
 
+class FailedJobEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.run = scheduled(UPSTREAM, DASHBOARD, 7, conclusion="failure", run_attempt=2)
+        self.step = {"number": 4, "name": "Read portfolio", "status": "completed", "conclusion": "failure"}
+        self.job = {
+            "id": 13, "name": "refresh", "run_id": 7, "run_attempt": 2,
+            "head_branch": "main", "head_sha": SHA, "status": "completed", "conclusion": "failure",
+            "html_url": f"https://github.com/{UPSTREAM}/actions/runs/7/job/13",
+            "steps": [dict(self.step, number=1, name="Checkout", conclusion="success"), self.step,
+                      dict(self.step, number=8, name="Publish", conclusion="skipped")],
+        }
+        self.route = f"/repos/{UPSTREAM}/actions/runs/7/attempts/2/jobs?per_page=100&page=1"
+
+    def details(self, *jobs):
+        def fetch(path):
+            self.assertEqual(self.route, path)
+            return {"total_count": len(jobs), "jobs": list(jobs)}
+        return s.failure_details(fetch, UPSTREAM, "main", self.run)
+
+    def test_only_opt_in_reads_exact_attempt_even_with_newer_pending_run(self):
+        base = fake_api()
+        calls = []
+
+        def fetch(path):
+            calls.append(path)
+            if "/actions/runs?" in path:
+                runs = []
+                if path.startswith(f"/repos/{UPSTREAM}/"):
+                    runs = [scheduled(UPSTREAM, DASHBOARD, 8, status="queued", conclusion=None),
+                            self.run, scheduled(UPSTREAM, WATCH, 6, workflow_id=60)]
+                return {"total_count": len(runs), "workflow_runs": runs}
+            if path == self.route:
+                return {"total_count": 1, "jobs": [self.job]}
+            return base(path)
+
+        plain = s.collect(fetch, include_scheduled_runs=True, observed_at="fixed")
+        self.assertNotIn(self.route, calls)
+        enriched = s.collect(fetch, include_failed_jobs=True, observed_at="fixed")
+        self.assertEqual(calls.count(self.route), 1)
+        domain = next(d for d in enriched["domains"] if d["repo"] == UPSTREAM)
+        workflow = domain["scheduled_runs"]["workflows"][DASHBOARD]
+        self.assertEqual(workflow["latest"]["id"], 8)
+        self.assertEqual(workflow.pop("failure_details"), {
+            "run_id": 7, "run_attempt": 2, "jobs_checked": 1,
+            "failed_jobs": [{"id": 13, "name": "refresh", "html_url": self.job["html_url"],
+                             "failed_steps": [{"number": 4, "name": "Read portfolio"}]}],
+        })
+        self.assertEqual(enriched, plain)
+
+    def test_older_failures_cancelled_and_unexpected_workflows_do_not_trigger_job_reads(self):
+        records = [scheduled(UPSTREAM, DASHBOARD, 9), self.run,
+                   scheduled(UPSTREAM, WATCH, 6, conclusion="cancelled"),
+                   scheduled(UPSTREAM, ".github/workflows/other.yml", 5, conclusion="failure")]
+        view = s.scheduled_runs(pages(UPSTREAM, records), UPSTREAM, "main", SHA, include_failed_jobs=True)
+        self.assertTrue(all("failure_details" not in w for w in view["workflows"].values()))
+
+    def test_no_inferred_cause_when_job_or_step_evidence_is_empty(self):
+        self.assertEqual(self.details()["failed_jobs"], [])
+        passed = dict(self.job, id=15, html_url=f"{self.run['html_url']}/job/15", conclusion="success")
+        details = self.details(passed, dict(self.job, steps=[]))
+        self.assertEqual(details["jobs_checked"], 2)
+        self.assertEqual(len(details["failed_jobs"]), 1)
+        self.assertEqual(details["failed_jobs"][0]["failed_steps"], [])
+
+    def test_wrong_job_identity_or_incomplete_read_blocks_details(self):
+        for changes in ({"id": True}, {"run_id": 42}, {"run_attempt": 1}, {"head_branch": "feature"},
+                        {"head_sha": "b" * 40}, {"html_url": self.job["html_url"].replace(UPSTREAM, INDEX)},
+                        {"status": "in_progress"}, {"conclusion": None}, {"steps": None}):
+            with self.subTest(changes=changes), self.assertRaises(s.CurrentViewError):
+                self.details(dict(self.job, **changes))
+        with self.assertRaises(s.CurrentViewError):
+            self.details(self.job, self.job)
+        for result in (None, {"total_count": 1, "jobs": []}, {"total_count": True, "jobs": [self.job]}):
+            with self.subTest(result=result), self.assertRaises(s.CurrentViewError):
+                s.failure_details(lambda _: result, UPSTREAM, "main", self.run)
+        with mock.patch.object(s, "JOB_LIMIT", 0), self.assertRaises(s.CurrentViewError):
+            s.failure_details(lambda _: {"total_count": 1, "jobs": [self.job]}, UPSTREAM, "main", self.run)
+
+    def test_partial_or_ambiguous_failed_steps_are_rejected(self):
+        for steps in ([self.step, self.step], [dict(self.step, name="")], [dict(self.step, status="queued")],
+                      [dict(self.step, number=True)], [dict(self.step, conclusion=None)], [None]):
+            with self.subTest(steps=steps), self.assertRaises(s.CurrentViewError):
+                self.details(dict(self.job, steps=steps))
+
+
 class TestS3ReadOnlyView(unittest.TestCase):
     def test_domains_and_pinned_main_refs_without_s3_assertions(self):
         obj = s.collect(fake_api(), observed_at="2026-10-15T00:00:00+00:00")

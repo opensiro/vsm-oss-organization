@@ -28,6 +28,7 @@ ISSUE_LIMIT = 100
 MAX_PAGES = 20
 RUN_LIMIT = 100
 MAX_RUN_PAGES = 3
+JOB_LIMIT = 100
 # Explicitly show a missing expected schedule, even if it has no recent run.
 SCHEDULES = {
     "opensiro/vsm-harness-index": ("discovery-queue-dedupe.yml", "github-stars.yml"),
@@ -124,7 +125,47 @@ def summarize_runs(records: list[dict], expected: bool) -> dict:
             "consecutive_failures_in_sample": failures if completed else None}
 
 
-def scheduled_runs(fetch: Callable[[str], object], repo: str, branch: str, main_sha: str) -> dict:
+def failure_details(fetch: Callable[[str], object], repo: str, branch: str, run: dict) -> dict:
+    """Inspect one immutable run attempt without reading logs or inferring causes."""
+    attempt = run["run_attempt"]
+    path = (f"/repos/{repo}/actions/runs/{run['id']}/attempts/{attempt}/jobs"
+            f"?per_page={JOB_LIMIT}&page=1")
+    response = fetch(path)
+    if (not isinstance(response, dict) or type(response.get("total_count")) is not int
+            or not isinstance(response.get("jobs"), list)
+            or len(response["jobs"]) != response["total_count"] or response["total_count"] > JOB_LIMIT):
+        raise CurrentViewError(f"{repo}: incomplete or oversized job inventory for {run['html_url']}")
+    seen = set()
+    failed = []
+    for job in response["jobs"]:
+        if (not isinstance(job, dict)
+                or any(type(job.get(k)) is not int or job[k] < 1 for k in ("id", "run_id", "run_attempt"))
+                or job["id"] in seen or job["run_id"] != run["id"] or job["run_attempt"] != attempt
+                or job.get("html_url") != f"{run['html_url']}/job/{job['id']}"
+                or job.get("head_branch") != branch or job.get("head_sha") != run["head_sha"]
+                or job.get("status") != "completed"):
+            raise CurrentViewError(f"{repo}: job outside observed scheduled attempt")
+        seen.add(job["id"])
+        if required_text(job, "conclusion") != "failure":
+            continue
+        if not isinstance(job.get("steps"), list):
+            raise CurrentViewError(f"{repo}: failed job steps unavailable")
+        numbers = set()
+        steps = []
+        for step in job["steps"]:
+            if (not isinstance(step, dict) or type(step.get("number")) is not int
+                    or step["number"] < 1 or step["number"] in numbers or step.get("status") != "completed"):
+                raise CurrentViewError(f"{repo}: invalid failed job step")
+            numbers.add(step["number"])
+            if required_text(step, "conclusion") == "failure":
+                steps.append({"number": step["number"], "name": required_text(step, "name")})
+        failed.append({"id": job["id"], "name": required_text(job, "name"),
+                       "html_url": job["html_url"], "failed_steps": steps})
+    return {"run_id": run["id"], "run_attempt": attempt, "jobs_checked": len(seen), "failed_jobs": failed}
+
+
+def scheduled_runs(fetch: Callable[[str], object], repo: str, branch: str, main_sha: str, *,
+                   include_failed_jobs: bool = False) -> dict:
     """A bounded sample of scheduled executions only. Never infer that output was delivered."""
     expected = {".github/workflows/" + filename for filename in SCHEDULES[repo]}
     grouped = {name: [] for name in expected}
@@ -151,12 +192,17 @@ def scheduled_runs(fetch: Callable[[str], object], repo: str, branch: str, main_
                      for name, records in sorted(grouped.items())}
         if len(seen) == total or all(workflows[name]["last_completed"] for name in expected):
             break
+    if include_failed_jobs:
+        for workflow in workflows.values():
+            run = workflow["last_completed"]
+            if workflow["expected"] and run and run["conclusion"] == "failure":
+                workflow["failure_details"] = failure_details(fetch, repo, branch, run)
     return {"sampled_runs": len(seen), "history_truncated": len(seen) < total,
             "workflows": workflows}
 
 
 def collect(fetch: Callable[[str], object] = github_get, *, observed_at: str | None = None,
-            include_scheduled_runs: bool = False) -> dict:
+            include_scheduled_runs: bool = False, include_failed_jobs: bool = False) -> dict:
     observed_at = observed_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
     output: dict = {
         "observed_at_utc": observed_at,
@@ -214,8 +260,9 @@ def collect(fetch: Callable[[str], object] = github_get, *, observed_at: str | N
             "open_issues": open_issues,
             "open_pulls": open_pulls,
         }
-        if include_scheduled_runs:
-            domain["scheduled_runs"] = scheduled_runs(fetch, repo, branch, sha)
+        if include_scheduled_runs or include_failed_jobs:
+            domain["scheduled_runs"] = scheduled_runs(fetch, repo, branch, sha,
+                                                       include_failed_jobs=include_failed_jobs)
             current = fetch(f"/repos/{repo}/branches/{branch}")
             if (not isinstance(current, dict) or not isinstance(current.get("commit"), dict)
                     or current["commit"].get("sha") != sha):
@@ -229,9 +276,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, help="local JSON path; stdout otherwise")
     parser.add_argument("--include-scheduled-runs", action="store_true",
                         help="include a bounded sample of scheduled GitHub Actions runs per domain")
+    parser.add_argument("--include-failed-jobs", action="store_true",
+                        help="include scheduled runs and inspect each expected workflow if its last completed run failed")
     args = parser.parse_args(argv)
     try:
-        report = collect(include_scheduled_runs=args.include_scheduled_runs)
+        report = collect(include_scheduled_runs=args.include_scheduled_runs,
+                         include_failed_jobs=args.include_failed_jobs)
         contents = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.write_text(contents, encoding="utf-8")
