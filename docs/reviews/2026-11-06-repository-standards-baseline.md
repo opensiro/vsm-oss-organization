@@ -13,7 +13,7 @@ For every row, fetch `GET /repos/opensiro/<name>`, `/branches/main`, `/rulesets`
 | [Skills](https://github.com/opensiro/vsm-harness-skills) | `a7ef0c1a27b606bb73d57cec3a2f5e4a8ae2e087` | 152 | 13 | 2 |
 | [Index](https://github.com/opensiro/vsm-harness-index) | `5e0707331a61345df50a2d3cfec543d448fde963` | 155 | 27 | 4 |
 | [Awesome](https://github.com/opensiro/awesome-vsm-harness) | `5a7b8ada7c2a3739633b9c2b4f3c21425fc6a07c` | 151 | 10 | 2 |
-| [Upstream](https://github.com/opensiro/upstream) | `69f13c2917ac939f411039655a59e339a76cdd19` | 254 | 16 | 13 |
+| [Upstream](https://github.com/opensiro/upstream-old/tree/69f13c2917ac939f411039655a59e339a76cdd19) | `69f13c2917ac939f411039655a59e339a76cdd19` | 254 | 16 | 13 |
 
 All six have a public description, `main` as default, `main protected=true`, `delete_branch_on_merge=true`, a root README and Actions workflows. All six root READMEs directly expose the shared START_HERE, Organization contributor route and TODO; those three links are the **existing REQUIRED routing invariant**, not a newly invented standard. The exact binary routing oracle remains [`check_public_routing.py`](../../scripts/check_public_routing.py) / [`ROUTING_CONFORMANCE.md`](../ROUTING_CONFORMANCE.md); human comprehension has **not** been certified by detecting links.
 
@@ -51,7 +51,7 @@ The five named rulesets contain deletion/non-fast-forward/update and pull-reques
 ## Owner-local follow-up and decision boundaries
 
 1. **Organization #288 / reviewable PR:** make the read-only probe and Control Plane route six-scope-aware; publish the new baseline without rewriting the historical five-repository snapshot. An automated `PASS` is not an S3* audit.
-2. **Upstream [#130](https://github.com/opensiro/upstream/issues/130):** note that `delete_branch_on_merge` and common README routing are now applied. The root license posture remains an explicit copyright/repository-owner choice. Topics and shorter README navigation are optional local improvements.
+2. **Upstream [#130](https://github.com/opensiro/upstream-old/issues/130):** note that `delete_branch_on_merge` and common README routing are now applied. The root license posture remains an explicit copyright/repository-owner choice. Topics and shorter README navigation are optional local improvements.
 3. **GitHub administrators / legitimate governance owner:** decide whether any minimum approving review or required CI checks should become mandatory. Observed 0-review rulesets are not automatically violations of an unpublished policy. Any actual settings change requires owner authorization and post-change readback.
 4. **Index owner:** correct optional topic typo `evalutation` through normal repo-admin choice; no assessment data change.
 5. **Awesome owner:** check why GitHub reports `NOASSERTION` for a root CC0 1.0 license file. Do not replace its legal text merely to make a badge green.
@@ -69,7 +69,7 @@ The initial comparison checked only the first path component of relative README 
 | Skills | [`a7ef0c1a`](https://github.com/opensiro/vsm-harness-skills/tree/a7ef0c1a27b606bb73d57cec3a2f5e4a8ae2e087) | 11 | 0 | 0 |
 | Index | [`49ba876c`](https://github.com/opensiro/vsm-harness-index/tree/49ba876ceb80e84fe996e83dc41e7df3161aa011) | 10 | 0 | 0 |
 | Awesome | [`5a7b8ada`](https://github.com/opensiro/awesome-vsm-harness/tree/5a7b8ada7c2a3739633b9c2b4f3c21425fc6a07c) | 1 | 0 | 8 |
-| Upstream | [`f25f70c7`](https://github.com/opensiro/upstream/tree/f25f70c7da36a81c8084d645d649b1e9a036f0f6) | 43 | 0 | 0 |
+| Upstream | [`f25f70c7`](https://github.com/opensiro/upstream-old/tree/f25f70c7da36a81c8084d645d649b1e9a036f0f6) | 43 | 0 | 0 |
 | **Total** | Six pinned pairs | **107** | **0** | **8** |
 
 The eight Awesome table-of-contents anchors correspond to its README headings. Two cross-file fragments were inspected separately against the named target headings: Organization `docs/AGENT_CONTROL_PLANE.md#m3-d1-a-autonomous-s3-source-prepared-not-active` and Upstream `docs/ASSESSMENT_TO_IMPROVEMENT.md#mandatory-validation-boundary--native-scripted-tests-only`. Neither full Markdown syntax, remote HTTP links nor every cross-file fragment is certified. The resulting advisory `readme_local_links` probe adds regression detection without changing the existing mandatory routing policy or replacing human readability review.

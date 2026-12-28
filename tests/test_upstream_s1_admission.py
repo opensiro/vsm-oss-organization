@@ -20,7 +20,7 @@ class UpstreamS1AdmissionTests(unittest.TestCase):
         contracts = read("contracts/s1/domain-contracts.md")
         for marker in (PARENT_COMMENT, "ADMIT_WITH_ENVELOPE", "PARENT_DECIDED / BOUNDARY_APPLIED / S1_WITNESS_ACCEPTED"):
             self.assertIn(marker, decision)
-        self.assertIn("upstream/pull/134", decision)
+        self.assertIn("](https://github.com/opensiro/upstream-old/pull/134)", decision)
         self.assertIn("vsm-oss-organization/pull/292", decision)
         self.assertIn("## Upstream Contributions domain", contracts)
         domain_heads = [line for line in contracts.splitlines() if line.startswith("## ") and line.endswith(" domain")]
@@ -32,15 +32,29 @@ class UpstreamS1AdmissionTests(unittest.TestCase):
         coverage = read("records/s1/autonomy-coverage.md")
         self.assertIn("## Gate #6 operational S1 witness", decision)
         for marker in (
-            "opensiro/upstream/issues/139",
-            "opensiro/upstream/pull/140",
-            "42086558693",
+            "](https://github.com/opensiro/upstream-old/issues/139)",
+            "](https://github.com/opensiro/upstream-old/pull/140)",
+            "](https://github.com/opensiro/upstream-old/actions/runs/42086558693)",
             "closed/completed",
             "does not entail `S1=A`",
         ):
             self.assertIn(marker, decision)
         self.assertIn("S1_WITNESS_ACCEPTED", coverage)
         self.assertIn("third-party rights still separate", coverage)
+
+    def test_admission_receipts_belong_to_the_predecessor(self):
+        decision = read("records/s5/2026-10-26-upstream-domain-admission.md")
+        for path in (
+            "issues/56", "pull/135",
+            "commit/7761a6309e86075cd0ab951a900ab908b4b6f937",
+            "commit/49d0a4f302baaade57e40521e990115527fb09a8",
+            "commit/dbdbc6369d61964b896c226db5a156e1d52b2f62",
+            "actions/runs/40359062021", "actions/runs/42085149174", "actions/runs/42085149247",
+        ):
+            with self.subTest(path=path):
+                self.assertIn(f"](https://github.com/opensiro/upstream-old/{path})", decision)
+        for kind in ("issues", "pull", "commit", "actions/runs"):
+            self.assertNotIn(f"](https://github.com/opensiro/upstream/{kind}/", decision)
 
     def test_scope_is_six_and_upstream_is_operational_s1_not_metasytem(self):
         README = read("README.md")
