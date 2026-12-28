@@ -45,10 +45,12 @@ The read-only view reports the [published G1 window](parent-assisted-g1.md) sepa
 
 With `--case candidate.json` the reader checks the named work, shared constraint and cross-domain evidence. It reads the published grant again at preparation time, including when a previous observation was in date. Local repairs still go to S1. Selecting a different contract remains an S5 matter.
 
-When G1 has expired, a valid shared case stays open for review. The reader returns `PENDING_REVIEW` with the observation time, expired window, affected work, constraint and evidence. It offers no options and assigns no decision owner. Expiry ends the ability to issue new G1 instructions. It leaves prior evidence and the merits of the case intact.
+Each evidence link counts toward the domain of the repository that owns the link. A second repository mentioned in a file path, query or fragment supplies no independent evidence. At least two affected S1 domains must have their own sources.
+
+When G1 has expired, a valid shared case stays open for review. The reader returns `PENDING_REVIEW` with the observation time, expired window, affected work, constraint, evidence and rollback condition. It records the selected Profile and Methodology alongside the versions observed in Index. A later edit to the case leaves that snapshot intact. The reader offers no options and assigns no decision owner. Expiry ends the ability to issue new G1 instructions. It leaves prior evidence and the merits of the case intact.
 
 1. Keep the case input and save the observation separately with `--output review.json`. A successful command means that the requested report was produced.
-2. Recheck the underlying work, evidence and authority when they change. If ordinary S1 or S2 handling resolves the matter, record that outcome at its source.
+2. Recheck the underlying work, evidence and authority when they change. Save the new report under a different name so you can compare the two observations. If ordinary S1 or S2 handling resolves the matter, record that outcome at its source.
 3. If a delegation or policy question remains, an operator can add an `s5_review` object to the case and run the same check. Set `reason` to `mandate_required` or `policy_conflict`, state a specific `question`, and cite one of the case's `nonlocal_evidence_refs` as `evidence_ref`. The reader returns `ROUTE_S5_POLICY` for human review. Expiry alone never requests escalation. An incomplete question leaves the observation pending with `s5_review_error`.
 
 The report is local. It creates no issue, sends no message, schedules no work and confers no authority. A later grant requires a fresh observation and separate checks. Invalid case evidence, ambiguous authority or a future window cannot produce a G1 option packet.

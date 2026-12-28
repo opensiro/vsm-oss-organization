@@ -8,6 +8,7 @@ cases. Never performs or attributes an S3 decision or changes S1 work.
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -164,6 +165,7 @@ def expiry_review(basis: dict, case: dict, window: dict, observed: datetime) -> 
         "shared_current_constraint": case["shared_current_constraint"],
         "why_s1_s2_cannot_decide": case["why_s1_s2_cannot_decide"],
         "nonlocal_evidence_refs": case["nonlocal_evidence_refs"],
+        "rollback_condition": case["rollback_condition"],
         "next_review": "Recheck the case when the work, evidence or authority changes. "
                        "Keep local work with S1. Raise only a remaining delegation or policy question to S5.",
     }
@@ -193,6 +195,8 @@ def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dic
     if kind == "s5_contract_selection":
         return {**basis, "disposition": "ROUTE_S5_POLICY",
                 "reason": "Changing selected Profile/Methodology is outside G1 current-control rights."}
+    # A caller may edit the same case for the next review. Keep this reading independent.
+    case = deepcopy(case)
     commitment_id = case.get("commitment_id")
     match = [e for e in view["standing_commitments"] if e["id"] == commitment_id]
     need(len(match) == 1, "case: current shared commitment unknown")
@@ -223,7 +227,7 @@ def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dic
     for i, ref in enumerate(evidence):
         url = source(ref, f"nonlocal_evidence_refs[{i}]")
         for domain, name in DOMAINS.items():
-            if f"/opensiro/{name}/" in url:
+            if url.startswith(f"https://github.com/opensiro/{name}/"):
                 source_domains.add(domain)
     need(len(source_domains.intersection(commitment["affected_s1"])) >= 2,
          "case: evidence must identify the current shared obligation across two S1 domains")
@@ -244,6 +248,9 @@ def candidate_packet(view: dict, case: dict, *, root: Path = HERE.parent) -> dic
     now = utc_now()
     window = g1_window(path, reg.get("granted_classes"), at=now)
     if window["status"] == "EXPIRED":
+        basis.update(selected_profile=view["selected_profile"],
+                     selected_methodology=view["selected_methodology"],
+                     index_active_contract=dict(view["index_active_contract"]))
         return expiry_review(basis, case, window, now)
     need("s5_review" not in case, "G1: refresh an expiry review before preparing any new options")
     try:

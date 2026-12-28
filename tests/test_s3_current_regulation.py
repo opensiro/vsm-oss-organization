@@ -192,7 +192,7 @@ class StandingRegulationTests(unittest.TestCase):
             self.assertEqual("G1_EXPIRED", report["reason"])
             self.assertIn("next_review", report)
             for key in ("active_s1_work", "shared_current_constraint", "commitment_id",
-                        "why_s1_s2_cannot_decide", "nonlocal_evidence_refs"):
+                        "why_s1_s2_cannot_decide", "nonlocal_evidence_refs", "rollback_condition"):
                 self.assertEqual(sample_case()[key], report[key])
             self.assertEqual(sample_case()["return_target"], report["observed_work_ref"])
             self.assertIsNone(report["owner"])
@@ -312,6 +312,46 @@ class StandingRegulationTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(mod.RegulationError, "across two S1 domains"):
             mod.candidate_packet(view, case)
+
+    def test_only_the_owning_repository_counts_as_a_source_domain(self):
+        for at in (START, END):
+            with TemporaryDirectory() as temp, mock.patch.object(mod, "utc_now", new=lambda: at):
+                paths = temp_inputs(Path(temp))
+                view = mod.observe(*paths)
+                case = sample_case()
+                index, awesome = case["nonlocal_evidence_refs"]
+                if at == END:
+                    case["s5_review"] = {"reason": "policy_conflict", "question": "Which rule applies?",
+                                         "evidence_ref": awesome}
+                for suffix in ("blob/main/archive/opensiro/vsm-harness-index/example.md",
+                               "issues/8?source=" + index, "issues/9#" + index):
+                    with self.subTest(at=at, suffix=suffix):
+                        case["nonlocal_evidence_refs"] = [
+                            awesome, "https://github.com/opensiro/awesome-vsm-harness/" + suffix]
+                        with self.assertRaisesRegex(mod.RegulationError, "across two S1 domains"):
+                            mod.candidate_packet(view, case, root=paths[0])
+
+    def test_later_case_edits_do_not_rewrite_earlier_observations_or_options(self):
+        for at in (START, END):
+            with self.subTest(at=at), TemporaryDirectory() as temp, mock.patch.object(
+                    mod, "utc_now", new=lambda: at):
+                paths = temp_inputs(Path(temp), index_method="0.3.6")
+                view = mod.observe(*paths)
+                case = sample_case()
+                first = mod.candidate_packet(view, case, root=paths[0])
+                self.assertEqual(sample_case(), case)
+                snapshot = json.dumps(first, sort_keys=True)
+                if at == END:
+                    self.assertEqual("0.2.4", first["selected_profile"])
+                    self.assertEqual("0.3.7", first["selected_methodology"])
+                    self.assertEqual({"profile": "0.2.4", "methodology": "0.3.6"},
+                                     first["index_active_contract"])
+                case["active_s1_work"][0]["commitment"] = "Updated commitment"
+                case["nonlocal_evidence_refs"].append("https://github.com/opensiro/vsm-harness-index/issues/9")
+                second = mod.candidate_packet(view, case, root=paths[0])
+                self.assertIn("Updated commitment", json.dumps(second))
+                view["index_active_contract"]["methodology"] = "0.3.7"
+                self.assertEqual(snapshot, json.dumps(first, sort_keys=True))
 
     def test_no_unapproved_owner_packet(self):
         with TemporaryDirectory() as temp:
