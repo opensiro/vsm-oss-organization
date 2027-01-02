@@ -1,0 +1,3725 @@
+{
+  "api_requests": 445,
+  "classification": "secondary_non_kpi",
+  "collected_at": "2027-01-02T10:39:37Z",
+  "collector_revision": "5784b1130da880f9d729ba47933eaf8f5785caf1",
+  "complete_repositories": 6,
+  "limitation": "GitHub PR timestamps show current PR state and latest close, not every historic reopen/close transition. API sampling is not an atomic snapshot.",
+  "quantile_method": "median and nearest-rank p90; hours; no sample -> null with n=0",
+  "repositories": {
+    "opensiro/awesome-vsm-harness": {
+      "open_pr_numbers": [
+        18,
+        19
+      ],
+      "open_prs": 2,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 1,
+      "source": "https://api.github.com/repos/opensiro/awesome-vsm-harness/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 18.2639,
+              "number": 25
+            }
+          ],
+          "merged": 1,
+          "merged_pr_numbers": [
+            25
+          ],
+          "opened": 1,
+          "opened_pr_numbers": [
+            25
+          ],
+          "time_to_merge": {
+            "median_hours": 18.26,
+            "p90_hours": 18.26,
+            "sample_size": 1
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 18.2639,
+              "number": 25
+            }
+          ],
+          "merged": 1,
+          "merged_pr_numbers": [
+            25
+          ],
+          "opened": 1,
+          "opened_pr_numbers": [
+            25
+          ],
+          "time_to_merge": {
+            "median_hours": 18.26,
+            "p90_hours": 18.26,
+            "sample_size": 1
+          }
+        }
+      }
+    },
+    "opensiro/upstream": {
+      "open_pr_numbers": [
+        30,
+        114,
+        119
+      ],
+      "open_prs": 3,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 11,
+      "source": "https://api.github.com/repos/opensiro/upstream/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 20.5586,
+              "number": 126
+            },
+            {
+              "hours": 0.0189,
+              "number": 127
+            },
+            {
+              "hours": 0.0083,
+              "number": 128
+            },
+            {
+              "hours": 0.0772,
+              "number": 129
+            },
+            {
+              "hours": 0.0106,
+              "number": 130
+            },
+            {
+              "hours": 0.0083,
+              "number": 131
+            },
+            {
+              "hours": 0.0064,
+              "number": 132
+            },
+            {
+              "hours": 0.3556,
+              "number": 133
+            },
+            {
+              "hours": 19.6722,
+              "number": 134
+            },
+            {
+              "hours": 18.0769,
+              "number": 135
+            },
+            {
+              "hours": 17.6681,
+              "number": 136
+            }
+          ],
+          "merged": 11,
+          "merged_pr_numbers": [
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "opened": 10,
+          "opened_pr_numbers": [
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "time_to_merge": {
+            "median_hours": 0.08,
+            "p90_hours": 19.67,
+            "sample_size": 11
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.3556,
+              "number": 133
+            },
+            {
+              "hours": 19.6722,
+              "number": 134
+            },
+            {
+              "hours": 18.0769,
+              "number": 135
+            },
+            {
+              "hours": 17.6681,
+              "number": 136
+            }
+          ],
+          "merged": 4,
+          "merged_pr_numbers": [
+            133,
+            134,
+            135,
+            136
+          ],
+          "opened": 4,
+          "opened_pr_numbers": [
+            133,
+            134,
+            135,
+            136
+          ],
+          "time_to_merge": {
+            "median_hours": 17.87,
+            "p90_hours": 19.67,
+            "sample_size": 4
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-index": {
+      "open_pr_numbers": [
+        906,
+        951,
+        995,
+        1025,
+        1028,
+        1386,
+        1388,
+        1389,
+        1622,
+        3219,
+        3411,
+        3454
+      ],
+      "open_prs": 12,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 402,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-index/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 402,
+            "known_unreviewed_prs": 402,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.0094,
+              "number": 4209
+            },
+            {
+              "hours": 0.0119,
+              "number": 4210
+            },
+            {
+              "hours": 0.0081,
+              "number": 4211
+            },
+            {
+              "hours": 0.0083,
+              "number": 4212
+            },
+            {
+              "hours": 0.0083,
+              "number": 4213
+            },
+            {
+              "hours": 0.0083,
+              "number": 4214
+            },
+            {
+              "hours": 0.0094,
+              "number": 4215
+            },
+            {
+              "hours": 0.0086,
+              "number": 4216
+            },
+            {
+              "hours": 0.0086,
+              "number": 4217
+            },
+            {
+              "hours": 0.0083,
+              "number": 4218
+            }
+          ],
+          "merged": 10,
+          "merged_pr_numbers": [
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "opened": 10,
+          "opened_pr_numbers": [
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.01,
+            "sample_size": 10
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 402,
+            "known_unreviewed_prs": 402,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 1870.5175,
+              "number": 1383
+            },
+            {
+              "hours": 20.9033,
+              "number": 3734
+            },
+            {
+              "hours": 20.7403,
+              "number": 3735
+            },
+            {
+              "hours": 20.6261,
+              "number": 3736
+            },
+            {
+              "hours": 0.0117,
+              "number": 3737
+            },
+            {
+              "hours": 0.0125,
+              "number": 3739
+            },
+            {
+              "hours": 0.0361,
+              "number": 3740
+            },
+            {
+              "hours": 0.0119,
+              "number": 3741
+            },
+            {
+              "hours": 0.0386,
+              "number": 3742
+            },
+            {
+              "hours": 0.0167,
+              "number": 3743
+            },
+            {
+              "hours": 0.0744,
+              "number": 3744
+            },
+            {
+              "hours": 0.0156,
+              "number": 3745
+            },
+            {
+              "hours": 0.0311,
+              "number": 3746
+            },
+            {
+              "hours": 0.0117,
+              "number": 3747
+            },
+            {
+              "hours": 0.015,
+              "number": 3750
+            },
+            {
+              "hours": 0.0275,
+              "number": 3751
+            },
+            {
+              "hours": 1.0053,
+              "number": 3752
+            },
+            {
+              "hours": 0.0428,
+              "number": 3755
+            },
+            {
+              "hours": 0.0122,
+              "number": 3756
+            },
+            {
+              "hours": 0.0125,
+              "number": 3757
+            },
+            {
+              "hours": 0.0097,
+              "number": 3758
+            },
+            {
+              "hours": 0.0106,
+              "number": 3759
+            },
+            {
+              "hours": 0.0142,
+              "number": 3760
+            },
+            {
+              "hours": 0.0133,
+              "number": 3761
+            },
+            {
+              "hours": 0.0308,
+              "number": 3762
+            },
+            {
+              "hours": 0.0147,
+              "number": 3763
+            },
+            {
+              "hours": 0.0186,
+              "number": 3764
+            },
+            {
+              "hours": 0.0169,
+              "number": 3765
+            },
+            {
+              "hours": 0.0194,
+              "number": 3766
+            },
+            {
+              "hours": 0.0178,
+              "number": 3767
+            },
+            {
+              "hours": 0.0164,
+              "number": 3768
+            },
+            {
+              "hours": 19.8656,
+              "number": 3769
+            },
+            {
+              "hours": 0.0347,
+              "number": 3772
+            },
+            {
+              "hours": 0.0167,
+              "number": 3773
+            },
+            {
+              "hours": 0.0678,
+              "number": 3774
+            },
+            {
+              "hours": 0.0125,
+              "number": 3775
+            },
+            {
+              "hours": 0.0125,
+              "number": 3776
+            },
+            {
+              "hours": 2.9311,
+              "number": 3777
+            },
+            {
+              "hours": 0.0094,
+              "number": 3778
+            },
+            {
+              "hours": 0.0097,
+              "number": 3779
+            },
+            {
+              "hours": 0.0131,
+              "number": 3782
+            },
+            {
+              "hours": 0.0103,
+              "number": 3783
+            },
+            {
+              "hours": 0.0328,
+              "number": 3784
+            },
+            {
+              "hours": 0.0136,
+              "number": 3785
+            },
+            {
+              "hours": 0.0328,
+              "number": 3786
+            },
+            {
+              "hours": 0.0106,
+              "number": 3787
+            },
+            {
+              "hours": 0.0419,
+              "number": 3788
+            },
+            {
+              "hours": 0.0119,
+              "number": 3789
+            },
+            {
+              "hours": 0.0144,
+              "number": 3790
+            },
+            {
+              "hours": 0.0622,
+              "number": 3791
+            },
+            {
+              "hours": 0.0119,
+              "number": 3792
+            },
+            {
+              "hours": 0.0142,
+              "number": 3793
+            },
+            {
+              "hours": 0.0719,
+              "number": 3794
+            },
+            {
+              "hours": 0.0114,
+              "number": 3795
+            },
+            {
+              "hours": 0.0136,
+              "number": 3796
+            },
+            {
+              "hours": 0.0119,
+              "number": 3797
+            },
+            {
+              "hours": 0.0122,
+              "number": 3800
+            },
+            {
+              "hours": 0.0214,
+              "number": 3801
+            },
+            {
+              "hours": 0.0083,
+              "number": 3802
+            },
+            {
+              "hours": 0.0089,
+              "number": 3803
+            },
+            {
+              "hours": 0.0094,
+              "number": 3804
+            },
+            {
+              "hours": 0.0106,
+              "number": 3805
+            },
+            {
+              "hours": 0.0092,
+              "number": 3806
+            },
+            {
+              "hours": 0.0089,
+              "number": 3807
+            },
+            {
+              "hours": 0.0103,
+              "number": 3808
+            },
+            {
+              "hours": 0.0097,
+              "number": 3809
+            },
+            {
+              "hours": 0.0433,
+              "number": 3812
+            },
+            {
+              "hours": 0.0083,
+              "number": 3813
+            },
+            {
+              "hours": 0.0089,
+              "number": 3814
+            },
+            {
+              "hours": 0.0119,
+              "number": 3815
+            },
+            {
+              "hours": 0.0122,
+              "number": 3816
+            },
+            {
+              "hours": 0.0164,
+              "number": 3817
+            },
+            {
+              "hours": 0.0083,
+              "number": 3818
+            },
+            {
+              "hours": 0.0114,
+              "number": 3819
+            },
+            {
+              "hours": 0.0108,
+              "number": 3820
+            },
+            {
+              "hours": 0.0081,
+              "number": 3821
+            },
+            {
+              "hours": 0.0169,
+              "number": 3824
+            },
+            {
+              "hours": 0.0114,
+              "number": 3825
+            },
+            {
+              "hours": 0.0083,
+              "number": 3826
+            },
+            {
+              "hours": 0.01,
+              "number": 3827
+            },
+            {
+              "hours": 0.01,
+              "number": 3828
+            },
+            {
+              "hours": 0.0094,
+              "number": 3829
+            },
+            {
+              "hours": 0.0119,
+              "number": 3830
+            },
+            {
+              "hours": 0.0081,
+              "number": 3831
+            },
+            {
+              "hours": 0.0083,
+              "number": 3832
+            },
+            {
+              "hours": 0.01,
+              "number": 3833
+            },
+            {
+              "hours": 0.0511,
+              "number": 3838
+            },
+            {
+              "hours": 0.015,
+              "number": 3839
+            },
+            {
+              "hours": 0.0125,
+              "number": 3842
+            },
+            {
+              "hours": 0.01,
+              "number": 3843
+            },
+            {
+              "hours": 0.0136,
+              "number": 3844
+            },
+            {
+              "hours": 0.0264,
+              "number": 3845
+            },
+            {
+              "hours": 0.0103,
+              "number": 3846
+            },
+            {
+              "hours": 0.0128,
+              "number": 3847
+            },
+            {
+              "hours": 0.0228,
+              "number": 3848
+            },
+            {
+              "hours": 0.0111,
+              "number": 3849
+            },
+            {
+              "hours": 0.0328,
+              "number": 3850
+            },
+            {
+              "hours": 0.0172,
+              "number": 3853
+            },
+            {
+              "hours": 0.0586,
+              "number": 3854
+            },
+            {
+              "hours": 0.0106,
+              "number": 3856
+            },
+            {
+              "hours": 0.0106,
+              "number": 3859
+            },
+            {
+              "hours": 0.0556,
+              "number": 3860
+            },
+            {
+              "hours": 0.0103,
+              "number": 3861
+            },
+            {
+              "hours": 0.0253,
+              "number": 3862
+            },
+            {
+              "hours": 0.0494,
+              "number": 3863
+            },
+            {
+              "hours": 0.0108,
+              "number": 3864
+            },
+            {
+              "hours": 0.0494,
+              "number": 3865
+            },
+            {
+              "hours": 0.0975,
+              "number": 3866
+            },
+            {
+              "hours": 0.0531,
+              "number": 3867
+            },
+            {
+              "hours": 0.0083,
+              "number": 3868
+            },
+            {
+              "hours": 0.0086,
+              "number": 3869
+            },
+            {
+              "hours": 0.0608,
+              "number": 3870
+            },
+            {
+              "hours": 0.4931,
+              "number": 3871
+            },
+            {
+              "hours": 0.0369,
+              "number": 3872
+            },
+            {
+              "hours": 0.0083,
+              "number": 3873
+            },
+            {
+              "hours": 0.0075,
+              "number": 3874
+            },
+            {
+              "hours": 0.0308,
+              "number": 3875
+            },
+            {
+              "hours": 0.0086,
+              "number": 3876
+            },
+            {
+              "hours": 0.0092,
+              "number": 3877
+            },
+            {
+              "hours": 0.0075,
+              "number": 3878
+            },
+            {
+              "hours": 0.0222,
+              "number": 3879
+            },
+            {
+              "hours": 0.0103,
+              "number": 3880
+            },
+            {
+              "hours": 0.0172,
+              "number": 3883
+            },
+            {
+              "hours": 0.0311,
+              "number": 3884
+            },
+            {
+              "hours": 0.0092,
+              "number": 3885
+            },
+            {
+              "hours": 0.0114,
+              "number": 3887
+            },
+            {
+              "hours": 0.01,
+              "number": 3889
+            },
+            {
+              "hours": 0.0081,
+              "number": 3890
+            },
+            {
+              "hours": 0.0536,
+              "number": 3891
+            },
+            {
+              "hours": 0.0092,
+              "number": 3892
+            },
+            {
+              "hours": 0.0597,
+              "number": 3893
+            },
+            {
+              "hours": 0.025,
+              "number": 3894
+            },
+            {
+              "hours": 0.0778,
+              "number": 3895
+            },
+            {
+              "hours": 0.0108,
+              "number": 3896
+            },
+            {
+              "hours": 0.0089,
+              "number": 3897
+            },
+            {
+              "hours": 0.0108,
+              "number": 3898
+            },
+            {
+              "hours": 0.0708,
+              "number": 3899
+            },
+            {
+              "hours": 0.0297,
+              "number": 3900
+            },
+            {
+              "hours": 0.0108,
+              "number": 3901
+            },
+            {
+              "hours": 0.0108,
+              "number": 3902
+            },
+            {
+              "hours": 0.0108,
+              "number": 3903
+            },
+            {
+              "hours": 0.0133,
+              "number": 3904
+            },
+            {
+              "hours": 0.0225,
+              "number": 3905
+            },
+            {
+              "hours": 0.015,
+              "number": 3906
+            },
+            {
+              "hours": 0.01,
+              "number": 3907
+            },
+            {
+              "hours": 0.0114,
+              "number": 3908
+            },
+            {
+              "hours": 0.0108,
+              "number": 3909
+            },
+            {
+              "hours": 0.0108,
+              "number": 3910
+            },
+            {
+              "hours": 0.0289,
+              "number": 3913
+            },
+            {
+              "hours": 0.0322,
+              "number": 3914
+            },
+            {
+              "hours": 0.0197,
+              "number": 3915
+            },
+            {
+              "hours": 0.0347,
+              "number": 3916
+            },
+            {
+              "hours": 0.0353,
+              "number": 3919
+            },
+            {
+              "hours": 0.0092,
+              "number": 3920
+            },
+            {
+              "hours": 0.0167,
+              "number": 3921
+            },
+            {
+              "hours": 0.0117,
+              "number": 3922
+            },
+            {
+              "hours": 0.0092,
+              "number": 3923
+            },
+            {
+              "hours": 0.0108,
+              "number": 3924
+            },
+            {
+              "hours": 0.0108,
+              "number": 3925
+            },
+            {
+              "hours": 0.0114,
+              "number": 3926
+            },
+            {
+              "hours": 0.0108,
+              "number": 3927
+            },
+            {
+              "hours": 0.0106,
+              "number": 3928
+            },
+            {
+              "hours": 0.0911,
+              "number": 3931
+            },
+            {
+              "hours": 0.0097,
+              "number": 3932
+            },
+            {
+              "hours": 0.0097,
+              "number": 3933
+            },
+            {
+              "hours": 0.0097,
+              "number": 3934
+            },
+            {
+              "hours": 0.0111,
+              "number": 3935
+            },
+            {
+              "hours": 0.01,
+              "number": 3936
+            },
+            {
+              "hours": 0.0114,
+              "number": 3937
+            },
+            {
+              "hours": 0.0097,
+              "number": 3938
+            },
+            {
+              "hours": 0.0097,
+              "number": 3939
+            },
+            {
+              "hours": 0.0108,
+              "number": 3940
+            },
+            {
+              "hours": 0.0278,
+              "number": 3943
+            },
+            {
+              "hours": 0.0122,
+              "number": 3944
+            },
+            {
+              "hours": 0.0106,
+              "number": 3945
+            },
+            {
+              "hours": 0.0183,
+              "number": 3946
+            },
+            {
+              "hours": 0.0147,
+              "number": 3947
+            },
+            {
+              "hours": 0.0136,
+              "number": 3948
+            },
+            {
+              "hours": 0.0117,
+              "number": 3949
+            },
+            {
+              "hours": 0.0089,
+              "number": 3950
+            },
+            {
+              "hours": 0.0111,
+              "number": 3951
+            },
+            {
+              "hours": 0.0106,
+              "number": 3952
+            },
+            {
+              "hours": 0.0414,
+              "number": 3958
+            },
+            {
+              "hours": 0.0136,
+              "number": 3959
+            },
+            {
+              "hours": 0.0133,
+              "number": 3960
+            },
+            {
+              "hours": 0.0128,
+              "number": 3961
+            },
+            {
+              "hours": 0.0108,
+              "number": 3962
+            },
+            {
+              "hours": 0.0106,
+              "number": 3963
+            },
+            {
+              "hours": 0.0106,
+              "number": 3964
+            },
+            {
+              "hours": 0.0103,
+              "number": 3965
+            },
+            {
+              "hours": 0.0103,
+              "number": 3966
+            },
+            {
+              "hours": 0.0103,
+              "number": 3967
+            },
+            {
+              "hours": 0.0103,
+              "number": 3968
+            },
+            {
+              "hours": 0.0089,
+              "number": 3971
+            },
+            {
+              "hours": 0.0103,
+              "number": 3972
+            },
+            {
+              "hours": 0.0081,
+              "number": 3973
+            },
+            {
+              "hours": 0.0083,
+              "number": 3974
+            },
+            {
+              "hours": 0.0114,
+              "number": 3975
+            },
+            {
+              "hours": 0.0094,
+              "number": 3976
+            },
+            {
+              "hours": 0.0103,
+              "number": 3977
+            },
+            {
+              "hours": 0.0111,
+              "number": 3978
+            },
+            {
+              "hours": 0.0089,
+              "number": 3979
+            },
+            {
+              "hours": 0.0089,
+              "number": 3980
+            },
+            {
+              "hours": 0.0439,
+              "number": 3983
+            },
+            {
+              "hours": 0.0153,
+              "number": 3984
+            },
+            {
+              "hours": 0.0075,
+              "number": 3985
+            },
+            {
+              "hours": 0.0078,
+              "number": 3986
+            },
+            {
+              "hours": 0.01,
+              "number": 3987
+            },
+            {
+              "hours": 0.0075,
+              "number": 3988
+            },
+            {
+              "hours": 0.0075,
+              "number": 3989
+            },
+            {
+              "hours": 0.01,
+              "number": 3990
+            },
+            {
+              "hours": 0.0097,
+              "number": 3991
+            },
+            {
+              "hours": 0.01,
+              "number": 3992
+            },
+            {
+              "hours": 0.0089,
+              "number": 3995
+            },
+            {
+              "hours": 0.0097,
+              "number": 3996
+            },
+            {
+              "hours": 0.0086,
+              "number": 3997
+            },
+            {
+              "hours": 0.0092,
+              "number": 3998
+            },
+            {
+              "hours": 0.0072,
+              "number": 3999
+            },
+            {
+              "hours": 0.0114,
+              "number": 4000
+            },
+            {
+              "hours": 0.0072,
+              "number": 4001
+            },
+            {
+              "hours": 0.0072,
+              "number": 4002
+            },
+            {
+              "hours": 0.0114,
+              "number": 4003
+            },
+            {
+              "hours": 0.0092,
+              "number": 4004
+            },
+            {
+              "hours": 0.0106,
+              "number": 4007
+            },
+            {
+              "hours": 0.0094,
+              "number": 4008
+            },
+            {
+              "hours": 0.0106,
+              "number": 4009
+            },
+            {
+              "hours": 0.0089,
+              "number": 4010
+            },
+            {
+              "hours": 0.0092,
+              "number": 4011
+            },
+            {
+              "hours": 0.0103,
+              "number": 4012
+            },
+            {
+              "hours": 0.01,
+              "number": 4013
+            },
+            {
+              "hours": 0.0092,
+              "number": 4014
+            },
+            {
+              "hours": 0.0114,
+              "number": 4015
+            },
+            {
+              "hours": 0.0083,
+              "number": 4016
+            },
+            {
+              "hours": 0.0364,
+              "number": 4019
+            },
+            {
+              "hours": 0.0086,
+              "number": 4020
+            },
+            {
+              "hours": 0.01,
+              "number": 4021
+            },
+            {
+              "hours": 0.015,
+              "number": 4022
+            },
+            {
+              "hours": 0.0094,
+              "number": 4023
+            },
+            {
+              "hours": 0.0083,
+              "number": 4024
+            },
+            {
+              "hours": 0.0097,
+              "number": 4025
+            },
+            {
+              "hours": 0.01,
+              "number": 4026
+            },
+            {
+              "hours": 0.0103,
+              "number": 4027
+            },
+            {
+              "hours": 0.0094,
+              "number": 4028
+            },
+            {
+              "hours": 0.02,
+              "number": 4031
+            },
+            {
+              "hours": 0.0103,
+              "number": 4032
+            },
+            {
+              "hours": 0.0097,
+              "number": 4033
+            },
+            {
+              "hours": 0.0128,
+              "number": 4034
+            },
+            {
+              "hours": 0.0086,
+              "number": 4035
+            },
+            {
+              "hours": 0.0089,
+              "number": 4036
+            },
+            {
+              "hours": 0.0086,
+              "number": 4037
+            },
+            {
+              "hours": 0.0108,
+              "number": 4038
+            },
+            {
+              "hours": 0.0086,
+              "number": 4039
+            },
+            {
+              "hours": 0.0081,
+              "number": 4040
+            },
+            {
+              "hours": 0.1769,
+              "number": 4041
+            },
+            {
+              "hours": 0.0136,
+              "number": 4044
+            },
+            {
+              "hours": 0.0117,
+              "number": 4045
+            },
+            {
+              "hours": 0.0183,
+              "number": 4046
+            },
+            {
+              "hours": 0.0094,
+              "number": 4047
+            },
+            {
+              "hours": 0.0133,
+              "number": 4048
+            },
+            {
+              "hours": 0.0133,
+              "number": 4051
+            },
+            {
+              "hours": 0.0153,
+              "number": 4052
+            },
+            {
+              "hours": 0.0083,
+              "number": 4053
+            },
+            {
+              "hours": 0.01,
+              "number": 4054
+            },
+            {
+              "hours": 0.0103,
+              "number": 4055
+            },
+            {
+              "hours": 0.0086,
+              "number": 4056
+            },
+            {
+              "hours": 0.0086,
+              "number": 4057
+            },
+            {
+              "hours": 0.0133,
+              "number": 4058
+            },
+            {
+              "hours": 0.0086,
+              "number": 4059
+            },
+            {
+              "hours": 0.0086,
+              "number": 4060
+            },
+            {
+              "hours": 0.0439,
+              "number": 4063
+            },
+            {
+              "hours": 0.0272,
+              "number": 4064
+            },
+            {
+              "hours": 0.0114,
+              "number": 4065
+            },
+            {
+              "hours": 0.0125,
+              "number": 4066
+            },
+            {
+              "hours": 0.0131,
+              "number": 4067
+            },
+            {
+              "hours": 0.0144,
+              "number": 4068
+            },
+            {
+              "hours": 0.0106,
+              "number": 4069
+            },
+            {
+              "hours": 0.01,
+              "number": 4070
+            },
+            {
+              "hours": 0.0114,
+              "number": 4071
+            },
+            {
+              "hours": 0.0106,
+              "number": 4072
+            },
+            {
+              "hours": 0.0272,
+              "number": 4075
+            },
+            {
+              "hours": 0.0083,
+              "number": 4076
+            },
+            {
+              "hours": 0.01,
+              "number": 4077
+            },
+            {
+              "hours": 0.01,
+              "number": 4078
+            },
+            {
+              "hours": 0.01,
+              "number": 4079
+            },
+            {
+              "hours": 0.0111,
+              "number": 4080
+            },
+            {
+              "hours": 0.0097,
+              "number": 4081
+            },
+            {
+              "hours": 0.0139,
+              "number": 4082
+            },
+            {
+              "hours": 0.0092,
+              "number": 4083
+            },
+            {
+              "hours": 0.0117,
+              "number": 4084
+            },
+            {
+              "hours": 0.0153,
+              "number": 4087
+            },
+            {
+              "hours": 0.0139,
+              "number": 4088
+            },
+            {
+              "hours": 0.015,
+              "number": 4089
+            },
+            {
+              "hours": 0.0117,
+              "number": 4090
+            },
+            {
+              "hours": 0.0092,
+              "number": 4091
+            },
+            {
+              "hours": 0.0097,
+              "number": 4092
+            },
+            {
+              "hours": 0.0094,
+              "number": 4093
+            },
+            {
+              "hours": 0.0092,
+              "number": 4094
+            },
+            {
+              "hours": 0.0097,
+              "number": 4095
+            },
+            {
+              "hours": 0.0125,
+              "number": 4096
+            },
+            {
+              "hours": 0.0164,
+              "number": 4098
+            },
+            {
+              "hours": 0.0442,
+              "number": 4101
+            },
+            {
+              "hours": 0.0111,
+              "number": 4102
+            },
+            {
+              "hours": 0.0164,
+              "number": 4103
+            },
+            {
+              "hours": 0.0128,
+              "number": 4104
+            },
+            {
+              "hours": 0.0122,
+              "number": 4105
+            },
+            {
+              "hours": 0.01,
+              "number": 4106
+            },
+            {
+              "hours": 0.0147,
+              "number": 4107
+            },
+            {
+              "hours": 0.01,
+              "number": 4108
+            },
+            {
+              "hours": 0.0111,
+              "number": 4109
+            },
+            {
+              "hours": 0.0117,
+              "number": 4110
+            },
+            {
+              "hours": 0.0114,
+              "number": 4111
+            },
+            {
+              "hours": 0.0111,
+              "number": 4112
+            },
+            {
+              "hours": 0.0125,
+              "number": 4113
+            },
+            {
+              "hours": 0.0125,
+              "number": 4114
+            },
+            {
+              "hours": 0.0119,
+              "number": 4115
+            },
+            {
+              "hours": 0.0242,
+              "number": 4118
+            },
+            {
+              "hours": 0.0125,
+              "number": 4119
+            },
+            {
+              "hours": 0.0117,
+              "number": 4120
+            },
+            {
+              "hours": 0.0156,
+              "number": 4121
+            },
+            {
+              "hours": 0.0119,
+              "number": 4122
+            },
+            {
+              "hours": 0.0122,
+              "number": 4123
+            },
+            {
+              "hours": 0.0114,
+              "number": 4124
+            },
+            {
+              "hours": 0.0117,
+              "number": 4125
+            },
+            {
+              "hours": 0.0158,
+              "number": 4126
+            },
+            {
+              "hours": 0.0092,
+              "number": 4127
+            },
+            {
+              "hours": 0.0114,
+              "number": 4130
+            },
+            {
+              "hours": 0.0108,
+              "number": 4131
+            },
+            {
+              "hours": 0.0167,
+              "number": 4132
+            },
+            {
+              "hours": 0.0131,
+              "number": 4133
+            },
+            {
+              "hours": 0.0131,
+              "number": 4134
+            },
+            {
+              "hours": 0.0122,
+              "number": 4135
+            },
+            {
+              "hours": 0.0119,
+              "number": 4136
+            },
+            {
+              "hours": 0.0114,
+              "number": 4137
+            },
+            {
+              "hours": 0.0133,
+              "number": 4138
+            },
+            {
+              "hours": 0.0158,
+              "number": 4139
+            },
+            {
+              "hours": 0.0092,
+              "number": 4142
+            },
+            {
+              "hours": 0.0111,
+              "number": 4143
+            },
+            {
+              "hours": 0.0081,
+              "number": 4144
+            },
+            {
+              "hours": 0.0106,
+              "number": 4145
+            },
+            {
+              "hours": 0.0092,
+              "number": 4146
+            },
+            {
+              "hours": 0.0083,
+              "number": 4147
+            },
+            {
+              "hours": 0.0094,
+              "number": 4148
+            },
+            {
+              "hours": 0.0094,
+              "number": 4149
+            },
+            {
+              "hours": 0.0117,
+              "number": 4150
+            },
+            {
+              "hours": 0.0094,
+              "number": 4151
+            },
+            {
+              "hours": 1.6558,
+              "number": 4152
+            },
+            {
+              "hours": 0.9778,
+              "number": 4153
+            },
+            {
+              "hours": 0.0094,
+              "number": 4156
+            },
+            {
+              "hours": 0.0086,
+              "number": 4157
+            },
+            {
+              "hours": 0.0083,
+              "number": 4158
+            },
+            {
+              "hours": 0.0106,
+              "number": 4159
+            },
+            {
+              "hours": 0.0106,
+              "number": 4160
+            },
+            {
+              "hours": 0.0106,
+              "number": 4161
+            },
+            {
+              "hours": 0.6417,
+              "number": 4162
+            },
+            {
+              "hours": 0.0092,
+              "number": 4163
+            },
+            {
+              "hours": 0.0094,
+              "number": 4164
+            },
+            {
+              "hours": 0.0106,
+              "number": 4165
+            },
+            {
+              "hours": 0.0092,
+              "number": 4166
+            },
+            {
+              "hours": 0.2461,
+              "number": 4167
+            },
+            {
+              "hours": 18.0867,
+              "number": 4168
+            },
+            {
+              "hours": 13.3764,
+              "number": 4169
+            },
+            {
+              "hours": 10.62,
+              "number": 4170
+            },
+            {
+              "hours": 0.0106,
+              "number": 4173
+            },
+            {
+              "hours": 0.0089,
+              "number": 4174
+            },
+            {
+              "hours": 0.0083,
+              "number": 4175
+            },
+            {
+              "hours": 0.0094,
+              "number": 4176
+            },
+            {
+              "hours": 0.0217,
+              "number": 4177
+            },
+            {
+              "hours": 0.0083,
+              "number": 4178
+            },
+            {
+              "hours": 0.0108,
+              "number": 4179
+            },
+            {
+              "hours": 0.0108,
+              "number": 4180
+            },
+            {
+              "hours": 0.0094,
+              "number": 4181
+            },
+            {
+              "hours": 0.0119,
+              "number": 4182
+            },
+            {
+              "hours": 0.0097,
+              "number": 4185
+            },
+            {
+              "hours": 0.0103,
+              "number": 4186
+            },
+            {
+              "hours": 0.0086,
+              "number": 4187
+            },
+            {
+              "hours": 0.0083,
+              "number": 4188
+            },
+            {
+              "hours": 0.0122,
+              "number": 4189
+            },
+            {
+              "hours": 0.0147,
+              "number": 4190
+            },
+            {
+              "hours": 0.0108,
+              "number": 4191
+            },
+            {
+              "hours": 0.0136,
+              "number": 4192
+            },
+            {
+              "hours": 0.0108,
+              "number": 4193
+            },
+            {
+              "hours": 0.0133,
+              "number": 4194
+            },
+            {
+              "hours": 0.0108,
+              "number": 4197
+            },
+            {
+              "hours": 0.0119,
+              "number": 4198
+            },
+            {
+              "hours": 0.0106,
+              "number": 4199
+            },
+            {
+              "hours": 0.0094,
+              "number": 4200
+            },
+            {
+              "hours": 0.0106,
+              "number": 4201
+            },
+            {
+              "hours": 0.0097,
+              "number": 4202
+            },
+            {
+              "hours": 0.0111,
+              "number": 4203
+            },
+            {
+              "hours": 0.0094,
+              "number": 4204
+            },
+            {
+              "hours": 0.0094,
+              "number": 4205
+            },
+            {
+              "hours": 0.0111,
+              "number": 4206
+            },
+            {
+              "hours": 0.0094,
+              "number": 4209
+            },
+            {
+              "hours": 0.0119,
+              "number": 4210
+            },
+            {
+              "hours": 0.0081,
+              "number": 4211
+            },
+            {
+              "hours": 0.0083,
+              "number": 4212
+            },
+            {
+              "hours": 0.0083,
+              "number": 4213
+            },
+            {
+              "hours": 0.0083,
+              "number": 4214
+            },
+            {
+              "hours": 0.0094,
+              "number": 4215
+            },
+            {
+              "hours": 0.0086,
+              "number": 4216
+            },
+            {
+              "hours": 0.0086,
+              "number": 4217
+            },
+            {
+              "hours": 0.0083,
+              "number": 4218
+            }
+          ],
+          "merged": 402,
+          "merged_pr_numbers": [
+            1383,
+            3734,
+            3735,
+            3736,
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901,
+            3902,
+            3903,
+            3904,
+            3905,
+            3906,
+            3907,
+            3908,
+            3909,
+            3910,
+            3913,
+            3914,
+            3915,
+            3916,
+            3919,
+            3920,
+            3921,
+            3922,
+            3923,
+            3924,
+            3925,
+            3926,
+            3927,
+            3928,
+            3931,
+            3932,
+            3933,
+            3934,
+            3935,
+            3936,
+            3937,
+            3938,
+            3939,
+            3940,
+            3943,
+            3944,
+            3945,
+            3946,
+            3947,
+            3948,
+            3949,
+            3950,
+            3951,
+            3952,
+            3958,
+            3959,
+            3960,
+            3961,
+            3962,
+            3963,
+            3964,
+            3965,
+            3966,
+            3967,
+            3968,
+            3971,
+            3972,
+            3973,
+            3974,
+            3975,
+            3976,
+            3977,
+            3978,
+            3979,
+            3980,
+            3983,
+            3984,
+            3985,
+            3986,
+            3987,
+            3988,
+            3989,
+            3990,
+            3991,
+            3992,
+            3995,
+            3996,
+            3997,
+            3998,
+            3999,
+            4000,
+            4001,
+            4002,
+            4003,
+            4004,
+            4007,
+            4008,
+            4009,
+            4010,
+            4011,
+            4012,
+            4013,
+            4014,
+            4015,
+            4016,
+            4019,
+            4020,
+            4021,
+            4022,
+            4023,
+            4024,
+            4025,
+            4026,
+            4027,
+            4028,
+            4031,
+            4032,
+            4033,
+            4034,
+            4035,
+            4036,
+            4037,
+            4038,
+            4039,
+            4040,
+            4041,
+            4044,
+            4045,
+            4046,
+            4047,
+            4048,
+            4051,
+            4052,
+            4053,
+            4054,
+            4055,
+            4056,
+            4057,
+            4058,
+            4059,
+            4060,
+            4063,
+            4064,
+            4065,
+            4066,
+            4067,
+            4068,
+            4069,
+            4070,
+            4071,
+            4072,
+            4075,
+            4076,
+            4077,
+            4078,
+            4079,
+            4080,
+            4081,
+            4082,
+            4083,
+            4084,
+            4087,
+            4088,
+            4089,
+            4090,
+            4091,
+            4092,
+            4093,
+            4094,
+            4095,
+            4096,
+            4098,
+            4101,
+            4102,
+            4103,
+            4104,
+            4105,
+            4106,
+            4107,
+            4108,
+            4109,
+            4110,
+            4111,
+            4112,
+            4113,
+            4114,
+            4115,
+            4118,
+            4119,
+            4120,
+            4121,
+            4122,
+            4123,
+            4124,
+            4125,
+            4126,
+            4127,
+            4130,
+            4131,
+            4132,
+            4133,
+            4134,
+            4135,
+            4136,
+            4137,
+            4138,
+            4139,
+            4142,
+            4143,
+            4144,
+            4145,
+            4146,
+            4147,
+            4148,
+            4149,
+            4150,
+            4151,
+            4152,
+            4153,
+            4156,
+            4157,
+            4158,
+            4159,
+            4160,
+            4161,
+            4162,
+            4163,
+            4164,
+            4165,
+            4166,
+            4167,
+            4168,
+            4169,
+            4170,
+            4173,
+            4174,
+            4175,
+            4176,
+            4177,
+            4178,
+            4179,
+            4180,
+            4181,
+            4182,
+            4185,
+            4186,
+            4187,
+            4188,
+            4189,
+            4190,
+            4191,
+            4192,
+            4193,
+            4194,
+            4197,
+            4198,
+            4199,
+            4200,
+            4201,
+            4202,
+            4203,
+            4204,
+            4205,
+            4206,
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "opened": 398,
+          "opened_pr_numbers": [
+            3737,
+            3739,
+            3740,
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3750,
+            3751,
+            3752,
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768,
+            3769,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3782,
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796,
+            3797,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3824,
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3838,
+            3839,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3853,
+            3854,
+            3856,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866,
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880,
+            3883,
+            3884,
+            3885,
+            3887,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894,
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901,
+            3902,
+            3903,
+            3904,
+            3905,
+            3906,
+            3907,
+            3908,
+            3909,
+            3910,
+            3913,
+            3914,
+            3915,
+            3916,
+            3919,
+            3920,
+            3921,
+            3922,
+            3923,
+            3924,
+            3925,
+            3926,
+            3927,
+            3928,
+            3931,
+            3932,
+            3933,
+            3934,
+            3935,
+            3936,
+            3937,
+            3938,
+            3939,
+            3940,
+            3943,
+            3944,
+            3945,
+            3946,
+            3947,
+            3948,
+            3949,
+            3950,
+            3951,
+            3952,
+            3958,
+            3959,
+            3960,
+            3961,
+            3962,
+            3963,
+            3964,
+            3965,
+            3966,
+            3967,
+            3968,
+            3971,
+            3972,
+            3973,
+            3974,
+            3975,
+            3976,
+            3977,
+            3978,
+            3979,
+            3980,
+            3983,
+            3984,
+            3985,
+            3986,
+            3987,
+            3988,
+            3989,
+            3990,
+            3991,
+            3992,
+            3995,
+            3996,
+            3997,
+            3998,
+            3999,
+            4000,
+            4001,
+            4002,
+            4003,
+            4004,
+            4007,
+            4008,
+            4009,
+            4010,
+            4011,
+            4012,
+            4013,
+            4014,
+            4015,
+            4016,
+            4019,
+            4020,
+            4021,
+            4022,
+            4023,
+            4024,
+            4025,
+            4026,
+            4027,
+            4028,
+            4031,
+            4032,
+            4033,
+            4034,
+            4035,
+            4036,
+            4037,
+            4038,
+            4039,
+            4040,
+            4041,
+            4044,
+            4045,
+            4046,
+            4047,
+            4048,
+            4051,
+            4052,
+            4053,
+            4054,
+            4055,
+            4056,
+            4057,
+            4058,
+            4059,
+            4060,
+            4063,
+            4064,
+            4065,
+            4066,
+            4067,
+            4068,
+            4069,
+            4070,
+            4071,
+            4072,
+            4075,
+            4076,
+            4077,
+            4078,
+            4079,
+            4080,
+            4081,
+            4082,
+            4083,
+            4084,
+            4087,
+            4088,
+            4089,
+            4090,
+            4091,
+            4092,
+            4093,
+            4094,
+            4095,
+            4096,
+            4098,
+            4101,
+            4102,
+            4103,
+            4104,
+            4105,
+            4106,
+            4107,
+            4108,
+            4109,
+            4110,
+            4111,
+            4112,
+            4113,
+            4114,
+            4115,
+            4118,
+            4119,
+            4120,
+            4121,
+            4122,
+            4123,
+            4124,
+            4125,
+            4126,
+            4127,
+            4130,
+            4131,
+            4132,
+            4133,
+            4134,
+            4135,
+            4136,
+            4137,
+            4138,
+            4139,
+            4142,
+            4143,
+            4144,
+            4145,
+            4146,
+            4147,
+            4148,
+            4149,
+            4150,
+            4151,
+            4152,
+            4153,
+            4156,
+            4157,
+            4158,
+            4159,
+            4160,
+            4161,
+            4162,
+            4163,
+            4164,
+            4165,
+            4166,
+            4167,
+            4168,
+            4169,
+            4170,
+            4173,
+            4174,
+            4175,
+            4176,
+            4177,
+            4178,
+            4179,
+            4180,
+            4181,
+            4182,
+            4185,
+            4186,
+            4187,
+            4188,
+            4189,
+            4190,
+            4191,
+            4192,
+            4193,
+            4194,
+            4197,
+            4198,
+            4199,
+            4200,
+            4201,
+            4202,
+            4203,
+            4204,
+            4205,
+            4206,
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.04,
+            "sample_size": 402
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 402,
+            "known_unreviewed_prs": 402,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 1870.5175,
+              "number": 1383
+            },
+            {
+              "hours": 0.0092,
+              "number": 4142
+            },
+            {
+              "hours": 0.0111,
+              "number": 4143
+            },
+            {
+              "hours": 0.0081,
+              "number": 4144
+            },
+            {
+              "hours": 0.0106,
+              "number": 4145
+            },
+            {
+              "hours": 0.0092,
+              "number": 4146
+            },
+            {
+              "hours": 0.0083,
+              "number": 4147
+            },
+            {
+              "hours": 0.0094,
+              "number": 4148
+            },
+            {
+              "hours": 0.0094,
+              "number": 4149
+            },
+            {
+              "hours": 0.0117,
+              "number": 4150
+            },
+            {
+              "hours": 0.0094,
+              "number": 4151
+            },
+            {
+              "hours": 1.6558,
+              "number": 4152
+            },
+            {
+              "hours": 0.9778,
+              "number": 4153
+            },
+            {
+              "hours": 0.0094,
+              "number": 4156
+            },
+            {
+              "hours": 0.0086,
+              "number": 4157
+            },
+            {
+              "hours": 0.0083,
+              "number": 4158
+            },
+            {
+              "hours": 0.0106,
+              "number": 4159
+            },
+            {
+              "hours": 0.0106,
+              "number": 4160
+            },
+            {
+              "hours": 0.0106,
+              "number": 4161
+            },
+            {
+              "hours": 0.6417,
+              "number": 4162
+            },
+            {
+              "hours": 0.0092,
+              "number": 4163
+            },
+            {
+              "hours": 0.0094,
+              "number": 4164
+            },
+            {
+              "hours": 0.0106,
+              "number": 4165
+            },
+            {
+              "hours": 0.0092,
+              "number": 4166
+            },
+            {
+              "hours": 0.2461,
+              "number": 4167
+            },
+            {
+              "hours": 18.0867,
+              "number": 4168
+            },
+            {
+              "hours": 13.3764,
+              "number": 4169
+            },
+            {
+              "hours": 10.62,
+              "number": 4170
+            },
+            {
+              "hours": 0.0106,
+              "number": 4173
+            },
+            {
+              "hours": 0.0089,
+              "number": 4174
+            },
+            {
+              "hours": 0.0083,
+              "number": 4175
+            },
+            {
+              "hours": 0.0094,
+              "number": 4176
+            },
+            {
+              "hours": 0.0217,
+              "number": 4177
+            },
+            {
+              "hours": 0.0083,
+              "number": 4178
+            },
+            {
+              "hours": 0.0108,
+              "number": 4179
+            },
+            {
+              "hours": 0.0108,
+              "number": 4180
+            },
+            {
+              "hours": 0.0094,
+              "number": 4181
+            },
+            {
+              "hours": 0.0119,
+              "number": 4182
+            },
+            {
+              "hours": 0.0097,
+              "number": 4185
+            },
+            {
+              "hours": 0.0103,
+              "number": 4186
+            },
+            {
+              "hours": 0.0086,
+              "number": 4187
+            },
+            {
+              "hours": 0.0083,
+              "number": 4188
+            },
+            {
+              "hours": 0.0122,
+              "number": 4189
+            },
+            {
+              "hours": 0.0147,
+              "number": 4190
+            },
+            {
+              "hours": 0.0108,
+              "number": 4191
+            },
+            {
+              "hours": 0.0136,
+              "number": 4192
+            },
+            {
+              "hours": 0.0108,
+              "number": 4193
+            },
+            {
+              "hours": 0.0133,
+              "number": 4194
+            },
+            {
+              "hours": 0.0108,
+              "number": 4197
+            },
+            {
+              "hours": 0.0119,
+              "number": 4198
+            },
+            {
+              "hours": 0.0106,
+              "number": 4199
+            },
+            {
+              "hours": 0.0094,
+              "number": 4200
+            },
+            {
+              "hours": 0.0106,
+              "number": 4201
+            },
+            {
+              "hours": 0.0097,
+              "number": 4202
+            },
+            {
+              "hours": 0.0111,
+              "number": 4203
+            },
+            {
+              "hours": 0.0094,
+              "number": 4204
+            },
+            {
+              "hours": 0.0094,
+              "number": 4205
+            },
+            {
+              "hours": 0.0111,
+              "number": 4206
+            },
+            {
+              "hours": 0.0094,
+              "number": 4209
+            },
+            {
+              "hours": 0.0119,
+              "number": 4210
+            },
+            {
+              "hours": 0.0081,
+              "number": 4211
+            },
+            {
+              "hours": 0.0083,
+              "number": 4212
+            },
+            {
+              "hours": 0.0083,
+              "number": 4213
+            },
+            {
+              "hours": 0.0083,
+              "number": 4214
+            },
+            {
+              "hours": 0.0094,
+              "number": 4215
+            },
+            {
+              "hours": 0.0086,
+              "number": 4216
+            },
+            {
+              "hours": 0.0086,
+              "number": 4217
+            },
+            {
+              "hours": 0.0083,
+              "number": 4218
+            }
+          ],
+          "merged": 68,
+          "merged_pr_numbers": [
+            1383,
+            4142,
+            4143,
+            4144,
+            4145,
+            4146,
+            4147,
+            4148,
+            4149,
+            4150,
+            4151,
+            4152,
+            4153,
+            4156,
+            4157,
+            4158,
+            4159,
+            4160,
+            4161,
+            4162,
+            4163,
+            4164,
+            4165,
+            4166,
+            4167,
+            4168,
+            4169,
+            4170,
+            4173,
+            4174,
+            4175,
+            4176,
+            4177,
+            4178,
+            4179,
+            4180,
+            4181,
+            4182,
+            4185,
+            4186,
+            4187,
+            4188,
+            4189,
+            4190,
+            4191,
+            4192,
+            4193,
+            4194,
+            4197,
+            4198,
+            4199,
+            4200,
+            4201,
+            4202,
+            4203,
+            4204,
+            4205,
+            4206,
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "opened": 67,
+          "opened_pr_numbers": [
+            4142,
+            4143,
+            4144,
+            4145,
+            4146,
+            4147,
+            4148,
+            4149,
+            4150,
+            4151,
+            4152,
+            4153,
+            4156,
+            4157,
+            4158,
+            4159,
+            4160,
+            4161,
+            4162,
+            4163,
+            4164,
+            4165,
+            4166,
+            4167,
+            4168,
+            4169,
+            4170,
+            4173,
+            4174,
+            4175,
+            4176,
+            4177,
+            4178,
+            4179,
+            4180,
+            4181,
+            4182,
+            4185,
+            4186,
+            4187,
+            4188,
+            4189,
+            4190,
+            4191,
+            4192,
+            4193,
+            4194,
+            4197,
+            4198,
+            4199,
+            4200,
+            4201,
+            4202,
+            4203,
+            4204,
+            4205,
+            4206,
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216,
+            4217,
+            4218
+          ],
+          "time_to_merge": {
+            "median_hours": 0.01,
+            "p90_hours": 0.64,
+            "sample_size": 68
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-profile": {
+      "open_pr_numbers": [
+        35,
+        37
+      ],
+      "open_prs": 2,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 1,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-profile/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 1,
+            "known_unreviewed_prs": 1,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    },
+    "opensiro/vsm-harness-skills": {
+      "open_pr_numbers": [
+        45,
+        46,
+        51,
+        63,
+        66
+      ],
+      "open_prs": 5,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 3,
+      "source": "https://api.github.com/repos/opensiro/vsm-harness-skills/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 3,
+            "known_unreviewed_prs": 3,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 3,
+            "known_unreviewed_prs": 3,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 0.1608,
+              "number": 65
+            },
+            {
+              "hours": 0.0081,
+              "number": 67
+            }
+          ],
+          "merged": 2,
+          "merged_pr_numbers": [
+            65,
+            67
+          ],
+          "opened": 3,
+          "opened_pr_numbers": [
+            65,
+            66,
+            67
+          ],
+          "time_to_merge": {
+            "median_hours": 0.08,
+            "p90_hours": 0.16,
+            "sample_size": 2
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 3,
+            "known_unreviewed_prs": 3,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        }
+      }
+    },
+    "opensiro/vsm-oss-organization": {
+      "open_pr_numbers": [
+        191,
+        197,
+        199,
+        201,
+        223,
+        224,
+        235,
+        273,
+        275,
+        286,
+        339,
+        342,
+        350
+      ],
+      "open_prs": 13,
+      "pr_identity": "GitHub immutable PR id; one PR counts once per owning repository",
+      "recent_prs_examined": 11,
+      "source": "https://api.github.com/repos/opensiro/vsm-oss-organization/pulls",
+      "status": "complete",
+      "windows": {
+        "24h": {
+          "closed_unmerged_pr_numbers": [],
+          "closed_without_merge": 0,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [],
+          "merged": 0,
+          "merged_pr_numbers": [],
+          "opened": 0,
+          "opened_pr_numbers": [],
+          "time_to_merge": {
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0
+          }
+        },
+        "30d": {
+          "closed_unmerged_pr_numbers": [
+            351
+          ],
+          "closed_without_merge": 1,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 1605.8286,
+              "number": 282
+            },
+            {
+              "hours": 0.0161,
+              "number": 352
+            },
+            {
+              "hours": 19.2422,
+              "number": 353
+            },
+            {
+              "hours": 19.2075,
+              "number": 354
+            },
+            {
+              "hours": 19.1178,
+              "number": 355
+            },
+            {
+              "hours": 19.0683,
+              "number": 356
+            },
+            {
+              "hours": 18.5925,
+              "number": 357
+            },
+            {
+              "hours": 18.6686,
+              "number": 358
+            },
+            {
+              "hours": 18.0831,
+              "number": 359
+            },
+            {
+              "hours": 5.5411,
+              "number": 360
+            }
+          ],
+          "merged": 10,
+          "merged_pr_numbers": [
+            282,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360
+          ],
+          "opened": 10,
+          "opened_pr_numbers": [
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360
+          ],
+          "time_to_merge": {
+            "median_hours": 18.87,
+            "p90_hours": 19.24,
+            "sample_size": 10
+          }
+        },
+        "7d": {
+          "closed_unmerged_pr_numbers": [
+            351
+          ],
+          "closed_without_merge": 1,
+          "first_review_latency": {
+            "complete_review_histories": 11,
+            "known_unreviewed_prs": 11,
+            "median_hours": null,
+            "p90_hours": null,
+            "sample_size": 0,
+            "status": "complete",
+            "unresolved_pr_numbers": [],
+            "unresolved_review_histories": 0
+          },
+          "first_review_latency_samples": [],
+          "merge_latency_samples": [
+            {
+              "hours": 1605.8286,
+              "number": 282
+            },
+            {
+              "hours": 0.0161,
+              "number": 352
+            },
+            {
+              "hours": 19.2422,
+              "number": 353
+            },
+            {
+              "hours": 19.2075,
+              "number": 354
+            },
+            {
+              "hours": 19.1178,
+              "number": 355
+            },
+            {
+              "hours": 19.0683,
+              "number": 356
+            },
+            {
+              "hours": 18.5925,
+              "number": 357
+            },
+            {
+              "hours": 18.6686,
+              "number": 358
+            },
+            {
+              "hours": 18.0831,
+              "number": 359
+            },
+            {
+              "hours": 5.5411,
+              "number": 360
+            }
+          ],
+          "merged": 10,
+          "merged_pr_numbers": [
+            282,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360
+          ],
+          "opened": 10,
+          "opened_pr_numbers": [
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360
+          ],
+          "time_to_merge": {
+            "median_hours": 18.87,
+            "p90_hours": 19.24,
+            "sample_size": 10
+          }
+        }
+      }
+    }
+  },
+  "review_definition": "first submitted non-author user review; excludes PENDING, author, bots and ordinary PR issue comments",
+  "schema_version": 1,
+  "scope": [
+    "opensiro/vsm-harness-profile",
+    "opensiro/vsm-harness-skills",
+    "opensiro/vsm-harness-index",
+    "opensiro/awesome-vsm-harness",
+    "opensiro/upstream",
+    "opensiro/vsm-oss-organization"
+  ],
+  "source": "GitHub public REST API /pulls and /pulls/{number}/reviews",
+  "source_completeness_rule": "PR event counts and open stock are complete only with exhaustive API pagination; missing review histories null review latency, not PR counts",
+  "window_semantics": "(collected_at - window, collected_at], UTC; event counts not stock delta",
+  "windows": [
+    "24h",
+    "7d",
+    "30d"
+  ]
+}
